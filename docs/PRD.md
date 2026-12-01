@@ -1,6 +1,6 @@
 # PRD — Gain dB (GaindB)
 
-Status: approved (2026-11-25) | 단계: 5 확정 | 갱신: 2026-11-25
+Status: approved (2026-12-02) | 단계: 5 확정 | 갱신: 2026-12-02
 <!-- 상태가 approved (YYYY-MM-DD)가 되기 전에는 코드·뼈대·의존성 설치를 하지 않는다. -->
 <!-- 모든 항목 끝에 출처를 단다: [U] 사용자 · [X] 기존 코드·문서 · [AI] AI 기본값. 근거 결정은 (D###). -->
 
@@ -48,6 +48,10 @@ Status: approved (2026-11-25) | 단계: 5 확정 | 갱신: 2026-11-25
 - 1.5 작업 (순서대로): [U] (D118~D121)
   1. scipy 제거 — 분석 필터(`lfilter`)를 numpy만으로 만든 블록 IIR로 바꾼다. 필터 입력을 블록 단위로 버퍼링해 스트리밍과 통짜의 히스토그램이 완전히 같다(D010 유지). 실행 의존성은 numpy·PySide6, scipy는 `requirements-dev.txt`(fixture 생성용, CI만 설치)로 옮긴다. README 6개 언어의 의존성·감사 문구와 THIRD_PARTY_LICENSES에서 SciPy를 뺀다. 코어 변경이라 AVD 동기화 대상(D012). [U][AI] (D118~D120)
   2. 1.5.0 GitHub Release — 완료 기준: fixture 전체에서 게인·peak·적용 스텝이 1.4.1 결과와 정확히 같음, CI 원본 mp3gain 대조 통과, 곡당 분석 시간(디코드 포함, 같은 PC·가장 긴 fixture·3회 중앙값) 증가 10% 이내, 빌드 zip·폴더 용량을 재서 릴리스 노트에 기록(목표치 없음), 나머지는 1.0.0과 같음. [U][AI] (D121)
+- 1.6 작업 (순서대로): [U] (D123~D126)
+  1. F7 테마를 Arche Light/Dark 2.0.0으로 교체하고 고대비를 따른다 (§3 F7). 1.5.2 뒤 도구 모음 구분선 `@line2` 포함.
+  2. README 스크린샷 -v6 (D098).
+  3. 1.6.0 GitHub Release — 완료 기준은 1.0.0과 같고, 빌드 exe를 고대비 수생·사막에서 사용자가 확인한다(테마 메뉴 비활성 포함). [U][AI] (D126)
 ### 2.2 있으면 좋음
 - 없음. 보류 목록(2.3)이 그 역할. [U] (D034)
 ### 2.3 이번에는 안 함
@@ -135,8 +139,10 @@ Status: approved (2026-11-25) | 단계: 5 확정 | 갱신: 2026-11-25
 - 링크 대상: GUI 언어의 README "ffmpeg 설치" 절 (F9, D088로 대체. 이전: ko면 README.ko.md, 아니면 README.md). [AI][U]
 - 확인 방법: 자동 테스트(PATH와 후보 폴더를 임시 폴더로 주입해 찾기 함수의 반환값 확인, GUI 확인은 offscreen에서 대화상자 호출 횟수 확인) + CI macOS 러너(Homebrew ffmpeg, PATH를 /usr/bin:/bin으로 줄여 Finder 실행 흉내). macOS 실기기 확인은 없음. [U][AI] (D037, D039)
 ### F7 테마와 UX (1.0)
-- 정상 흐름: GUI가 Graphite(다크)/Paper(라이트) 테마로 뜬다. Options > Theme에서 System/Dark/Light를 고르면 즉시 바뀌고 다음 실행에도 유지된다. 기본은 System. 배치·컬럼·수치·파일 결과는 그대로다. [U] (D057, D059)
-- 파일: `gui/theme.py`, `gui/assets/icons/`(생성물, 직접 고치지 않음). 앱 고유 규칙은 창 QSS. MIT 고지는 테마 파일 머리와 THIRD_PARTY_LICENSES. [AI]
+- 정상 흐름: GUI가 Arche Light/Dark 테마로 뜬다(색은 실행 중 OS 팔레트에서 읽음, 1.6부터. 1.0~1.5는 Graphite/Paper). [U] (D123)
+- Options > Theme에서 System/Dark/Light를 고르면 즉시 바뀌고 다음 실행에도 유지된다. 기본은 System. 배치·컬럼·수치·파일 결과는 그대로다. [U] (D057, D059)
+- 고대비: Windows 고대비가 켜지면 OS 대비 색을 쓰고 System/Dark/Light는 비활성, 메뉴 맨 위에 비활성 안내 한 줄(6개 언어). 끄면 저장된 모드로 돌아간다. PySide6 6.10 미만은 고대비를 감지하지 못한다. [U][AI] (D124)
+- 파일: `gui/theme.py`(생성물, 직접 고치지 않음. 체크·라디오·화살표 아이콘은 실행 중 임시 폴더에 그림). 앱 고유 규칙은 창 QSS. MIT 고지는 테마 파일 머리와 THIRD_PARTY_LICENSES. [AI]
 - UX: [U] (D060, D061)
   - clip 색: possible=accent, definite=danger.
   - 상태바 문구를 문장 단위로 번역한다. ko에서 영문 조각이 남지 않는다. 로그·오류 원문은 영문 유지(D011).
@@ -145,7 +151,7 @@ Status: approved (2026-11-25) | 단계: 5 확정 | 갱신: 2026-11-25
   - Delete와 Backspace 모두 선택 행을 목록에서 지운다(파일 미변경). 툴팁 단축키 표기는 OS에 맞춘다.
   - 앱 이름은 Gain dB.
   - Clear Analysis·Undo 메뉴는 선택이 있을 때만 켜진다.
-  - 빈 목록에 끌어다 놓기 안내, 진행률 막대 옆에 퍼센트 라벨.
+  - 빈 목록에 끌어다 놓기 안내(`muted` 색, D125), 진행률 막대 옆에 퍼센트 라벨.
   - Remove Tags는 실행 전 확인한다. 취소하면 파일을 바꾸지 않는다.
   - 로그 창: 기본 경로(문서\Gain dB\GainDB-*.log)가 미리 보이고, 체크하기 전에는 경로칸·찾아보기가 비활성이다. 찾아보기로 파일을 고르면 경로가 들어간다. 파일은 첫 기록 때 만든다. [U] (D066, D068)
   - 분석 로그: Track Analysis 대상 중 이미 값이 있는 파일도 한 줄 남긴다. 같은 파일은 행당 한 번이고, Clear Analysis·Remove Tags·태그 재스캔 뒤에 다시 남긴다. TrackdB 는 소수 둘째 자리. [U] (D067, D076)
@@ -157,8 +163,9 @@ Status: approved (2026-11-25) | 단계: 5 확정 | 갱신: 2026-11-25
   - Given 깨진 MP3 / When 분석 / Then 그 행 이름이 danger 색이고 툴팁에 오류가 있다
   - Given 게인 적용 중 / When 창 닫기 / Then terminate를 부르지 않고 워커가 끝난 뒤 닫힌다
   - Given Remove Tags 확인창 / When 취소 / Then audio_body_sha256과 태그가 그대로다
+  - Given 고대비 켜짐 / When 시작 / Then 창이 OS 대비 색이고 Options > Theme의 3개 항목이 비활성이며 안내 줄이 보인다. 고대비를 끄면 저장된 모드로 돌아가고 3개 항목이 켜진다 (D124)
   - Given 테마 적용 / When Album 분석·적용 후 undo / Then F5 성공 기준(D029)이 그대로 통과한다
-- 확인 방법: 자동 테스트, 양 테마 캡처(소스·빌드), macOS 러너(D063), 대화상자·메뉴는 Windows 실기기 사용자 확인. [U][AI]
+- 확인 방법: 자동 테스트, 양 테마 캡처(소스·빌드), macOS 러너(D063), 대화상자·메뉴와 고대비(수생·사막)는 Windows 실기기 사용자 확인. [U][AI] (D126)
 ### F8 원본 GUI 옵션 (1.1)
 - 정상 흐름: Options 메뉴에 원본 mp3gain GUI 1.3.4의 체크 항목 3개를 넣는다. 설정에 저장되고 기본은 모두 꺼짐. [U] (D070, D072, D073)
   - Preserve file date/time: Track/Album Gain·Undo·Remove Tags가 파일 날짜를 지킨다.
@@ -232,7 +239,7 @@ Status: approved (2026-11-25) | 단계: 5 확정 | 갱신: 2026-11-25
 | GUI | PySide6, 코어 직접 import | exe subprocess | D007 |
 | 배포 | PyInstaller onedir | onefile (LGPLv3) | D020 |
 | 라이선스 | LGPL-2.1-or-later | Apache-2.0 / MIT 혼합 | D006 |
-| 테마 | Graphite/Paper 생성물(`gui/theme.py`), Fusion 기반, PySide6 ≥6.8 | 직접 만든 QSS / 팔레트 위임 유지 | D057, D058 |
+| 테마 | Arche Light/Dark 생성물(`gui/theme.py`, OS 팔레트에서 색), Fusion 기반, PySide6 ≥6.8(고대비 감지는 6.10+) | 직접 만든 QSS / 팔레트 위임 유지 / Graphite/Paper 고정 색(고대비 미대응, 1.5까지) | D057, D058, D123, D124 |
 | CI | GitHub Actions (Windows·macOS·Ubuntu), mp3gain CLI 대조 포함 | 수동 대조만 | D038, D039 |
 
 ## 5. 비기능 요구
@@ -281,3 +288,4 @@ Status: approved (2026-11-25) | 단계: 5 확정 | 갱신: 2026-11-25
 | 2026-11-24 | F11 머리글을 1안(모든 머리글 두 줄·좁은 컬럼·Path\File 300)으로, 시안 확정 (§3) | Q075, D115 |
 | 2026-11-25 | 1.4.1: F11 창 넓히기 문구·언어 변경, 선택 메뉴 작업 중 끄기·시작 포커스 (§2.1, §3). 명세 검토 지적, 사용자 승인으로 직접 수정 | Q076, D117 |
 | 2026-11-25 | 1.5 범위: scipy 제거(numpy 블록 IIR, scipy는 개발 의존성), 1.5.0 릴리스 (§2.1, §2.3, §4, §6) | Q077, D118~D121 |
+| 2026-12-02 | 1.6 범위: Arche 2.0.0 테마·고대비, 빈 목록 안내 muted, README 스크린샷 -v6, 1.6.0 릴리스 (§2.1, §3 F7, §4) | Q079, D123~D126 |

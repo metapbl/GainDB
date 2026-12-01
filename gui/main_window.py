@@ -321,7 +321,7 @@ class FileTableView(QTableView):
         model = self.model()
         if model is not None and model.rowCount() == 0:
             painter = QPainter(self.viewport())
-            painter.setPen(QColor(theme.color("faint")))
+            painter.setPen(QColor(theme.color("muted")))  # faint 는 비활성 글자 전용 (D125)
             painter.drawText(self.viewport().rect(), Qt.AlignmentFlag.AlignCenter,
                              self.tr("Drag MP3 files or folders here"))
 
@@ -621,6 +621,11 @@ class MainWindow(QMainWindow):
 
         # Theme — 시스템 따라가기/다크/라이트 상호배타 선택(즉시 전환·저장).
         self.menu_theme = QMenu(self.tr("Theme"), self)
+        self.act_contrast_note = QAction(
+            self.tr("High contrast is on. Change it in system settings."), self)
+        self.act_contrast_note.setEnabled(False)
+        self.menu_theme.addAction(self.act_contrast_note)
+        self._contrast_sep = self.menu_theme.addSeparator()
         self._theme_group = QActionGroup(self)
         self._theme_group.setExclusive(True)
         saved_mode = self._settings.value("ui/theme_mode", "system", type=str)
@@ -631,6 +636,8 @@ class MainWindow(QMainWindow):
         self.act_theme_light = self._add_theme_action(
             self.tr("Light"), "light", saved_mode)
         self._theme_group.triggered.connect(self._on_theme_selected)
+        theme.notifier.changed.connect(self._sync_theme_choice)
+        self._sync_theme_choice()
 
         # Logs... — 로그 설정 다이얼로그 열기.
         self.act_logs = QAction(self.tr("Logs..."), self)
@@ -673,6 +680,13 @@ class MainWindow(QMainWindow):
         self._theme_group.addAction(action)
         self.menu_theme.addAction(action)
         return action
+
+    def _sync_theme_choice(self):
+        """고대비면 OS 가 색을 정하므로 다크·라이트 선택을 끄고 이유를 보인다 (D124)."""
+        contrast = theme.high_contrast()
+        self._theme_group.setEnabled(not contrast)
+        self.act_contrast_note.setVisible(contrast)
+        self._contrast_sep.setVisible(contrast)
 
     def _on_theme_selected(self, action: QAction):
         """Theme 메뉴 선택: 저장하고 즉시 전환한다."""
@@ -845,6 +859,8 @@ class MainWindow(QMainWindow):
         self._set_shortcut_tip(self.act_max_amp_analysis, self.tr(
             "Find only the max amplitude of files, without loudness analysis"))
         self.menu_theme.setTitle(self.tr("Theme"))
+        self.act_contrast_note.setText(
+            self.tr("High contrast is on. Change it in system settings."))
         self.act_theme_system.setText(self.tr("System"))
         self.act_theme_dark.setText(self.tr("Dark"))
         self.act_theme_light.setText(self.tr("Light"))

@@ -363,6 +363,17 @@ class DeleteKeyTest(WindowTestBase):
 
 
 class ThemeMenuTest(WindowTestBase):
+    def test_high_contrast_disables_choice(self):
+        from gui import theme
+        actions = (self.win.act_theme_system, self.win.act_theme_dark, self.win.act_theme_light)
+        for contrast in (True, False):
+            with self.subTest(contrast=contrast), \
+                    mock.patch.object(theme, "high_contrast", return_value=contrast):
+                theme.notifier.changed.emit()  # 고대비 켜고 끌 때 테마가 보내는 신호
+                self.assertEqual([a.isEnabled() for a in actions], [not contrast] * 3)
+                self.assertEqual(self.win.act_contrast_note.isVisible(), contrast)
+                self.assertFalse(self.win.act_contrast_note.isEnabled())
+
     def test_select_applies_and_persists(self):
         from PySide6.QtCore import QSettings
         from gui import theme

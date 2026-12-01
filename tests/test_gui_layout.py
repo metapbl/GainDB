@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import unittest
 
+from tests._support import gui_app
+
 
 class WrapHeaderTest(unittest.TestCase):
     """머리글 두 줄 규칙(D115). 폭은 글자 수로 재서 글꼴과 무관하게 본다."""
@@ -54,7 +56,7 @@ class NarrowWindowTest(unittest.TestCase):
         import gui.main_window as mw
         from gui.columns import COLUMNS, Col
         from gui.i18n import LANGUAGES, install_translator
-        app = QApplication.instance() or QApplication([])
+        app = gui_app()
         self.addCleanup(install_translator, app, "en")
         self.addCleanup(lambda: QSettings("GaindBTest", "GaindBTest").clear())
         for lang in LANGUAGES:
@@ -99,7 +101,7 @@ class _WindowBase(unittest.TestCase):
         import gui.i18n as i18n
         import gui.main_window as mw
         from gui.i18n import install_translator
-        self.app = QApplication.instance() or QApplication([])
+        self.app = gui_app()
         self.mw = mw
         for p in (mock.patch.object(mw, "_SETTINGS_ORG", "GaindBTest"),
                   mock.patch.object(mw, "_SETTINGS_APP", "GaindBTest"),

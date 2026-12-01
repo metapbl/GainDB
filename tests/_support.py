@@ -182,3 +182,13 @@ class BaseGainTest(unittest.TestCase):
         for frame in parse_file(path):
             h.update(data[frame.offset:frame.offset + frame.frame_len])
         return h.hexdigest()
+
+def gui_app():
+    """GUI 테스트용 QApplication. 실제 앱처럼 창을 만들기 전에 테마를 적용한다(Arche 2.x는 적용 전 색이 없음)."""
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PySide6.QtWidgets import QApplication
+    from gui import theme
+    app = QApplication.instance() or QApplication([])
+    if theme.current() is None:
+        theme.apply_theme(app, "dark")
+    return app

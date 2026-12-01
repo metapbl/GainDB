@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import os
 
-from tests._support import BaseGainTest
+from tests._support import BaseGainTest, gui_app
 from tests.test_gui_window import WindowTestBase
 
 TARGET = 89.0
@@ -15,7 +15,7 @@ TARGET = 89.0
 def _qt_app():
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from PySide6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return gui_app()
 
 
 def _bytes(path):

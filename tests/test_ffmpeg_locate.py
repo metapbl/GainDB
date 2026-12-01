@@ -20,7 +20,7 @@ from unittest import mock
 
 import gaindb_cli
 from gaindb.decode import DecodeError, decode_pcm, find_ffmpeg
-from tests._support import BaseGainTest, _sha256
+from tests._support import BaseGainTest, _sha256, gui_app
 
 _EXE = ".exe" if sys.platform == "win32" else ""
 
@@ -121,7 +121,7 @@ class NoFfmpegTest(BaseGainTest):
         from PySide6.QtCore import QSettings
         from PySide6.QtWidgets import QApplication
         import gui.main_window as mw
-        QApplication.instance() or QApplication([])
+        gui_app()
         for p in (mock.patch.object(mw, "_SETTINGS_ORG", "GaindBTest"),
                   mock.patch.object(mw, "_SETTINGS_APP", "GaindBTest"),
                   mock.patch.object(mw, "resolve_language", return_value=lang)):

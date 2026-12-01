@@ -81,10 +81,10 @@ via pip), the PySide6 package carries its own license texts, and these
 obligations are addressed at the point a binary release is produced.
 
 --------------------------------------------------------------------------
-Graphite/Paper theme
+Arche Light/Dark theme (formerly Graphite/Paper)
 --------------------------------------------------------------------------
 License: MIT License. Unlike the packages above, this theme IS included in
-the Gain dB source (gui/theme.py, gui/assets/icons/).
+the Gain dB source (gui/theme.py).
 
 MIT License
 

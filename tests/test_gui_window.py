@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest import mock
 
-from tests._support import BaseGainTest
+from tests._support import BaseGainTest, gui_app
 from tests.test_mp3gain_parity import _table
 
 
@@ -23,7 +23,7 @@ class WindowTestBase(unittest.TestCase):
         from PySide6.QtCore import QSettings
         from PySide6.QtWidgets import QApplication
         import gui.main_window as mw
-        self.app = QApplication.instance() or QApplication([])
+        self.app = gui_app()
         self.mw = mw
         for p in (mock.patch.object(mw, "_SETTINGS_ORG", "GaindBTest"),
                   mock.patch.object(mw, "_SETTINGS_APP", "GaindBTest"),
@@ -156,7 +156,7 @@ class AlbumGainBrokenFileTest(BaseGainTest):
         from PySide6.QtWidgets import QApplication
         from gaindb.api import DEFAULT_TARGET_DB, group_by_album
         from gui.workers import AlbumApplyWorker
-        QApplication.instance() or QApplication([])
+        gui_app()
 
         files = {}
         for side in ("gui", "cli"):
@@ -188,7 +188,7 @@ class LogsDialogTest(unittest.TestCase):
         from PySide6.QtWidgets import QApplication
         from gui.dialogs.logs_dialog import LogsDialog
         from gui.logging import LogConfig
-        QApplication.instance() or QApplication([])
+        gui_app()
         self.config = LogConfig()
         self.dialog = LogsDialog(self.config)
         self.addCleanup(self.dialog.deleteLater)
@@ -366,10 +366,11 @@ class ThemeMenuTest(WindowTestBase):
     def test_select_applies_and_persists(self):
         from PySide6.QtCore import QSettings
         from gui import theme
-        self.win.act_theme_dark.trigger()
-        self.assertEqual(theme.current(), "dark")
-        self.win.act_theme_light.trigger()
-        self.assertEqual(theme.current(), "light")
+        # Arche 는 OS 팔레트를 읽어 offscreen 에서는 늘 밝다. 메뉴가 모드를 넘기는지만 본다.
+        with mock.patch.object(theme, "apply_theme", wraps=theme.apply_theme) as applied:
+            self.win.act_theme_dark.trigger()
+            self.win.act_theme_light.trigger()
+        self.assertEqual([c.args[1] for c in applied.call_args_list], ["dark", "light"])
         self.assertEqual(QSettings("GaindBTest", "GaindBTest").value("ui/theme_mode"), "light")
         again = self.mw.MainWindow()
         self.addCleanup(again.deleteLater)

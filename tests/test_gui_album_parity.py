@@ -16,7 +16,7 @@ import os
 import shutil
 from pathlib import Path
 
-from tests._support import BaseGainTest
+from tests._support import BaseGainTest, gui_app
 from tests.test_mp3gain_parity import FIXTURES, _table
 
 
@@ -25,7 +25,7 @@ class GuiAlbumParityTest(BaseGainTest):
         super().setUp()
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
         from PySide6.QtWidgets import QApplication
-        QApplication.instance() or QApplication([])
+        gui_app()
 
         self.originals = {}
         self.sides = {"gui": [], "cli": []}

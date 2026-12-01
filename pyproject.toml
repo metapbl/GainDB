@@ -27,4 +27,4 @@ packages = ["gaindb", "gui", "gui.dialogs", "gui.assets", "gui.translations"]
 py-modules = ["gaindb_cli"]
 
 [tool.setuptools.package-data]
-gui = ["assets/*.png", "assets/icons/*.svg", "translations/*.qm"]
+gui = ["assets/*.png", "translations/*.qm"]

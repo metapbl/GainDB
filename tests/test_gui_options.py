@@ -7,7 +7,7 @@ from __future__ import annotations
 import os
 from unittest import mock
 
-from tests._support import BaseGainTest
+from tests._support import BaseGainTest, gui_app
 from tests.test_gui_window import WindowTestBase
 
 OLD = 1577836800  # 2020-01-01 00:00:00 UTC
@@ -16,7 +16,7 @@ OLD = 1577836800  # 2020-01-01 00:00:00 UTC
 def _qt_app():
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from PySide6.QtWidgets import QApplication
-    return QApplication.instance() or QApplication([])
+    return gui_app()
 
 
 class PreserveTimeWorkerTest(BaseGainTest):

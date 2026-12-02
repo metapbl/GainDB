@@ -4,6 +4,7 @@
 - 단계: 8 구현 · 활성 계획 없음 (`docs/plans/2026-12-02-v160-arche-theme.md` 완료)
 - 버전: 1.6.0 게시 (태그 v1.6.0 = e9c3b07, v1.5.2 = b1b346f) · 테스트 283건 (로컬 OK, skip 4 = mp3gain 대조 / CI 3개 OS 초록, run 46841555222 at e9c3b07), 약 1분 (.venv Python 3.15.1)
 - 갱신: 2026-12-02 · v1.6.0 Release: Arche Light/Dark 2.0.2 테마(OS 팔레트 색·고대비, 메뉴 빈 체크칸·배타 항목 점), 고대비 때 테마 메뉴 비활성·안내(6개 언어), 빈 목록 안내 muted, 도구 모음 구분선 `@line2`, README 스크린샷 -v6 (Q079, D123~D126)
+- 2026-12-03 · Arche 2.0.3 코드만 갱신(a8c3f75, lambda→def, 화면 동일, 릴리스 없음). Designarche 세션에 해시 회신
 - 2026-11-25 · v1.5.2 Release: Designarche 화면 점검 must-fix 없음, 반영 3건 — About 간격 12, Constant Gain 채널 들여쓰기·간격 12, 도구 모음 구분선 `@line`(다크 1.07→1.26:1). README 스크린샷 -v4
 - 2026-11-25 · v1.5.1 Release: NOTICE·About 창에 남은 SciPy 고지 제거(1.5.0 명세 검토 지적)
 - 2026-11-25 · v1.5.0 Release: scipy 제거(numpy 블록 IIR, 결과 동일, 분석 6~13% 빠름), zip 96.5→65.7 MB·폴더 225→153 MB, scipy는 requirements-dev.txt (D118~D121)
@@ -15,7 +16,7 @@
 ## 다음 할 일
 - 다음 범위 정하기 (사용자 선택)
 - 언어 변경 뒤 창이 넓어지기만 하는 것은 D117(4) 의도 동작(사용자 문의 2026-11-25에 답함)
-- AVD 사본 1.3.1 동기화 (D012): `gaindb/api.py`(apply_file_constant_gain·analyze_file_max_amp·shift_after_apply), `gaindb/apply_gain.py`(max_no_clip_steps, gain 없이 진폭만 채우기), `gaindb_cli.py`(`-x`). 1.4.x는 코어 변경 없음. 1.5.x는 `gaindb/analysis.py`(numpy 블록 IIR, scipy import 없음, 1.5.1은 docstring만, 1.5.2·1.6.0은 `gaindb/__init__.py` 버전만) 추가. 사용자가 AVD 세션에서 진행
+- AVD 사본 동기화(D012)는 사용자가 1.6.0 코어까지 완료(2026-12-03 알림). 이후 코어를 바꾸면 다시 알린다
 - 참고: 테마는 Arche 2.0.3(2026-12-02 코드만 갱신, 화면 동일·릴리스 없음. `gui/theme.py` 하나, 아이콘은 실행 중 임시 폴더에 그림). `apply_theme` 전에 색을 물으면 KeyError라 GUI 테스트는 `tests._support.gui_app()`을 쓴다. offscreen에서는 다크가 칠해지지 않는다
 - 참고: 1.4.0을 처음 실행하면 창 크기·위치·최대화 상태·컬럼 폭이 한 번 초기화됨(`_LAYOUT_VERSION` 2, D116). 정렬·옵션·언어는 유지
 - 참고: GUI 테스트는 Windows 오프스크린(상자 글꼴)과 Linux·macOS 오프스크린(실제 글꼴)에서 폭이 다르다. 글꼴 폭에 기대는 테스트는 전제를 직접 만든다 (T24)
@@ -61,4 +62,5 @@
 - 2026-11-25 1.5.1: 명세 검토 → NOTICE·About SciPy 고지 제거 (31d0f61) · 버전·노트 (7a01aa4) · v1.5.1 Release (태그 b7f470c) — 계획 2026-11-25-v150-remove-scipy done (d0b5ed2)
 - 2026-11-25 1.5.2: Designarche 화면 점검 반영 (87e3267, 45a0b52) · 버전·노트 (b1b346f) · v1.5.2 Release (태그 b1b346f, zip 65665438 bytes)
 - 2026-12-02 1.6: PRD 변경·계획 (7331cf5, Q079·D123~D126) · Arche 2.0.0 (de70ef9) · 고대비 메뉴 (91c6aa2) · 번역 (2a05412) · 스크린샷 -v6 (68a8145) · 1.6.0 노트 (26508c0) · Arche 2.0.1 (546191a) · 2.0.2 (94fcb9a) · v1.6.0 Release (태그 e9c3b07)
+- 2026-12-03 Arche 2.0.3 코드 갱신 (a8c3f75, 기록 98eeaf1·1f72217)
 - 2026-10-25 metarche 이관: PRD 승인, 결정 46개 기록 (커밋 전)

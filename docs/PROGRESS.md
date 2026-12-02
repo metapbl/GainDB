@@ -14,11 +14,11 @@
 - 이전: 2026-11-23 · v1.2.0 Release (GUI 6개 언어, README 6개 언어)
 
 ## 다음 할 일
-- 1.6 계획 작업 7 정지: 빈 체크칸은 Arche 2.0.1로 해결(546191a, 사용자 확인 통과). 배타 메뉴 항목(테마·언어)을 둥근 칸 없이 점만 그리도록 Designarche에 요청(사용자 결정 2026-12-02) → 2.0.2가 오면 → GaindB에서 designarche `references/pyside6-theme.md` Update(임시 폴더 생성·비교 → `--force`) → 전체 테스트 → 빌드 → 사용자 확인 → 버전(1.6.0 그대로 또는 올림)·태그·Release(실행 전 확인). Designarche 세션에 결과 회신함
+- 1.6 계획 작업 7: Arche 2.0.2까지 적용·사용자 확인 통과(94fcb9a). 남은 것: push → CI 3개 OS → 태그 v1.6.0·GitHub Release(실행 전 확인, zip은 94fcb9a 빌드) → PROGRESS·계획 done
 - 고대비 must-fix는 1.6 작업 1~6으로 해결(미출시)
 - 언어 변경 뒤 창이 넓어지기만 하는 것은 D117(4) 의도 동작(사용자 문의 2026-11-25에 답함)
 - AVD 사본 1.3.1 동기화 (D012): `gaindb/api.py`(apply_file_constant_gain·analyze_file_max_amp·shift_after_apply), `gaindb/apply_gain.py`(max_no_clip_steps, gain 없이 진폭만 채우기), `gaindb_cli.py`(`-x`). 1.4.x는 코어 변경 없음. 1.5.x는 `gaindb/analysis.py`(numpy 블록 IIR, scipy import 없음, 1.5.1은 docstring만, 1.5.2는 `gaindb/__init__.py` 버전만) 추가. 사용자가 AVD 세션에서 진행
-- 참고: 테마는 Arche 2.0.0(`gui/theme.py` 하나, 아이콘은 실행 중 임시 폴더에 그림). `apply_theme` 전에 색을 물으면 KeyError라 GUI 테스트는 `tests._support.gui_app()`을 쓴다. offscreen에서는 다크가 칠해지지 않는다
+- 참고: 테마는 Arche 2.0.2(`gui/theme.py` 하나, 아이콘은 실행 중 임시 폴더에 그림). `apply_theme` 전에 색을 물으면 KeyError라 GUI 테스트는 `tests._support.gui_app()`을 쓴다. offscreen에서는 다크가 칠해지지 않는다
 - 참고: 1.4.0을 처음 실행하면 창 크기·위치·최대화 상태·컬럼 폭이 한 번 초기화됨(`_LAYOUT_VERSION` 2, D116). 정렬·옵션·언어는 유지
 - 참고: GUI 테스트는 Windows 오프스크린(상자 글꼴)과 Linux·macOS 오프스크린(실제 글꼴)에서 폭이 다르다. 글꼴 폭에 기대는 테스트는 전제를 직접 만든다 (T24)
 - 참고: README 스크린샷은 주 창이 바뀌면 AGENTS.md 명령으로 다시 만들고, 내용이 바뀌면 파일 이름 버전(-v4 등)을 올린다 (D098·D099). 스크립트는 전용 설정 이름을 써서 사용자 설정과 무관. 생성 중 `M:` 드라이브가 잠시 보임

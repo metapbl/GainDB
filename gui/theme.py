@@ -1,5 +1,5 @@
 # Arche Light/Dark 테마 — PySide6 6.8 이상 (QStyleHints.setColorScheme). 고대비 감지는 6.10 이상.
-# Arche Light/Dark 테마 2.0.0. Copyright (c) 2026 metapbl. MIT License.
+# Arche Light/Dark 테마 2.0.1. Copyright (c) 2026 metapbl. MIT License.
 # 창별 QSS 는 @이름 으로 적어 qss() 로 바꾼다.
 # 색은 실행 중 OS 의 팔레트에서 읽는다. TOKENS 는 시스템에 없는 의미 색의 기준값뿐이다.
 # 설정 저장은 앱이 맡는다. 이 모듈은 mode 값만 받는다.
@@ -324,6 +324,14 @@ QCheckBox::indicator:disabled, QRadioButton::indicator:disabled { background: @s
 QCheckBox::indicator:checked:disabled, QRadioButton::indicator:checked:disabled {
     background: @faint; border: 1px solid @faint; image: none;
 }
+QMenu::item { padding: 4px 24px 4px 30px; }
+QMenu::item:selected { background: @sel; color: @on_sel; }
+QMenu::indicator { width: 16px; height: 16px; left: 7px; border-radius: 4px; border: 1px solid @muted; background: @base; }
+QMenu::indicator:exclusive { border-radius: 9px; }
+QMenu::indicator:checked { background: @accent; border: 1px solid @accent; image: url("%check%"); }
+QMenu::indicator:exclusive:checked { image: url("%radio%"); }
+QMenu::indicator:disabled { background: @surface; border: 1px solid @line2; }
+QMenu::indicator:checked:disabled { background: @faint; border: 1px solid @faint; image: none; }
 
 QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
 QScrollBar:horizontal { background: transparent; height: 10px; margin: 2px; }

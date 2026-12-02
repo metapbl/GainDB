@@ -1,5 +1,5 @@
 # Arche Light/Dark 테마 — PySide6 6.8 이상 (QStyleHints.setColorScheme). 고대비 감지는 6.10 이상.
-# Arche Light/Dark 테마 2.0.1. Copyright (c) 2026 metapbl. MIT License.
+# Arche Light/Dark 테마 2.0.2. Copyright (c) 2026 metapbl. MIT License.
 # 창별 QSS 는 @이름 으로 적어 qss() 로 바꾼다.
 # 색은 실행 중 OS 의 팔레트에서 읽는다. TOKENS 는 시스템에 없는 의미 색의 기준값뿐이다.
 # 설정 저장은 앱이 맡는다. 이 모듈은 mode 값만 받는다.
@@ -199,6 +199,10 @@ _ICON_SVG = {
     'fill="none" stroke="@on_accent" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "radio": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="@accent"/>'
     '<circle cx="9" cy="9" r="3.6" fill="@on_accent"/></svg>',
+    # 메뉴 배타 항목의 점: 보통 행·선택 행·꺼진 항목의 글자색
+    "dot": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.5" fill="@text"/></svg>',
+    "dot_sel": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.5" fill="@on_sel"/></svg>',
+    "dot_off": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.5" fill="@faint"/></svg>',
     "up": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M2 6.5 5 3.5 8 6.5" fill="none" '
     'stroke="@text2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "down": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" fill="none" '
@@ -208,7 +212,7 @@ _icon_dir: QTemporaryDir | None = None  # 앱이 끝나면 Qt 가 폴더째 지�
 
 
 def icon_path(kind: str) -> Path:
-    """지금 색의 아이콘(check, radio, up, down) 파일. 색마다 파일 이름이 달라 Qt 의 이미지 캐시와 섞이지 않는다."""
+    """지금 색의 아이콘(check, radio, dot, dot_sel, dot_off, up, down) 파일. 색마다 파일 이름이 달라 Qt 의 이미지 캐시와 섞이지 않는다."""
     global _icon_dir
     if _icon_dir is None:
         _icon_dir = QTemporaryDir()
@@ -327,11 +331,14 @@ QCheckBox::indicator:checked:disabled, QRadioButton::indicator:checked:disabled 
 QMenu::item { padding: 4px 24px 4px 30px; }
 QMenu::item:selected { background: @sel; color: @on_sel; }
 QMenu::indicator { width: 16px; height: 16px; left: 7px; border-radius: 4px; border: 1px solid @muted; background: @base; }
-QMenu::indicator:exclusive { border-radius: 9px; }
 QMenu::indicator:checked { background: @accent; border: 1px solid @accent; image: url("%check%"); }
-QMenu::indicator:exclusive:checked { image: url("%radio%"); }
 QMenu::indicator:disabled { background: @surface; border: 1px solid @line2; }
 QMenu::indicator:checked:disabled { background: @faint; border: 1px solid @faint; image: none; }
+/* 배타 항목은 Windows 11 메뉴처럼 칸 없이 골라진 항목에 점만 */
+QMenu::indicator:exclusive, QMenu::indicator:exclusive:disabled { background: transparent; border: none; image: none; }
+QMenu::indicator:exclusive:checked { background: transparent; border: none; image: url("%dot%"); }
+QMenu::indicator:exclusive:checked:selected { image: url("%dot_sel%"); }
+QMenu::indicator:exclusive:checked:disabled { background: transparent; border: none; image: url("%dot_off%"); }
 
 QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
 QScrollBar:horizontal { background: transparent; height: 10px; margin: 2px; }

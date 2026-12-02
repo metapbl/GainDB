@@ -14,7 +14,7 @@
 - 이전: 2026-11-23 · v1.2.0 Release (GUI 6개 언어, README 6개 언어)
 
 ## 다음 할 일
-- 1.6 계획 작업 7 정지: 일반 다크 메뉴의 꺼진 체크 항목 빈 칸이 안 보임(사용자 확인 2026-12-02). 사용자가 Designarche에서 고친 뒤 → GaindB에서 designarche `references/pyside6-theme.md` Update(임시 폴더 생성·비교 → `--force`) → 전체 테스트 → 빌드 → 사용자 확인 → 버전(1.6.0 그대로 또는 올림)·태그·Release(실행 전 확인). Designarche 세션에 결과 회신함
+- 1.6 계획 작업 7 정지: 빈 체크칸은 Arche 2.0.1로 해결(546191a, 사용자 확인 통과). 배타 메뉴 항목(테마·언어)을 둥근 칸 없이 점만 그리도록 Designarche에 요청(사용자 결정 2026-12-02) → 2.0.2가 오면 → GaindB에서 designarche `references/pyside6-theme.md` Update(임시 폴더 생성·비교 → `--force`) → 전체 테스트 → 빌드 → 사용자 확인 → 버전(1.6.0 그대로 또는 올림)·태그·Release(실행 전 확인). Designarche 세션에 결과 회신함
 - 고대비 must-fix는 1.6 작업 1~6으로 해결(미출시)
 - 언어 변경 뒤 창이 넓어지기만 하는 것은 D117(4) 의도 동작(사용자 문의 2026-11-25에 답함)
 - AVD 사본 1.3.1 동기화 (D012): `gaindb/api.py`(apply_file_constant_gain·analyze_file_max_amp·shift_after_apply), `gaindb/apply_gain.py`(max_no_clip_steps, gain 없이 진폭만 채우기), `gaindb_cli.py`(`-x`). 1.4.x는 코어 변경 없음. 1.5.x는 `gaindb/analysis.py`(numpy 블록 IIR, scipy import 없음, 1.5.1은 docstring만, 1.5.2는 `gaindb/__init__.py` 버전만) 추가. 사용자가 AVD 세션에서 진행

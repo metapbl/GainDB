@@ -1,9 +1,10 @@
 # PROGRESS — Gain dB (GaindB)
 
 ## 상태
-- 단계: 8 구현 · 활성 계획 없음 (`docs/plans/2026-11-25-v150-remove-scipy.md` 완료)
+- 단계: 8 구현 · 활성 계획 `docs/plans/2026-12-02-v160-arche-theme.md` 작업 7 정지(Designarche 대기)
 - 버전: 1.5.2 게시 (태그 v1.5.2 = b1b346f, v1.5.1 = b7f470c) · 테스트 282건 (로컬 OK, skip 4 = mp3gain 대조 / CI 3개 OS 초록, run 45557304566 at b1b346f), 약 1분 (.venv Python 3.15.1)
-- 갱신: 2026-11-25 · 1.5.2 사용자 확인 뒤(미출시): 도구 모음 구분선 `@line2`(라이트 1.58·다크 1.66:1), README 스크린샷 -v5
+- 갱신: 2026-12-02 · 1.6 (미출시, main에 push, 태그 없음): Arche 2.0.0 테마(OS 팔레트 색·고대비), 고대비 때 테마 메뉴 비활성·안내(6개 언어), 빈 목록 안내 muted, README 스크린샷 -v6, 버전 1.6.0. 테스트 283 OK, CI run 46762345581 3개 OS 초록, BUILD OK, 사용자 고대비 확인 통과 (Q079, D123~D126)
+- 2026-11-25 · 1.5.2 사용자 확인 뒤(미출시): 도구 모음 구분선 `@line2`(라이트 1.58·다크 1.66:1), README 스크린샷 -v5
 - 2026-11-25 · v1.5.2 Release: Designarche 화면 점검 must-fix 없음, 반영 3건 — About 간격 12, Constant Gain 채널 들여쓰기·간격 12, 도구 모음 구분선 `@line`(다크 1.07→1.26:1). README 스크린샷 -v4
 - 2026-11-25 · v1.5.1 Release: NOTICE·About 창에 남은 SciPy 고지 제거(1.5.0 명세 검토 지적)
 - 2026-11-25 · v1.5.0 Release: scipy 제거(numpy 블록 IIR, 결과 동일, 분석 6~13% 빠름), zip 96.5→65.7 MB·폴더 225→153 MB, scipy는 requirements-dev.txt (D118~D121)
@@ -13,11 +14,11 @@
 - 이전: 2026-11-23 · v1.2.0 Release (GUI 6개 언어, README 6개 언어)
 
 ## 다음 할 일
-- 다음 범위 정하기 (사용자 선택). 구분선 `@line2`는 다음 릴리스에 포함
-- 고대비(must-fix): Windows 고대비 "밤하늘"에서 테마 색 그대로(사용자 확인 2026-11-25). Designarche 테마 `apply_theme`가 `styleHints().accessibility().contrastPreference()`(PySide6 6.12에 있음)를 안 봄 → Designarche 저장소에서 고친 뒤 GaindB는 Update 절차로 재생성. 사용자 지시 대기
+- 1.6 계획 작업 7 정지: 일반 다크 메뉴의 꺼진 체크 항목 빈 칸이 안 보임(사용자 확인 2026-12-02). 사용자가 Designarche에서 고친 뒤 → GaindB에서 designarche `references/pyside6-theme.md` Update(임시 폴더 생성·비교 → `--force`) → 전체 테스트 → 빌드 → 사용자 확인 → 버전(1.6.0 그대로 또는 올림)·태그·Release(실행 전 확인). Designarche 세션에 결과 회신함
+- 고대비 must-fix는 1.6 작업 1~6으로 해결(미출시)
 - 언어 변경 뒤 창이 넓어지기만 하는 것은 D117(4) 의도 동작(사용자 문의 2026-11-25에 답함)
 - AVD 사본 1.3.1 동기화 (D012): `gaindb/api.py`(apply_file_constant_gain·analyze_file_max_amp·shift_after_apply), `gaindb/apply_gain.py`(max_no_clip_steps, gain 없이 진폭만 채우기), `gaindb_cli.py`(`-x`). 1.4.x는 코어 변경 없음. 1.5.x는 `gaindb/analysis.py`(numpy 블록 IIR, scipy import 없음, 1.5.1은 docstring만, 1.5.2는 `gaindb/__init__.py` 버전만) 추가. 사용자가 AVD 세션에서 진행
-- 참고: Designarche 테마는 이미 최신(Graphite/Paper 1.4.3, 생성기 출력과 `gui/theme.py`·아이콘 8개 바이트 동일, 2026-11-25 확인). 생성기 새 경로 `C:\Users\Administrator\My Projects\Designarche\designarche\scripts\generate.py`
+- 참고: 테마는 Arche 2.0.0(`gui/theme.py` 하나, 아이콘은 실행 중 임시 폴더에 그림). `apply_theme` 전에 색을 물으면 KeyError라 GUI 테스트는 `tests._support.gui_app()`을 쓴다. offscreen에서는 다크가 칠해지지 않는다
 - 참고: 1.4.0을 처음 실행하면 창 크기·위치·최대화 상태·컬럼 폭이 한 번 초기화됨(`_LAYOUT_VERSION` 2, D116). 정렬·옵션·언어는 유지
 - 참고: GUI 테스트는 Windows 오프스크린(상자 글꼴)과 Linux·macOS 오프스크린(실제 글꼴)에서 폭이 다르다. 글꼴 폭에 기대는 테스트는 전제를 직접 만든다 (T24)
 - 참고: README 스크린샷은 주 창이 바뀌면 AGENTS.md 명령으로 다시 만들고, 내용이 바뀌면 파일 이름 버전(-v4 등)을 올린다 (D098·D099). 스크립트는 전용 설정 이름을 써서 사용자 설정과 무관. 생성 중 `M:` 드라이브가 잠시 보임

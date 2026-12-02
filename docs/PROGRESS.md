@@ -14,6 +14,7 @@
 
 ## 다음 할 일
 - 다음 범위 정하기 (사용자 선택)
+- 다음 Update 때 Arche 2.0.3 받기 (Designarche 83dc027, 화면 변화 없음: `derive()`의 lambda→def(E731), 안내 2줄 — 버튼은 surface 위, 화면 밖 grab은 비활성 창으로 그려 메뉴바 회색. 적용 뒤 커밋 해시를 Designarche 세션에 알림. 사용자 결정 2026-12-02)
 - 언어 변경 뒤 창이 넓어지기만 하는 것은 D117(4) 의도 동작(사용자 문의 2026-11-25에 답함)
 - AVD 사본 1.3.1 동기화 (D012): `gaindb/api.py`(apply_file_constant_gain·analyze_file_max_amp·shift_after_apply), `gaindb/apply_gain.py`(max_no_clip_steps, gain 없이 진폭만 채우기), `gaindb_cli.py`(`-x`). 1.4.x는 코어 변경 없음. 1.5.x는 `gaindb/analysis.py`(numpy 블록 IIR, scipy import 없음, 1.5.1은 docstring만, 1.5.2·1.6.0은 `gaindb/__init__.py` 버전만) 추가. 사용자가 AVD 세션에서 진행
 - 참고: 테마는 Arche 2.0.2(`gui/theme.py` 하나, 아이콘은 실행 중 임시 폴더에 그림). `apply_theme` 전에 색을 물으면 KeyError라 GUI 테스트는 `tests._support.gui_app()`을 쓴다. offscreen에서는 다크가 칠해지지 않는다

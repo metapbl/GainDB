@@ -14,10 +14,9 @@
 
 ## 다음 할 일
 - 다음 범위 정하기 (사용자 선택)
-- 다음 Update 때 Arche 2.0.3 받기 (Designarche 83dc027, 화면 변화 없음: `derive()`의 lambda→def(E731), 안내 2줄 — 버튼은 surface 위, 화면 밖 grab은 비활성 창으로 그려 메뉴바 회색. 적용 뒤 커밋 해시를 Designarche 세션에 알림. 사용자 결정 2026-12-02)
 - 언어 변경 뒤 창이 넓어지기만 하는 것은 D117(4) 의도 동작(사용자 문의 2026-11-25에 답함)
 - AVD 사본 1.3.1 동기화 (D012): `gaindb/api.py`(apply_file_constant_gain·analyze_file_max_amp·shift_after_apply), `gaindb/apply_gain.py`(max_no_clip_steps, gain 없이 진폭만 채우기), `gaindb_cli.py`(`-x`). 1.4.x는 코어 변경 없음. 1.5.x는 `gaindb/analysis.py`(numpy 블록 IIR, scipy import 없음, 1.5.1은 docstring만, 1.5.2·1.6.0은 `gaindb/__init__.py` 버전만) 추가. 사용자가 AVD 세션에서 진행
-- 참고: 테마는 Arche 2.0.2(`gui/theme.py` 하나, 아이콘은 실행 중 임시 폴더에 그림). `apply_theme` 전에 색을 물으면 KeyError라 GUI 테스트는 `tests._support.gui_app()`을 쓴다. offscreen에서는 다크가 칠해지지 않는다
+- 참고: 테마는 Arche 2.0.3(2026-12-02 코드만 갱신, 화면 동일·릴리스 없음. `gui/theme.py` 하나, 아이콘은 실행 중 임시 폴더에 그림). `apply_theme` 전에 색을 물으면 KeyError라 GUI 테스트는 `tests._support.gui_app()`을 쓴다. offscreen에서는 다크가 칠해지지 않는다
 - 참고: 1.4.0을 처음 실행하면 창 크기·위치·최대화 상태·컬럼 폭이 한 번 초기화됨(`_LAYOUT_VERSION` 2, D116). 정렬·옵션·언어는 유지
 - 참고: GUI 테스트는 Windows 오프스크린(상자 글꼴)과 Linux·macOS 오프스크린(실제 글꼴)에서 폭이 다르다. 글꼴 폭에 기대는 테스트는 전제를 직접 만든다 (T24)
 - 참고: README 스크린샷은 주 창이 바뀌면 AGENTS.md 명령으로 다시 만들고, 내용이 바뀌면 파일 이름 버전(-v4 등)을 올린다 (D098·D099). 스크립트는 전용 설정 이름을 써서 사용자 설정과 무관. 생성 중 `M:` 드라이브가 잠시 보임

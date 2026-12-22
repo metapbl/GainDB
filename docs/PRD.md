@@ -271,7 +271,7 @@ Status: approved (2026-12-22) | 단계: 5 확정 | 갱신: 2026-12-22
 ## 6. 검증과 운영
 - 자동 테스트 대상 / 실기기 확인 대상과 결과 전달 방식: 코어·CLI·GUI 순수부는 unittest. 원본 mp3gain 대조는 CI에서 자동(Ubuntu·macOS의 mp3gain CLI). 실클릭 회귀(취소 후 무결성)는 수동. [X][U] (D019, D038, D039)
 - CI: GitHub Actions, main push와 수동 실행. Windows·macOS·Ubuntu × Python 3.13(최소 지원). 각 러너는 ffmpeg 설치 → `requirements-dev.txt` 설치 → `tests/_gen_fixtures.py`로 합성 fixture 생성 → 전체 unittest. Ubuntu(apt)·macOS(brew)는 mp3gain을 설치해 성공 기준 대조 스크립트도 실행. mp3gain 설치 실패나 대조 불일치는 실패로 처리. GUI Album offscreen 대조 테스트는 새로 작성. [AI] (D038, D039)
-- 전체 테스트 명령과 걸리는 시간: `python -m unittest discover -s tests` (285건, skip 4). 약 1분 (73초, Python 3.15.1, 2026-12-21 측정, D046). [X]
+- 전체 테스트 명령과 걸리는 시간: `python -m unittest discover -s tests` (292건, skip 4). 약 1분 반 (84초, Python 3.15.1, 2026-12-22 측정, D046). [X]
 - 편집 때 자동 검사 (확장자별 린터·타입 검사 명령): `.py` → `python -m py_compile <파일>`. [U] (D040)
 - 응답 끝 검사 (프로젝트 전체 검사 명령): 없음. 전체 테스트가 약 1분 넘게 걸려 응답마다 돌리지 않고 작업마다 직접 실행. [U]
 - 위험한 명령 (실행 전 확인 대상): git push, git tag, gh release, build_release.ps1, `_local/` 삭제. [U] (D041)

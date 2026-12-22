@@ -83,6 +83,8 @@
 | T27 | Arche 2.x 테마로 바꾼 뒤 GUI 테스트 87건 실패(`KeyError: 'line2'`), 이어서 테마 메뉴 테스트가 `'light' != 'dark'` | Arche는 OS 팔레트에서 색을 읽어 `apply_theme` 전에는 색이 없다(1.x는 다크 기본값을 돌려줌). offscreen 플랫폼은 `setColorScheme(Dark)`에도 팔레트가 밝아 `current()`가 늘 light | GUI 테스트는 `tests._support.gui_app()`으로 창 전에 테마를 적용한다. offscreen 테스트에서 `current()`·색 값의 다크/라이트를 단언하지 않고, 메뉴가 넘긴 mode처럼 앱 동작을 확인한다 | 1.6 작업 1 |
 | T28 | 1.6.1 첫 빌드에 1.6.0에 없던 `api-ms-win-*`·`ucrtbase` DLL 40개가 섞임(`BUILD OK`는 나옴) | PyInstaller가 PATH에 있는 다른 프로그램(Ultimate Vocal Remover 6) 폴더에서 DLL을 가져옴 | 빌드 프로세스의 PATH에서 그 폴더를 빼고 빌드한다. 게시 전에 zip 파일 목록을 이전 Release zip과 비교한다 | v1.6.1 (2026-12-22) |
 | T29 | 릴리스 빌드가 `dist/GainDB`에 있던 사용자 로그(analysis·change·error.log)를 지움 | `build_release.ps1`이 `dist`를 통째로 지우는데, exe는 로그를 자기 폴더에 씀 | 빌드 전 `dist/GainDB/*.log`가 있으면 먼저 다른 곳에 복사한다 | v1.6.1 (2026-12-22) |
+| T30 | 도움말 창의 단축키 주제에 세로 스크롤이 생김(사용자 지적) | 최대화 옵션을 켜면 단축키가 3줄 늘어나는데 창 높이가 고정이었고, 옵션을 끈 상태로만 확인함 | 화면은 옵션을 모두 켠 상태로 확인한다. 창 높이는 가장 긴 주제에 맞춘다(`HelpWindow._fit_height`, D135) | v1.7.0 (2026-12-22) |
+| T31 | CI의 macOS 작업이 테스트 없이 실패·취소로 끝남(두 번) | GitHub가 macOS 실행기를 배정하지 못함(`The job was not acquired by Runner of type hosted`). 테스트 실패가 아님 | `gh run view <id>`의 ANNOTATIONS를 먼저 보고, 이 문구면 `gh run rerun <id> --failed`로 그 작업만 다시 실행한다 | CI run 51069381778, 51193171293 |
 
 ## R§5 환경·도구
 - 개발 PC: Windows 11, PowerShell 7, Python 3.15 (`py` launcher; `python`은 스토어 별칭). `.venv`는 재생성 필요(D046).

@@ -146,142 +146,152 @@
 <context>
     <name>HelpWindow</name>
     <message>
-        <location filename="../dialogs/help_window.py" line="46"/>
+        <location filename="../dialogs/help_window.py" line="60"/>
         <source>%1 Help</source>
         <translation>%1 도움말</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="54"/>
-        <source>Basic steps</source>
-        <translation>기본 순서</translation>
+        <location filename="../dialogs/help_window.py" line="81"/>
+        <source>Remove the selected files from the list</source>
+        <translation>선택한 파일을 목록에서 빼기</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="57"/>
-        <source>Add MP3s with &lt;b&gt;Add Files&lt;/b&gt; or &lt;b&gt;Add Folder&lt;/b&gt;.</source>
-        <translation>&lt;b&gt;파일 추가&lt;/b&gt;나 &lt;b&gt;폴더 추가&lt;/b&gt;로 MP3를 넣습니다.</translation>
+        <location filename="../dialogs/help_window.py" line="92"/>
+        <source>Quick start</source>
+        <translation>빠른 시작</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="58"/>
-        <source>Use &lt;b&gt;Analysis&lt;/b&gt; to see the current volume and the change needed.</source>
-        <translation>&lt;b&gt;분석&lt;/b&gt;으로 지금 음량과 바꿔야 할 크기를 확인합니다.</translation>
+        <location filename="../dialogs/help_window.py" line="93"/>
+        <source>Add MP3s with &lt;b&gt;Add Files&lt;/b&gt; or &lt;b&gt;Add Folder&lt;/b&gt;, or drag them onto the window. Check the current volume with &lt;b&gt;Track Analysis&lt;/b&gt;, then change it with &lt;b&gt;Track Gain&lt;/b&gt;.</source>
+        <translation>&lt;b&gt;파일 추가&lt;/b&gt;나 &lt;b&gt;폴더 추가&lt;/b&gt;로 MP3를 넣습니다. 창으로 끌어다 놓아도 됩니다. &lt;b&gt;트랙 분석&lt;/b&gt;으로 지금 음량을 확인하고, &lt;b&gt;트랙 게인&lt;/b&gt;으로 음량을 바꿉니다.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="60"/>
-        <source>Use &lt;b&gt;Gain&lt;/b&gt; to change the volume.</source>
-        <translation>&lt;b&gt;게인&lt;/b&gt;으로 음량을 바꿉니다.</translation>
+        <location filename="../dialogs/help_window.py" line="96"/>
+        <source>If files are selected, only those are processed; otherwise the whole list is. Undoing, clearing analysis and removing tags need a selection.</source>
+        <translation>파일을 선택하면 선택한 파일만, 선택하지 않으면 목록 전체를 처리합니다. 되돌리기, 분석 지우기, 태그 제거는 파일을 선택해야 합니다.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="63"/>
-        <source>Analysis and Gain</source>
-        <translation>분석과 게인</translation>
+        <location filename="../dialogs/help_window.py" line="99"/>
+        <source>Double-click a file to play it in your default app.</source>
+        <translation>파일을 더블클릭하면 기본 앱으로 재생됩니다.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="66"/>
-        <source>&lt;b&gt;Track Analysis&lt;/b&gt;: measures the volume of each file and shows the change needed to reach the target volume. Files are not changed.</source>
-        <translation>&lt;b&gt;트랙 분석&lt;/b&gt;: 파일마다 음량을 재고, 목표 볼륨에 맞추려면 얼마나 바꿔야 하는지 보여 줍니다. 파일은 바뀌지 않습니다.</translation>
+        <location filename="../dialogs/help_window.py" line="100"/>
+        <source>Track Analysis and Track Gain</source>
+        <translation>트랙 분석과 트랙 게인</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="69"/>
-        <source>&lt;b&gt;Track Gain&lt;/b&gt;: brings each file to the target volume on its own. Files are changed. Good for songs from different places.</source>
-        <translation>&lt;b&gt;트랙 게인&lt;/b&gt;: 파일마다 따로 목표 볼륨에 맞춥니다. 파일이 바뀝니다. 여러 곳에서 모은 곡에 알맞습니다.</translation>
+        <location filename="../dialogs/help_window.py" line="101"/>
+        <source>&lt;b&gt;Track Analysis&lt;/b&gt; measures the volume of each file and shows the change needed to reach the target volume. Files are not changed.</source>
+        <translation>&lt;b&gt;트랙 분석&lt;/b&gt;은 파일마다 음량을 재고, 목표 볼륨에 맞추려면 얼마나 바꿔야 하는지 보여 줍니다. 파일은 바뀌지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="71"/>
-        <source>&lt;b&gt;Album Analysis&lt;/b&gt;: measures the volume of a whole album and shows the change the album needs. Files are not changed.</source>
-        <translation>&lt;b&gt;앨범 분석&lt;/b&gt;: 앨범 전체의 음량을 재고, 앨범에 필요한 변경 크기를 보여 줍니다. 파일은 바뀌지 않습니다.</translation>
+        <location filename="../dialogs/help_window.py" line="104"/>
+        <source>&lt;b&gt;Track Gain&lt;/b&gt; brings each file to the target volume on its own. Files are changed. Good for songs from different places.</source>
+        <translation>&lt;b&gt;트랙 게인&lt;/b&gt;은 파일마다 따로 목표 볼륨에 맞춥니다. 파일이 바뀝니다. 여러 곳에서 모은 곡에 알맞습니다.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="73"/>
-        <source>&lt;b&gt;Album Gain&lt;/b&gt;: changes every song of an album by the same amount. Files are changed. Songs keep their volume differences.</source>
-        <translation>&lt;b&gt;앨범 게인&lt;/b&gt;: 앨범의 모든 곡을 같은 크기만큼 바꿉니다. 파일이 바뀝니다. 곡 사이의 음량 차이는 그대로 남습니다.</translation>
+        <location filename="../dialogs/help_window.py" line="107"/>
+        <source>Album Analysis and Album Gain</source>
+        <translation>앨범 분석과 앨범 게인</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="75"/>
+        <location filename="../dialogs/help_window.py" line="108"/>
+        <source>&lt;b&gt;Album Analysis&lt;/b&gt; measures the volume of a whole album and shows the change the album needs. Files are not changed.</source>
+        <translation>&lt;b&gt;앨범 분석&lt;/b&gt;은 앨범 전체의 음량을 재고, 앨범에 필요한 변경 크기를 보여 줍니다. 파일은 바뀌지 않습니다.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="110"/>
+        <source>&lt;b&gt;Album Gain&lt;/b&gt; changes every song of an album by the same amount. Files are changed. Songs keep their volume differences.</source>
+        <translation>&lt;b&gt;앨범 게인&lt;/b&gt;은 앨범의 모든 곡을 같은 크기만큼 바꿉니다. 파일이 바뀝니다. 곡 사이의 음량 차이는 그대로 남습니다.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="112"/>
+        <source>Each folder is one album. Turn off &lt;b&gt;Each folder is album&lt;/b&gt; in Options to treat all the files as one album.</source>
+        <translation>폴더 하나를 앨범 하나로 봅니다. 옵션의 &lt;b&gt;각 폴더를 앨범으로 취급&lt;/b&gt;을 끄면 대상 파일 전체를 앨범 하나로 봅니다.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="114"/>
+        <source>Constant Gain</source>
+        <translation>고정 게인</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="115"/>
+        <source>&lt;b&gt;Apply Constant Gain&lt;/b&gt; raises or lowers files by a fixed amount, without analysis. Files are changed. One step is 1.5 dB, and it can be applied to one channel only.</source>
+        <translation>&lt;b&gt;고정 게인 적용&lt;/b&gt;은 분석 없이 정한 만큼 올리거나 내립니다. 파일이 바뀝니다. 1단계는 1.5 dB이고, 한쪽 채널에만 적용할 수도 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="118"/>
+        <source>Maximizing features</source>
+        <translation>최대화 기능</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="119"/>
+        <source>Turn on &lt;b&gt;Enable &quot;Maximizing&quot; features&lt;/b&gt; in Options to show the menu items and column for raising files as far as they can go without clipping.</source>
+        <translation>옵션의 &lt;b&gt;&quot;최대화&quot; 기능 사용&lt;/b&gt;을 켜면 클리핑이 생기지 않는 한도까지 음량을 올리는 메뉴와 열이 보입니다.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="122"/>
+        <source>Applying them changes the files. This does not make volumes even, so files can still differ in volume afterwards.</source>
+        <translation>적용하면 파일이 바뀝니다. 음량을 고르게 맞추는 기능은 아니어서, 적용한 뒤에도 파일마다 음량이 다를 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="124"/>
+        <source>Clipping marks</source>
+        <translation>클리핑 표시</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="125"/>
+        <source>The &lt;b&gt;clip mark&lt;/b&gt; means the sound is expected to distort if the gain is applied. The &lt;b&gt;? mark&lt;/b&gt; means it may distort.</source>
+        <translation>&lt;b&gt;clip 표시&lt;/b&gt;는 게인을 적용하면 소리가 찌그러질 것으로 예상된다는 뜻이고, &lt;b&gt;? 표시&lt;/b&gt;는 찌그러질 수도 있다는 뜻입니다.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="127"/>
+        <source>Turn on &lt;b&gt;Don&apos;t clip when doing Track Gain&lt;/b&gt; in Options to lower Track Gain so that no clipping occurs.</source>
+        <translation>옵션의 &lt;b&gt;트랙 게인 적용 시 클리핑 방지&lt;/b&gt;를 켜면 클리핑이 생기지 않도록 트랙 게인을 낮춰 적용합니다.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="129"/>
+        <source>Undo and tags</source>
+        <translation>되돌리기와 태그</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="130"/>
+        <source>Files are not re-encoded, so sound quality is not reduced. You can reverse volume changes with &lt;b&gt;Undo Gain Changes&lt;/b&gt;.</source>
+        <translation>다시 인코딩하지 않아 음질이 나빠지지 않습니다. 바꾼 음량은 &lt;b&gt;게인 변경 되돌리기&lt;/b&gt;로 되돌릴 수 있습니다.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="132"/>
+        <source>The undo information is stored in the file&apos;s tag. Right-clicking a file and choosing &lt;b&gt;Remove Tags from Files&lt;/b&gt; deletes it too, and the changes can no longer be undone.</source>
+        <translation>되돌리기 정보는 파일의 태그에 있습니다. 파일을 오른쪽 클릭해 &lt;b&gt;파일에서 태그 제거&lt;/b&gt;를 하면 이 정보도 지워져 더는 되돌릴 수 없습니다.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="135"/>
+        <source>Turn on &lt;b&gt;Re-calculate (do not read tags)&lt;/b&gt; in Options to ignore stored values and analyze files again.</source>
+        <translation>옵션의 &lt;b&gt;다시 계산 (태그를 읽지 않음)&lt;/b&gt;을 켜면 저장된 값을 쓰지 않고 새로 분석합니다.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="137"/>
+        <source>Installing ffmpeg</source>
+        <translation>ffmpeg 설치</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="138"/>
+        <source>Analysis needs ffmpeg. It is not included with Gain dB, so install it separately.</source>
+        <translation>분석에는 ffmpeg가 필요합니다. Gain dB에 들어 있지 않으므로 따로 설치하세요.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="141"/>
+        <source>Keyboard shortcuts</source>
+        <translation>단축키</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="106"/>
         <source>If you choose a gain without analyzing, files are analyzed first.</source>
         <translation>분석하지 않고 게인을 누르면 먼저 분석한 뒤 적용합니다.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="78"/>
-        <source>Other features</source>
-        <translation>그 밖의 기능</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="81"/>
-        <source>&lt;b&gt;Apply Constant Gain&lt;/b&gt;: raises or lowers files by a fixed amount, without analysis. One step is 1.5 dB.</source>
-        <translation>&lt;b&gt;고정 게인 적용&lt;/b&gt;: 분석 없이 정한 만큼 올리거나 내립니다. 1단계는 1.5 dB입니다.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="83"/>
-        <source>&lt;b&gt;Enable &quot;Maximizing&quot; features&lt;/b&gt;: shows the menu items and column for raising files as far as they can go without clipping. This does not make volumes even.</source>
-        <translation>&lt;b&gt;&quot;최대화&quot; 기능 사용&lt;/b&gt;: 클리핑이 생기지 않는 한도까지 음량을 올리는 메뉴와 열을 보여 줍니다. 음량을 고르게 맞추는 기능은 아닙니다.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="91"/>
-        <source>&lt;b&gt;Each folder is album&lt;/b&gt;: turn it off to treat all the files as one album.</source>
-        <translation>&lt;b&gt;각 폴더를 앨범으로 취급&lt;/b&gt;: 끄면 대상 파일 전체를 앨범 하나로 봅니다.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="93"/>
-        <source>&lt;b&gt;Don&apos;t clip when doing Track Gain&lt;/b&gt;: lowers Track Gain so that no clipping occurs.</source>
-        <translation>&lt;b&gt;트랙 게인 적용 시 클리핑 방지&lt;/b&gt;: 클리핑이 생기지 않도록 트랙 게인을 낮춰 적용합니다.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="95"/>
-        <source>&lt;b&gt;Re-calculate (do not read tags)&lt;/b&gt;: ignores the values stored in files and analyzes them again.</source>
-        <translation>&lt;b&gt;다시 계산 (태그를 읽지 않음)&lt;/b&gt;: 파일에 저장된 값을 쓰지 않고 새로 분석합니다.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="99"/>
-        <source>Marks in the clipping columns</source>
-        <translation>클리핑 열의 표시</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="102"/>
-        <source>&lt;b&gt;clip mark&lt;/b&gt;: the sound is expected to distort if the gain is applied.</source>
-        <translation>&lt;b&gt;clip 표시&lt;/b&gt;: 게인을 적용하면 소리가 찌그러질 것으로 예상됩니다.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="104"/>
-        <source>&lt;b&gt;? mark&lt;/b&gt;: the sound may distort.</source>
-        <translation>&lt;b&gt;? 표시&lt;/b&gt;: 소리가 찌그러질 수도 있습니다.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="107"/>
-        <source>Good to know</source>
-        <translation>알아 두기</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="110"/>
-        <source>If files are selected, only those are processed; otherwise the whole list is.</source>
-        <translation>파일을 선택하면 선택한 파일만, 아니면 목록 전체를 처리합니다.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="112"/>
-        <source>Sound quality is not reduced, and &lt;b&gt;Undo Gain Changes&lt;/b&gt; can reverse the changes.</source>
-        <translation>음질은 나빠지지 않으며, &lt;b&gt;게인 변경 되돌리기&lt;/b&gt;로 되돌릴 수 있습니다.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="114"/>
-        <source>&lt;b&gt;Remove Tags from Files&lt;/b&gt; also deletes the undo information.</source>
-        <translation>&lt;b&gt;파일에서 태그 제거&lt;/b&gt;를 하면 되돌리기 정보도 지워집니다.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="115"/>
-        <source>Analysis needs ffmpeg.</source>
-        <translation>분석에는 ffmpeg가 필요합니다.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="117"/>
-        <source>Point at a menu item to see its description.</source>
-        <translation>메뉴 항목에 마우스를 올리면 설명이 나옵니다.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="88"/>
-        <source>Options</source>
-        <translation>옵션</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="116"/>
+        <location filename="../dialogs/help_window.py" line="140"/>
         <source>How to install ffmpeg</source>
         <translation>ffmpeg 설치 방법</translation>
     </message>
@@ -763,7 +773,7 @@
     <message>
         <location filename="../main_window.py" line="906"/>
         <location filename="../main_window.py" line="1092"/>
-        <location filename="../main_window.py" line="1896"/>
+        <location filename="../main_window.py" line="1902"/>
         <source>Remove Tags from Files</source>
         <translation>파일에서 태그 제거</translation>
     </message>
@@ -787,8 +797,8 @@
     </message>
     <message>
         <location filename="../main_window.py" line="1062"/>
-        <location filename="../main_window.py" line="1431"/>
-        <location filename="../main_window.py" line="1438"/>
+        <location filename="../main_window.py" line="1437"/>
+        <location filename="../main_window.py" line="1444"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
@@ -798,308 +808,308 @@
         <translation>준비됨</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1241"/>
+        <location filename="../main_window.py" line="1247"/>
         <source>Log write failed: %1</source>
         <translation>로그 기록 실패: %1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1358"/>
+        <location filename="../main_window.py" line="1364"/>
         <source>Column widths reset to defaults</source>
         <translation>열 너비를 기본값으로 초기화했습니다</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1382"/>
+        <location filename="../main_window.py" line="1388"/>
         <source>Cancelled - %1</source>
         <translation>취소됨 - %1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1429"/>
+        <location filename="../main_window.py" line="1435"/>
         <source>Pause</source>
         <translation>일시정지</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1435"/>
+        <location filename="../main_window.py" line="1441"/>
         <source>Rescan</source>
         <translation>다시 스캔</translation>
     </message>
     <message numerus="yes">
-        <location filename="../main_window.py" line="1443"/>
+        <location filename="../main_window.py" line="1449"/>
         <source>%n file(s)</source>
         <translation>
             <numerusform>파일 %n개</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1461"/>
+        <location filename="../main_window.py" line="1467"/>
         <source>Pausing after current file...</source>
         <translation>현재 파일 완료 후 일시정지합니다...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1463"/>
+        <location filename="../main_window.py" line="1469"/>
         <source>Cancelling...</source>
         <translation>취소하는 중...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1513"/>
+        <location filename="../main_window.py" line="1519"/>
         <source>Scanning tags %1/%2</source>
         <translation>태그 읽는 중 %1/%2</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1521"/>
+        <location filename="../main_window.py" line="1527"/>
         <source>Busy - wait for the current task</source>
         <translation>작업 중 - 현재 작업이 끝날 때까지 기다려 주세요</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1525"/>
+        <location filename="../main_window.py" line="1531"/>
         <source>No .mp3 files found</source>
         <translation>.mp3 파일을 찾을 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1530"/>
+        <location filename="../main_window.py" line="1536"/>
         <source>No new files, %1 total</source>
         <translation>새 파일 없음, 전체 %1개</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1539"/>
+        <location filename="../main_window.py" line="1545"/>
         <source>Added %1 file(s), %2 total</source>
         <translation>%1개 파일 추가, 전체 %2개</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1544"/>
+        <location filename="../main_window.py" line="1550"/>
         <source>Added %1 file(s), %2 total - scanning tags...</source>
         <translation>%1개 파일 추가, 전체 %2개 - 태그 읽는 중...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1552"/>
+        <location filename="../main_window.py" line="1558"/>
         <source>Add MP3 files</source>
         <translation>MP3 파일 추가</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1553"/>
+        <location filename="../main_window.py" line="1559"/>
         <source>MP3 files (*.mp3);;All files (*.*)</source>
         <translation>MP3 파일 (*.mp3);;모든 파일 (*.*)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1559"/>
+        <location filename="../main_window.py" line="1565"/>
         <source>Add folder</source>
         <translation>폴더 추가</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1573"/>
+        <location filename="../main_window.py" line="1579"/>
         <source>ffmpeg not found</source>
         <translation>ffmpeg를 찾을 수 없음</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1574"/>
+        <location filename="../main_window.py" line="1580"/>
         <source>Analysis needs ffmpeg and ffprobe, but they were not found.</source>
         <translation>분석에는 ffmpeg와 ffprobe가 필요하지만 찾지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1576"/>
+        <location filename="../main_window.py" line="1582"/>
         <source>How to install ffmpeg</source>
         <translation>ffmpeg 설치 방법</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1599"/>
+        <location filename="../main_window.py" line="1605"/>
         <source>Nothing to analyze (all selected files already have values)</source>
         <translation>분석할 대상이 없습니다 (선택한 파일에 이미 값이 있음)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1627"/>
+        <location filename="../main_window.py" line="1633"/>
         <source>Analyzing %1 file(s)...</source>
         <translation>%1개 파일 분석 중...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1648"/>
+        <location filename="../main_window.py" line="1654"/>
         <source>Nothing to apply (all target files already at target)</source>
         <translation>적용할 대상이 없습니다 (모든 대상 파일이 이미 목표값임)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1682"/>
+        <location filename="../main_window.py" line="1688"/>
         <source>Applying gain to %1 file(s)...</source>
         <translation>%1개 파일에 게인 적용 중...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1700"/>
-        <location filename="../main_window.py" line="1961"/>
+        <location filename="../main_window.py" line="1706"/>
+        <location filename="../main_window.py" line="1967"/>
         <source>No files to analyze</source>
         <translation>분석할 파일이 없습니다</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1732"/>
+        <location filename="../main_window.py" line="1738"/>
         <source>Analyzing %1 file(s) in %2 album(s)...</source>
         <translation>앨범 %2개의 파일 %1개 분석 중...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1764"/>
+        <location filename="../main_window.py" line="1770"/>
         <source>No files to apply</source>
         <translation>적용할 파일이 없습니다</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1803"/>
+        <location filename="../main_window.py" line="1809"/>
         <source>Applying album gain to %1 file(s) in %2 album(s)...</source>
         <translation>앨범 %2개의 파일 %1개에 앨범 게인 적용 중...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1836"/>
+        <location filename="../main_window.py" line="1842"/>
         <source>File not found: %1</source>
         <translation>파일을 찾을 수 없음: %1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1841"/>
+        <location filename="../main_window.py" line="1847"/>
         <source>Could not open file: %1</source>
         <translation>파일을 열 수 없음: %1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1855"/>
+        <location filename="../main_window.py" line="1861"/>
         <source>Target set to %1 dB</source>
         <translation>목표를 %1 dB로 설정</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1886"/>
+        <location filename="../main_window.py" line="1892"/>
         <source>Cleared analysis of %1 file(s)</source>
         <translation>%1개 파일의 분석 값을 지움</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1897"/>
+        <location filename="../main_window.py" line="1903"/>
         <source>Remove tags from %1 file(s)? The undo information is removed too, so gain changes can no longer be undone.</source>
         <translation>%1개 파일의 태그를 제거할까요? 되돌리기 정보도 함께 지워져 게인 변경을 되돌릴 수 없게 됩니다.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1932"/>
+        <location filename="../main_window.py" line="1938"/>
         <source>Note on Maximizing</source>
         <translation>최대화 안내</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1933"/>
+        <location filename="../main_window.py" line="1939"/>
         <source>Maximizing raises each file as far as it can go without clipping. It is not volume normalizing: maximized files can still sound louder or quieter than each other. Use Track Gain or Album Gain to make volumes even.</source>
         <translation>최대화는 각 파일을 클리핑이 생기지 않는 한도까지 키웁니다. 음량 정규화가 아니므로 최대화한 파일끼리도 더 크거나 작게 들릴 수 있습니다. 음량을 고르게 하려면 트랙 게인이나 앨범 게인을 쓰세요.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2010"/>
+        <location filename="../main_window.py" line="2016"/>
         <source>No files selected</source>
         <translation>선택된 파일이 없습니다</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2017"/>
+        <location filename="../main_window.py" line="2023"/>
         <source>Undoing</source>
         <translation>되돌리는 중</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2018"/>
+        <location filename="../main_window.py" line="2024"/>
         <source>Changing gain</source>
         <translation>게인 변경 중</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2019"/>
+        <location filename="../main_window.py" line="2025"/>
         <source>Finding max amplitude</source>
         <translation>최대 진폭 구하는 중</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2020"/>
+        <location filename="../main_window.py" line="2026"/>
         <source>Applying max no-clip gain</source>
         <translation>클리핑 없는 최대 게인 적용 중</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2021"/>
+        <location filename="../main_window.py" line="2027"/>
         <source>Removing tags</source>
         <translation>태그 제거 중</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2040"/>
+        <location filename="../main_window.py" line="2046"/>
         <source>Undoing %1 file(s)...</source>
         <translation>%1개 파일 되돌리는 중...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2041"/>
+        <location filename="../main_window.py" line="2047"/>
         <source>Applying constant gain to %1 file(s)...</source>
         <translation>%1개 파일에 고정 게인 적용 중...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2042"/>
+        <location filename="../main_window.py" line="2048"/>
         <source>Finding max amplitude of %1 file(s)...</source>
         <translation>%1개 파일의 최대 진폭 구하는 중...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2043"/>
+        <location filename="../main_window.py" line="2049"/>
         <source>Applying max no-clip gain to %1 file(s)...</source>
         <translation>%1개 파일에 클리핑 없는 최대 게인 적용 중...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2044"/>
+        <location filename="../main_window.py" line="2050"/>
         <source>Removing tags from %1 file(s)...</source>
         <translation>%1개 파일의 태그 제거 중...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2052"/>
+        <location filename="../main_window.py" line="2058"/>
         <source>Scanning tags %1/%2 - %3</source>
         <translation>태그 읽는 중 %1/%2 - %3</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2077"/>
+        <location filename="../main_window.py" line="2083"/>
         <source>Paused - scanned %1/%2 tag(s). Press Rescan to continue.</source>
         <translation>일시 정지 - 태그 %1/%2개 읽음. 계속하려면 다시 스캔을 누르세요.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2083"/>
+        <location filename="../main_window.py" line="2089"/>
         <source>Tag scan done - %1 file(s) total</source>
         <translation>태그 읽기 완료 - 전체 %1개 파일</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2091"/>
         <location filename="../main_window.py" line="2097"/>
-        <location filename="../main_window.py" line="2178"/>
-        <location filename="../main_window.py" line="2189"/>
+        <location filename="../main_window.py" line="2103"/>
+        <location filename="../main_window.py" line="2184"/>
+        <location filename="../main_window.py" line="2195"/>
         <source>Analyzing</source>
         <translation>분석 중</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2147"/>
+        <location filename="../main_window.py" line="2153"/>
         <source>Analyzed %1 file(s)</source>
         <translation>%1개 파일 분석 완료</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2149"/>
-        <location filename="../main_window.py" line="2250"/>
-        <location filename="../main_window.py" line="2319"/>
+        <location filename="../main_window.py" line="2155"/>
+        <location filename="../main_window.py" line="2256"/>
+        <location filename="../main_window.py" line="2325"/>
         <source>%1 failed</source>
         <translation>%1개 실패</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2180"/>
-        <location filename="../main_window.py" line="2191"/>
-        <location filename="../main_window.py" line="2206"/>
+        <location filename="../main_window.py" line="2186"/>
+        <location filename="../main_window.py" line="2197"/>
+        <location filename="../main_window.py" line="2212"/>
         <source>Applying</source>
         <translation>적용 중</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2246"/>
+        <location filename="../main_window.py" line="2252"/>
         <source>Applied gain to %1 file(s)</source>
         <translation>%1개 파일에 게인 적용 완료</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2248"/>
+        <location filename="../main_window.py" line="2254"/>
         <source>%1 already at target</source>
         <translation>%1개는 이미 목표값</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2312"/>
+        <location filename="../main_window.py" line="2318"/>
         <source>Undone %1 file(s)</source>
         <translation>%1개 파일 되돌림</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2313"/>
-        <location filename="../main_window.py" line="2315"/>
+        <location filename="../main_window.py" line="2319"/>
+        <location filename="../main_window.py" line="2321"/>
         <source>Changed gain of %1 file(s)</source>
         <translation>%1개 파일의 게인 변경함</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2314"/>
+        <location filename="../main_window.py" line="2320"/>
         <source>Found max amplitude of %1 file(s)</source>
         <translation>%1개 파일의 최대 진폭 구함</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2316"/>
+        <location filename="../main_window.py" line="2322"/>
         <source>Removed tags from %1 file(s)</source>
         <translation>%1개 파일의 태그 제거 완료</translation>
     </message>

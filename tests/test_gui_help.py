@@ -63,12 +63,15 @@ class HelpWindowTest(WindowTestBase):
         from gui.i18n import install_translator
         self.addCleanup(install_translator, self.app, "en")
         self.f1()
-        browser = self.win._help_window.browser
+        topics, browser = self.win._help_window.topics, self.win._help_window.browser
+        self.assertEqual(topics.currentRow(), 0)
+        topics.setCurrentRow(7)
         self.assertIn("README.md#", browser.toHtml())
         self.win._current_language = "ko"
         install_translator(self.app, "ko")
         self.app.processEvents()
-        self.assertIn("기본 순서", browser.toPlainText())
+        self.assertEqual(topics.currentRow(), 7)
+        self.assertIn("ffmpeg 설치\n", browser.toPlainText())
         self.assertIn("README.ko.md#", browser.toHtml())
         self.assertEqual(self.win._help_window.windowTitle(), "Gain dB 도움말")
         with mock.patch.object(browser, "setHtml") as set_html:
@@ -98,38 +101,66 @@ class HelpWindowTest(WindowTestBase):
 
 
 class HelpTextTest(WindowTestBase):
-    HEADINGS = ("Basic steps", "Analysis and Gain", "Other features", "Options",
-                "Marks in the clipping columns", "Good to know")
-    NAMES = ("Analysis", "Add Files", "Add Folder", "Track Analysis", "Album Analysis",
+    NAMES = ("Add Files", "Add Folder", "Track Analysis", "Album Analysis",
              "Track Gain", "Album Gain", "Apply Constant Gain...",
              "Enable \"Maximizing\" features", "Each folder is album",
              "Don't clip when doing Track Gain", "Re-calculate (do not read tags)",
              "Undo Gain Changes", "Remove Tags from Files")
 
-    def test_names_match_screen_and_page_fits_in_every_language(self):
+    def test_names_match_screen_and_topics_fit_in_every_language(self):
         from PySide6.QtCore import QCoreApplication
-        from gui.dialogs.help_window import HelpWindow
         from gui.i18n import LANGUAGES, install_translator
         self.addCleanup(install_translator, self.app, "en")
-        tr = QCoreApplication.translate
+        self.win.act_help.trigger()
+        window = self.win._help_window
+        self.addCleanup(window.close)
         for lang in LANGUAGES:
             with self.subTest(lang=lang):
                 self.assertEqual(install_translator(self.app, lang), lang)
-                window = HelpWindow()
-                self.addCleanup(window.deleteLater)
-                window.render_text("https://example.invalid/")
-                window.show()
-                self.app.processEvents()
-                page = window._html()
-                self.assertEqual(re.findall(r"<h3>(.*?)</h3>", page),
-                                 [tr("HelpWindow", h) for h in self.HEADINGS])
-                bold = {html.unescape(b) for b in re.findall(r"<b>(.*?)</b>", page)}
-                on_screen = {tr("MainWindow", n).rstrip(".") for n in self.NAMES}
+                self.win._retranslate_ui()
+                pages = window._pages()
+                self.assertEqual([window.topics.item(i).text() for i in range(9)],
+                                 [title for title, _body in pages])
+                text = "".join(body for _title, body in pages[:-1])
+                bold = {html.unescape(b) for b in re.findall(r"<b>(.*?)</b>", text)}
+                on_screen = {QCoreApplication.translate("MainWindow", n).rstrip(".")
+                             for n in self.NAMES}
                 self.assertEqual(on_screen - bold, set())
-                # 화면 이름이 아닌 굵은 글씨는 Gain, clip 표시, ? 표시 셋뿐이다.
-                self.assertEqual(len(bold - on_screen), 3, bold - on_screen)
-                self.assertEqual(window.browser.horizontalScrollBar().maximum(), 0)
-                window.close()
+                # 화면 이름이 아닌 굵은 글씨는 clip 표시, ? 표시 둘뿐이다.
+                self.assertEqual(len(bold - on_screen), 2, bold - on_screen)
+                self.assertEqual(window.topics.horizontalScrollBar().maximum(), 0)
+                for row in range(window.topics.count()):
+                    window.topics.setCurrentRow(row)
+                    self.assertIn(pages[row][0], window.browser.toPlainText())
+                    self.assertEqual(window.browser.horizontalScrollBar().maximum(), 0)
+
+    def test_shortcut_table_follows_actions(self):
+        self.win.act_help.trigger()
+        window = self.win._help_window
+        self.addCleanup(window.close)
+        window.topics.setCurrentRow(8)
+        shown = window.browser.toPlainText()
+        self.assertIn(self.win.act_gain.text(), shown)
+        self.assertNotIn(self.win.act_max_noclip_each.text(), shown)
+        with mock.patch.object(self.mw.QMessageBox, "information"):
+            self.win.act_maximizing.setChecked(True)
+        window.topics.setCurrentRow(0)
+        window.topics.setCurrentRow(8)
+        self.assertIn(self.win.act_max_noclip_each.text(), window.browser.toPlainText())
+
+
+class DoubleClickTest(WindowTestBase):
+    def test_double_click_plays_file(self):
+        """도움말에 적은 더블클릭 재생."""
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        table = self.win.table
+        with mock.patch.object(self.mw, "open_with_default_app") as play, \
+                mock.patch.object(self.mw.os.path, "exists", return_value=True):
+            pos = table.visualRect(table.model().index(1, 0)).center()
+            QTest.mouseClick(table.viewport(), Qt.MouseButton.LeftButton, pos=pos)
+            QTest.mouseDClick(table.viewport(), Qt.MouseButton.LeftButton, pos=pos)
+        play.assert_called_once_with("b.mp3")
 
 
 if __name__ == "__main__":

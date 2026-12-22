@@ -146,142 +146,152 @@
 <context>
     <name>HelpWindow</name>
     <message>
-        <location filename="../dialogs/help_window.py" line="46"/>
+        <location filename="../dialogs/help_window.py" line="60"/>
         <source>%1 Help</source>
         <translation>Ayuda de %1</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="54"/>
-        <source>Basic steps</source>
-        <translation>Pasos básicos</translation>
+        <location filename="../dialogs/help_window.py" line="81"/>
+        <source>Remove the selected files from the list</source>
+        <translation>Quitar de la lista los archivos seleccionados</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="57"/>
-        <source>Add MP3s with &lt;b&gt;Add Files&lt;/b&gt; or &lt;b&gt;Add Folder&lt;/b&gt;.</source>
-        <translation>Añada archivos MP3 con &lt;b&gt;Añadir archivos&lt;/b&gt; o &lt;b&gt;Añadir carpeta&lt;/b&gt;.</translation>
+        <location filename="../dialogs/help_window.py" line="92"/>
+        <source>Quick start</source>
+        <translation>Inicio rápido</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="58"/>
-        <source>Use &lt;b&gt;Analysis&lt;/b&gt; to see the current volume and the change needed.</source>
-        <translation>Use &lt;b&gt;Análisis&lt;/b&gt; para ver el volumen actual y el cambio necesario.</translation>
+        <location filename="../dialogs/help_window.py" line="93"/>
+        <source>Add MP3s with &lt;b&gt;Add Files&lt;/b&gt; or &lt;b&gt;Add Folder&lt;/b&gt;, or drag them onto the window. Check the current volume with &lt;b&gt;Track Analysis&lt;/b&gt;, then change it with &lt;b&gt;Track Gain&lt;/b&gt;.</source>
+        <translation>Añada archivos MP3 con &lt;b&gt;Añadir archivos&lt;/b&gt; o &lt;b&gt;Añadir carpeta&lt;/b&gt;, o arrástrelos a la ventana. Compruebe el volumen actual con &lt;b&gt;Análisis de pista&lt;/b&gt; y cámbielo con &lt;b&gt;Ganancia de pista&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="60"/>
-        <source>Use &lt;b&gt;Gain&lt;/b&gt; to change the volume.</source>
-        <translation>Use &lt;b&gt;Ganancia&lt;/b&gt; para cambiar el volumen.</translation>
+        <location filename="../dialogs/help_window.py" line="96"/>
+        <source>If files are selected, only those are processed; otherwise the whole list is. Undoing, clearing analysis and removing tags need a selection.</source>
+        <translation>Si hay archivos seleccionados, solo se procesan esos; si no, se procesa toda la lista. Para deshacer, borrar el análisis y quitar etiquetas hay que seleccionar archivos.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="63"/>
-        <source>Analysis and Gain</source>
-        <translation>Análisis y ganancia</translation>
+        <location filename="../dialogs/help_window.py" line="99"/>
+        <source>Double-click a file to play it in your default app.</source>
+        <translation>Haga doble clic en un archivo para reproducirlo en la aplicación predeterminada.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="66"/>
-        <source>&lt;b&gt;Track Analysis&lt;/b&gt;: measures the volume of each file and shows the change needed to reach the target volume. Files are not changed.</source>
-        <translation>&lt;b&gt;Análisis de pista&lt;/b&gt;: mide el volumen de cada archivo y muestra el cambio necesario para alcanzar el volumen objetivo. No modifica los archivos.</translation>
+        <location filename="../dialogs/help_window.py" line="100"/>
+        <source>Track Analysis and Track Gain</source>
+        <translation>Análisis y ganancia de pista</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="69"/>
-        <source>&lt;b&gt;Track Gain&lt;/b&gt;: brings each file to the target volume on its own. Files are changed. Good for songs from different places.</source>
-        <translation>&lt;b&gt;Ganancia de pista&lt;/b&gt;: lleva cada archivo por separado al volumen objetivo. Modifica los archivos. Adecuado para canciones de distinta procedencia.</translation>
+        <location filename="../dialogs/help_window.py" line="101"/>
+        <source>&lt;b&gt;Track Analysis&lt;/b&gt; measures the volume of each file and shows the change needed to reach the target volume. Files are not changed.</source>
+        <translation>&lt;b&gt;Análisis de pista&lt;/b&gt; mide el volumen de cada archivo y muestra el cambio necesario para alcanzar el volumen objetivo. No modifica los archivos.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="71"/>
-        <source>&lt;b&gt;Album Analysis&lt;/b&gt;: measures the volume of a whole album and shows the change the album needs. Files are not changed.</source>
-        <translation>&lt;b&gt;Análisis de álbum&lt;/b&gt;: mide el volumen de todo el álbum y muestra el cambio que necesita. No modifica los archivos.</translation>
+        <location filename="../dialogs/help_window.py" line="104"/>
+        <source>&lt;b&gt;Track Gain&lt;/b&gt; brings each file to the target volume on its own. Files are changed. Good for songs from different places.</source>
+        <translation>&lt;b&gt;Ganancia de pista&lt;/b&gt; lleva cada archivo por separado al volumen objetivo. Modifica los archivos. Adecuado para canciones de distinta procedencia.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="73"/>
-        <source>&lt;b&gt;Album Gain&lt;/b&gt;: changes every song of an album by the same amount. Files are changed. Songs keep their volume differences.</source>
-        <translation>&lt;b&gt;Ganancia de álbum&lt;/b&gt;: cambia todas las canciones de un álbum en la misma cantidad. Modifica los archivos. Se conservan las diferencias de volumen entre canciones.</translation>
+        <location filename="../dialogs/help_window.py" line="107"/>
+        <source>Album Analysis and Album Gain</source>
+        <translation>Análisis y ganancia de álbum</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="75"/>
+        <location filename="../dialogs/help_window.py" line="108"/>
+        <source>&lt;b&gt;Album Analysis&lt;/b&gt; measures the volume of a whole album and shows the change the album needs. Files are not changed.</source>
+        <translation>&lt;b&gt;Análisis de álbum&lt;/b&gt; mide el volumen de todo el álbum y muestra el cambio que necesita. No modifica los archivos.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="110"/>
+        <source>&lt;b&gt;Album Gain&lt;/b&gt; changes every song of an album by the same amount. Files are changed. Songs keep their volume differences.</source>
+        <translation>&lt;b&gt;Ganancia de álbum&lt;/b&gt; cambia todas las canciones de un álbum en la misma cantidad. Modifica los archivos. Se conservan las diferencias de volumen entre canciones.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="112"/>
+        <source>Each folder is one album. Turn off &lt;b&gt;Each folder is album&lt;/b&gt; in Options to treat all the files as one album.</source>
+        <translation>Cada carpeta es un álbum. Desactive &lt;b&gt;Cada carpeta es un álbum&lt;/b&gt; en Opciones para tratar todos los archivos como un solo álbum.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="114"/>
+        <source>Constant Gain</source>
+        <translation>Ganancia constante</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="115"/>
+        <source>&lt;b&gt;Apply Constant Gain&lt;/b&gt; raises or lowers files by a fixed amount, without analysis. Files are changed. One step is 1.5 dB, and it can be applied to one channel only.</source>
+        <translation>&lt;b&gt;Aplicar ganancia constante&lt;/b&gt; sube o baja los archivos una cantidad fija, sin análisis. Modifica los archivos. Un paso equivale a 1.5 dB y se puede aplicar a un solo canal.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="118"/>
+        <source>Maximizing features</source>
+        <translation>Funciones de maximización</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="119"/>
+        <source>Turn on &lt;b&gt;Enable &quot;Maximizing&quot; features&lt;/b&gt; in Options to show the menu items and column for raising files as far as they can go without clipping.</source>
+        <translation>Active &lt;b&gt;Activar las funciones de &quot;maximización&quot;&lt;/b&gt; en Opciones para mostrar los menús y la columna que permiten subir los archivos todo lo posible sin saturación.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="122"/>
+        <source>Applying them changes the files. This does not make volumes even, so files can still differ in volume afterwards.</source>
+        <translation>Al aplicarlas se modifican los archivos. No igualan los volúmenes, así que después los archivos pueden seguir teniendo volúmenes distintos.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="124"/>
+        <source>Clipping marks</source>
+        <translation>Marcas de saturación</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="125"/>
+        <source>The &lt;b&gt;clip mark&lt;/b&gt; means the sound is expected to distort if the gain is applied. The &lt;b&gt;? mark&lt;/b&gt; means it may distort.</source>
+        <translation>La &lt;b&gt;marca clip&lt;/b&gt; significa que se espera que el sonido se distorsione si se aplica la ganancia. La &lt;b&gt;marca ?&lt;/b&gt; significa que podría distorsionarse.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="127"/>
+        <source>Turn on &lt;b&gt;Don&apos;t clip when doing Track Gain&lt;/b&gt; in Options to lower Track Gain so that no clipping occurs.</source>
+        <translation>Active &lt;b&gt;No saturar al aplicar ganancia de pista&lt;/b&gt; en Opciones para reducir la ganancia de pista de modo que no haya saturación.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="129"/>
+        <source>Undo and tags</source>
+        <translation>Deshacer y etiquetas</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="130"/>
+        <source>Files are not re-encoded, so sound quality is not reduced. You can reverse volume changes with &lt;b&gt;Undo Gain Changes&lt;/b&gt;.</source>
+        <translation>Los archivos no se vuelven a codificar, por lo que no se pierde calidad de sonido. Los cambios de volumen se pueden revertir con &lt;b&gt;Deshacer cambios de ganancia&lt;/b&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="132"/>
+        <source>The undo information is stored in the file&apos;s tag. Right-clicking a file and choosing &lt;b&gt;Remove Tags from Files&lt;/b&gt; deletes it too, and the changes can no longer be undone.</source>
+        <translation>La información para deshacer se guarda en la etiqueta del archivo. Si hace clic derecho en un archivo y elige &lt;b&gt;Quitar etiquetas de los archivos&lt;/b&gt;, también se borra y los cambios ya no se pueden deshacer.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="135"/>
+        <source>Turn on &lt;b&gt;Re-calculate (do not read tags)&lt;/b&gt; in Options to ignore stored values and analyze files again.</source>
+        <translation>Active &lt;b&gt;Recalcular (no leer etiquetas)&lt;/b&gt; en Opciones para ignorar los valores guardados y volver a analizar los archivos.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="137"/>
+        <source>Installing ffmpeg</source>
+        <translation>Instalar ffmpeg</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="138"/>
+        <source>Analysis needs ffmpeg. It is not included with Gain dB, so install it separately.</source>
+        <translation>El análisis necesita ffmpeg. No se incluye con Gain dB, así que debe instalarlo por separado.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="141"/>
+        <source>Keyboard shortcuts</source>
+        <translation>Atajos de teclado</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="106"/>
         <source>If you choose a gain without analyzing, files are analyzed first.</source>
         <translation>Si aplica una ganancia sin analizar, los archivos se analizan primero.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="78"/>
-        <source>Other features</source>
-        <translation>Otras funciones</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="81"/>
-        <source>&lt;b&gt;Apply Constant Gain&lt;/b&gt;: raises or lowers files by a fixed amount, without analysis. One step is 1.5 dB.</source>
-        <translation>&lt;b&gt;Aplicar ganancia constante&lt;/b&gt;: sube o baja los archivos una cantidad fija, sin análisis. Un paso equivale a 1.5 dB.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="83"/>
-        <source>&lt;b&gt;Enable &quot;Maximizing&quot; features&lt;/b&gt;: shows the menu items and column for raising files as far as they can go without clipping. This does not make volumes even.</source>
-        <translation>&lt;b&gt;Activar las funciones de &quot;maximización&quot;&lt;/b&gt;: muestra los menús y la columna para subir los archivos todo lo posible sin saturación. No iguala los volúmenes.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="91"/>
-        <source>&lt;b&gt;Each folder is album&lt;/b&gt;: turn it off to treat all the files as one album.</source>
-        <translation>&lt;b&gt;Cada carpeta es un álbum&lt;/b&gt;: desactívelo para tratar todos los archivos como un solo álbum.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="93"/>
-        <source>&lt;b&gt;Don&apos;t clip when doing Track Gain&lt;/b&gt;: lowers Track Gain so that no clipping occurs.</source>
-        <translation>&lt;b&gt;No saturar al aplicar ganancia de pista&lt;/b&gt;: reduce la ganancia de pista para que no haya saturación.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="95"/>
-        <source>&lt;b&gt;Re-calculate (do not read tags)&lt;/b&gt;: ignores the values stored in files and analyzes them again.</source>
-        <translation>&lt;b&gt;Recalcular (no leer etiquetas)&lt;/b&gt;: ignora los valores guardados en los archivos y vuelve a analizarlos.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="99"/>
-        <source>Marks in the clipping columns</source>
-        <translation>Marcas en las columnas de saturación</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="102"/>
-        <source>&lt;b&gt;clip mark&lt;/b&gt;: the sound is expected to distort if the gain is applied.</source>
-        <translation>&lt;b&gt;Marca clip&lt;/b&gt;: se espera que el sonido se distorsione si se aplica la ganancia.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="104"/>
-        <source>&lt;b&gt;? mark&lt;/b&gt;: the sound may distort.</source>
-        <translation>&lt;b&gt;Marca ?&lt;/b&gt;: el sonido podría distorsionarse.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="107"/>
-        <source>Good to know</source>
-        <translation>Conviene saber</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="110"/>
-        <source>If files are selected, only those are processed; otherwise the whole list is.</source>
-        <translation>Si hay archivos seleccionados, solo se procesan esos; si no, se procesa toda la lista.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="112"/>
-        <source>Sound quality is not reduced, and &lt;b&gt;Undo Gain Changes&lt;/b&gt; can reverse the changes.</source>
-        <translation>No se pierde calidad de sonido, y los cambios se pueden revertir con &lt;b&gt;Deshacer cambios de ganancia&lt;/b&gt;.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="114"/>
-        <source>&lt;b&gt;Remove Tags from Files&lt;/b&gt; also deletes the undo information.</source>
-        <translation>&lt;b&gt;Quitar etiquetas de los archivos&lt;/b&gt; también borra la información para deshacer.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="115"/>
-        <source>Analysis needs ffmpeg.</source>
-        <translation>El análisis necesita ffmpeg.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="117"/>
-        <source>Point at a menu item to see its description.</source>
-        <translation>Coloque el puntero sobre un elemento del menú para ver su descripción.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="88"/>
-        <source>Options</source>
-        <translation>Opciones</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="116"/>
+        <location filename="../dialogs/help_window.py" line="140"/>
         <source>How to install ffmpeg</source>
         <translation>Cómo instalar ffmpeg</translation>
     </message>
@@ -763,7 +773,7 @@
     <message>
         <location filename="../main_window.py" line="906"/>
         <location filename="../main_window.py" line="1092"/>
-        <location filename="../main_window.py" line="1896"/>
+        <location filename="../main_window.py" line="1902"/>
         <source>Remove Tags from Files</source>
         <translation>Quitar etiquetas de los archivos</translation>
     </message>
@@ -787,8 +797,8 @@
     </message>
     <message>
         <location filename="../main_window.py" line="1062"/>
-        <location filename="../main_window.py" line="1431"/>
-        <location filename="../main_window.py" line="1438"/>
+        <location filename="../main_window.py" line="1437"/>
+        <location filename="../main_window.py" line="1444"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -798,32 +808,32 @@
         <translation>Listo</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1241"/>
+        <location filename="../main_window.py" line="1247"/>
         <source>Log write failed: %1</source>
         <translation>Error al escribir el registro: %1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1358"/>
+        <location filename="../main_window.py" line="1364"/>
         <source>Column widths reset to defaults</source>
         <translation>Anchos de columna restablecidos</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1382"/>
+        <location filename="../main_window.py" line="1388"/>
         <source>Cancelled - %1</source>
         <translation>Cancelado - %1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1429"/>
+        <location filename="../main_window.py" line="1435"/>
         <source>Pause</source>
         <translation>Pausa</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1435"/>
+        <location filename="../main_window.py" line="1441"/>
         <source>Rescan</source>
         <translation>Volver a escanear</translation>
     </message>
     <message numerus="yes">
-        <location filename="../main_window.py" line="1443"/>
+        <location filename="../main_window.py" line="1449"/>
         <source>%n file(s)</source>
         <translation>
             <numerusform>%n archivo</numerusform>
@@ -831,276 +841,276 @@
         </translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1461"/>
+        <location filename="../main_window.py" line="1467"/>
         <source>Pausing after current file...</source>
         <translation>Se pausará tras el archivo actual...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1463"/>
+        <location filename="../main_window.py" line="1469"/>
         <source>Cancelling...</source>
         <translation>Cancelando...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1513"/>
+        <location filename="../main_window.py" line="1519"/>
         <source>Scanning tags %1/%2</source>
         <translation>Leyendo etiquetas %1/%2</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1521"/>
+        <location filename="../main_window.py" line="1527"/>
         <source>Busy - wait for the current task</source>
         <translation>Ocupado - espere a que termine la tarea actual</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1525"/>
+        <location filename="../main_window.py" line="1531"/>
         <source>No .mp3 files found</source>
         <translation>No se encontraron archivos .mp3</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1530"/>
+        <location filename="../main_window.py" line="1536"/>
         <source>No new files, %1 total</source>
         <translation>No hay archivos nuevos, %1 en total</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1539"/>
+        <location filename="../main_window.py" line="1545"/>
         <source>Added %1 file(s), %2 total</source>
         <translation>%1 archivo(s) añadido(s), %2 en total</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1544"/>
+        <location filename="../main_window.py" line="1550"/>
         <source>Added %1 file(s), %2 total - scanning tags...</source>
         <translation>%1 archivo(s) añadido(s), %2 en total - leyendo etiquetas...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1552"/>
+        <location filename="../main_window.py" line="1558"/>
         <source>Add MP3 files</source>
         <translation>Añadir archivos MP3</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1553"/>
+        <location filename="../main_window.py" line="1559"/>
         <source>MP3 files (*.mp3);;All files (*.*)</source>
         <translation>Archivos MP3 (*.mp3);;Todos los archivos (*.*)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1559"/>
+        <location filename="../main_window.py" line="1565"/>
         <source>Add folder</source>
         <translation>Añadir carpeta</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1573"/>
+        <location filename="../main_window.py" line="1579"/>
         <source>ffmpeg not found</source>
         <translation>No se encontró ffmpeg</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1574"/>
+        <location filename="../main_window.py" line="1580"/>
         <source>Analysis needs ffmpeg and ffprobe, but they were not found.</source>
         <translation>El análisis necesita ffmpeg y ffprobe, pero no se encontraron.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1576"/>
+        <location filename="../main_window.py" line="1582"/>
         <source>How to install ffmpeg</source>
         <translation>Cómo instalar ffmpeg</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1599"/>
+        <location filename="../main_window.py" line="1605"/>
         <source>Nothing to analyze (all selected files already have values)</source>
         <translation>Nada que analizar (todos los archivos seleccionados ya tienen valores)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1627"/>
+        <location filename="../main_window.py" line="1633"/>
         <source>Analyzing %1 file(s)...</source>
         <translation>Analizando %1 archivo(s)...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1648"/>
+        <location filename="../main_window.py" line="1654"/>
         <source>Nothing to apply (all target files already at target)</source>
         <translation>Nada que aplicar (todos los archivos ya están en el objetivo)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1682"/>
+        <location filename="../main_window.py" line="1688"/>
         <source>Applying gain to %1 file(s)...</source>
         <translation>Aplicando ganancia a %1 archivo(s)...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1700"/>
-        <location filename="../main_window.py" line="1961"/>
+        <location filename="../main_window.py" line="1706"/>
+        <location filename="../main_window.py" line="1967"/>
         <source>No files to analyze</source>
         <translation>No hay archivos para analizar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1732"/>
+        <location filename="../main_window.py" line="1738"/>
         <source>Analyzing %1 file(s) in %2 album(s)...</source>
         <translation>Analizando %1 archivo(s) en %2 álbum(es)...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1764"/>
+        <location filename="../main_window.py" line="1770"/>
         <source>No files to apply</source>
         <translation>No hay archivos para aplicar</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1803"/>
+        <location filename="../main_window.py" line="1809"/>
         <source>Applying album gain to %1 file(s) in %2 album(s)...</source>
         <translation>Aplicando ganancia de álbum a %1 archivo(s) en %2 álbum(es)...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1836"/>
+        <location filename="../main_window.py" line="1842"/>
         <source>File not found: %1</source>
         <translation>Archivo no encontrado: %1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1841"/>
+        <location filename="../main_window.py" line="1847"/>
         <source>Could not open file: %1</source>
         <translation>No se pudo abrir el archivo: %1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1855"/>
+        <location filename="../main_window.py" line="1861"/>
         <source>Target set to %1 dB</source>
         <translation>Objetivo fijado en %1 dB</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1886"/>
+        <location filename="../main_window.py" line="1892"/>
         <source>Cleared analysis of %1 file(s)</source>
         <translation>Análisis borrado de %1 archivo(s)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1897"/>
+        <location filename="../main_window.py" line="1903"/>
         <source>Remove tags from %1 file(s)? The undo information is removed too, so gain changes can no longer be undone.</source>
         <translation>¿Quitar las etiquetas de %1 archivo(s)? También se borra la información para deshacer, por lo que los cambios de ganancia ya no podrán deshacerse.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1932"/>
+        <location filename="../main_window.py" line="1938"/>
         <source>Note on Maximizing</source>
         <translation>Nota sobre la maximización</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1933"/>
+        <location filename="../main_window.py" line="1939"/>
         <source>Maximizing raises each file as far as it can go without clipping. It is not volume normalizing: maximized files can still sound louder or quieter than each other. Use Track Gain or Album Gain to make volumes even.</source>
         <translation>La maximización sube cada archivo hasta donde puede llegar sin saturación. No es normalización de volumen: los archivos maximizados pueden seguir sonando más fuertes o más bajos entre sí. Para igualar el volumen, use la ganancia de pista o la ganancia de álbum.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2010"/>
+        <location filename="../main_window.py" line="2016"/>
         <source>No files selected</source>
         <translation>No hay archivos seleccionados</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2017"/>
+        <location filename="../main_window.py" line="2023"/>
         <source>Undoing</source>
         <translation>Deshaciendo</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2018"/>
+        <location filename="../main_window.py" line="2024"/>
         <source>Changing gain</source>
         <translation>Cambiando la ganancia</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2019"/>
+        <location filename="../main_window.py" line="2025"/>
         <source>Finding max amplitude</source>
         <translation>Buscando la amplitud máxima</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2020"/>
+        <location filename="../main_window.py" line="2026"/>
         <source>Applying max no-clip gain</source>
         <translation>Aplicando ganancia máx. sin saturación</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2021"/>
+        <location filename="../main_window.py" line="2027"/>
         <source>Removing tags</source>
         <translation>Quitando etiquetas</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2040"/>
+        <location filename="../main_window.py" line="2046"/>
         <source>Undoing %1 file(s)...</source>
         <translation>Deshaciendo %1 archivo(s)...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2041"/>
+        <location filename="../main_window.py" line="2047"/>
         <source>Applying constant gain to %1 file(s)...</source>
         <translation>Aplicando ganancia constante a %1 archivo(s)...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2042"/>
+        <location filename="../main_window.py" line="2048"/>
         <source>Finding max amplitude of %1 file(s)...</source>
         <translation>Buscando la amplitud máxima de %1 archivo(s)...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2043"/>
+        <location filename="../main_window.py" line="2049"/>
         <source>Applying max no-clip gain to %1 file(s)...</source>
         <translation>Aplicando ganancia máx. sin saturación a %1 archivo(s)...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2044"/>
+        <location filename="../main_window.py" line="2050"/>
         <source>Removing tags from %1 file(s)...</source>
         <translation>Quitando etiquetas de %1 archivo(s)...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2052"/>
+        <location filename="../main_window.py" line="2058"/>
         <source>Scanning tags %1/%2 - %3</source>
         <translation>Leyendo etiquetas %1/%2 - %3</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2077"/>
+        <location filename="../main_window.py" line="2083"/>
         <source>Paused - scanned %1/%2 tag(s). Press Rescan to continue.</source>
         <translation>En pausa - %1/%2 etiqueta(s) leída(s). Pulse Volver a escanear para continuar.</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2083"/>
+        <location filename="../main_window.py" line="2089"/>
         <source>Tag scan done - %1 file(s) total</source>
         <translation>Lectura de etiquetas terminada - %1 archivo(s) en total</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2091"/>
         <location filename="../main_window.py" line="2097"/>
-        <location filename="../main_window.py" line="2178"/>
-        <location filename="../main_window.py" line="2189"/>
+        <location filename="../main_window.py" line="2103"/>
+        <location filename="../main_window.py" line="2184"/>
+        <location filename="../main_window.py" line="2195"/>
         <source>Analyzing</source>
         <translation>Analizando</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2147"/>
+        <location filename="../main_window.py" line="2153"/>
         <source>Analyzed %1 file(s)</source>
         <translation>%1 archivo(s) analizado(s)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2149"/>
-        <location filename="../main_window.py" line="2250"/>
-        <location filename="../main_window.py" line="2319"/>
+        <location filename="../main_window.py" line="2155"/>
+        <location filename="../main_window.py" line="2256"/>
+        <location filename="../main_window.py" line="2325"/>
         <source>%1 failed</source>
         <translation>%1 con error</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2180"/>
-        <location filename="../main_window.py" line="2191"/>
-        <location filename="../main_window.py" line="2206"/>
+        <location filename="../main_window.py" line="2186"/>
+        <location filename="../main_window.py" line="2197"/>
+        <location filename="../main_window.py" line="2212"/>
         <source>Applying</source>
         <translation>Aplicando</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2246"/>
+        <location filename="../main_window.py" line="2252"/>
         <source>Applied gain to %1 file(s)</source>
         <translation>Ganancia aplicada a %1 archivo(s)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2248"/>
+        <location filename="../main_window.py" line="2254"/>
         <source>%1 already at target</source>
         <translation>%1 ya en el objetivo</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2312"/>
+        <location filename="../main_window.py" line="2318"/>
         <source>Undone %1 file(s)</source>
         <translation>%1 archivo(s) deshecho(s)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2313"/>
-        <location filename="../main_window.py" line="2315"/>
+        <location filename="../main_window.py" line="2319"/>
+        <location filename="../main_window.py" line="2321"/>
         <source>Changed gain of %1 file(s)</source>
         <translation>Ganancia cambiada en %1 archivo(s)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2314"/>
+        <location filename="../main_window.py" line="2320"/>
         <source>Found max amplitude of %1 file(s)</source>
         <translation>Amplitud máxima obtenida de %1 archivo(s)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2316"/>
+        <location filename="../main_window.py" line="2322"/>
         <source>Removed tags from %1 file(s)</source>
         <translation>Etiquetas quitadas de %1 archivo(s)</translation>
     </message>

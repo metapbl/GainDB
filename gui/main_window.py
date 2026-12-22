@@ -1217,7 +1217,13 @@ class MainWindow(QMainWindow):
     def _on_help(self):
         """Help → Gain dB Help(F1): 도움말 창을 열거나, 이미 열려 있으면 앞으로 가져온다."""
         if self._help_window is None:
-            self._help_window = HelpWindow(self)
+            # 도움말의 단축키 표에 보일 액션. 숨긴 액션(Maximizing)은 표에서도 빠진다.
+            self._help_window = HelpWindow([
+                self.act_add_files, self.act_add_folder, self.act_analyze, self.act_gain,
+                self.act_album_analyze, self.act_album_gain, self.act_constant_gain,
+                self.act_max_amp_analysis, self.act_max_noclip_each,
+                self.act_max_noclip_album, self.act_select_all, self.act_select_none,
+                self.act_invert_selection, self.act_clear, self.act_help], self)
             self._help_window.render_text(self._ffmpeg_help_url())
         self._help_window.show()
         self._help_window.raise_()

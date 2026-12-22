@@ -146,142 +146,152 @@
 <context>
     <name>HelpWindow</name>
     <message>
-        <location filename="../dialogs/help_window.py" line="46"/>
+        <location filename="../dialogs/help_window.py" line="60"/>
         <source>%1 Help</source>
         <translation>%1 ヘルプ</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="54"/>
-        <source>Basic steps</source>
-        <translation>基本の手順</translation>
+        <location filename="../dialogs/help_window.py" line="81"/>
+        <source>Remove the selected files from the list</source>
+        <translation>選択したファイルを一覧から外す</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="57"/>
-        <source>Add MP3s with &lt;b&gt;Add Files&lt;/b&gt; or &lt;b&gt;Add Folder&lt;/b&gt;.</source>
-        <translation>&lt;b&gt;ファイルを追加&lt;/b&gt;または&lt;b&gt;フォルダーを追加&lt;/b&gt;で MP3 を追加します。</translation>
+        <location filename="../dialogs/help_window.py" line="92"/>
+        <source>Quick start</source>
+        <translation>クイックスタート</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="58"/>
-        <source>Use &lt;b&gt;Analysis&lt;/b&gt; to see the current volume and the change needed.</source>
-        <translation>&lt;b&gt;解析&lt;/b&gt;で現在の音量と必要な変更量を確認します。</translation>
+        <location filename="../dialogs/help_window.py" line="93"/>
+        <source>Add MP3s with &lt;b&gt;Add Files&lt;/b&gt; or &lt;b&gt;Add Folder&lt;/b&gt;, or drag them onto the window. Check the current volume with &lt;b&gt;Track Analysis&lt;/b&gt;, then change it with &lt;b&gt;Track Gain&lt;/b&gt;.</source>
+        <translation>&lt;b&gt;ファイルを追加&lt;/b&gt;または&lt;b&gt;フォルダーを追加&lt;/b&gt;で MP3 を追加します。ウィンドウにドラッグしても追加できます。&lt;b&gt;トラック解析&lt;/b&gt;で現在の音量を確認し、&lt;b&gt;トラックゲイン&lt;/b&gt;で音量を変更します。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="60"/>
-        <source>Use &lt;b&gt;Gain&lt;/b&gt; to change the volume.</source>
-        <translation>&lt;b&gt;ゲイン&lt;/b&gt;で音量を変更します。</translation>
+        <location filename="../dialogs/help_window.py" line="96"/>
+        <source>If files are selected, only those are processed; otherwise the whole list is. Undoing, clearing analysis and removing tags need a selection.</source>
+        <translation>ファイルを選択しているときは選択したファイルだけ、選択していないときは一覧全体を処理します。元に戻す、解析のクリア、タグの削除にはファイルの選択が必要です。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="63"/>
-        <source>Analysis and Gain</source>
-        <translation>解析とゲイン</translation>
+        <location filename="../dialogs/help_window.py" line="99"/>
+        <source>Double-click a file to play it in your default app.</source>
+        <translation>ファイルをダブルクリックすると、既定のアプリで再生します。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="66"/>
-        <source>&lt;b&gt;Track Analysis&lt;/b&gt;: measures the volume of each file and shows the change needed to reach the target volume. Files are not changed.</source>
-        <translation>&lt;b&gt;トラック解析&lt;/b&gt;：ファイルごとに音量を測り、目標音量に合わせるために必要な変更量を表示します。ファイルは変更されません。</translation>
+        <location filename="../dialogs/help_window.py" line="100"/>
+        <source>Track Analysis and Track Gain</source>
+        <translation>トラック解析とトラックゲイン</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="69"/>
-        <source>&lt;b&gt;Track Gain&lt;/b&gt;: brings each file to the target volume on its own. Files are changed. Good for songs from different places.</source>
-        <translation>&lt;b&gt;トラックゲイン&lt;/b&gt;：ファイルごとに目標音量に合わせます。ファイルが変更されます。いろいろなところから集めた曲に向いています。</translation>
+        <location filename="../dialogs/help_window.py" line="101"/>
+        <source>&lt;b&gt;Track Analysis&lt;/b&gt; measures the volume of each file and shows the change needed to reach the target volume. Files are not changed.</source>
+        <translation>&lt;b&gt;トラック解析&lt;/b&gt;は、ファイルごとに音量を測り、目標音量に合わせるために必要な変更量を表示します。ファイルは変更されません。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="71"/>
-        <source>&lt;b&gt;Album Analysis&lt;/b&gt;: measures the volume of a whole album and shows the change the album needs. Files are not changed.</source>
-        <translation>&lt;b&gt;アルバム解析&lt;/b&gt;：アルバム全体の音量を測り、アルバムに必要な変更量を表示します。ファイルは変更されません。</translation>
+        <location filename="../dialogs/help_window.py" line="104"/>
+        <source>&lt;b&gt;Track Gain&lt;/b&gt; brings each file to the target volume on its own. Files are changed. Good for songs from different places.</source>
+        <translation>&lt;b&gt;トラックゲイン&lt;/b&gt;は、ファイルごとに目標音量に合わせます。ファイルが変更されます。いろいろなところから集めた曲に向いています。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="73"/>
-        <source>&lt;b&gt;Album Gain&lt;/b&gt;: changes every song of an album by the same amount. Files are changed. Songs keep their volume differences.</source>
-        <translation>&lt;b&gt;アルバムゲイン&lt;/b&gt;：アルバムのすべての曲を同じ量だけ変更します。ファイルが変更されます。曲どうしの音量差はそのまま残ります。</translation>
+        <location filename="../dialogs/help_window.py" line="107"/>
+        <source>Album Analysis and Album Gain</source>
+        <translation>アルバム解析とアルバムゲイン</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="75"/>
+        <location filename="../dialogs/help_window.py" line="108"/>
+        <source>&lt;b&gt;Album Analysis&lt;/b&gt; measures the volume of a whole album and shows the change the album needs. Files are not changed.</source>
+        <translation>&lt;b&gt;アルバム解析&lt;/b&gt;は、アルバム全体の音量を測り、アルバムに必要な変更量を表示します。ファイルは変更されません。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="110"/>
+        <source>&lt;b&gt;Album Gain&lt;/b&gt; changes every song of an album by the same amount. Files are changed. Songs keep their volume differences.</source>
+        <translation>&lt;b&gt;アルバムゲイン&lt;/b&gt;は、アルバムのすべての曲を同じ量だけ変更します。ファイルが変更されます。曲どうしの音量差はそのまま残ります。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="112"/>
+        <source>Each folder is one album. Turn off &lt;b&gt;Each folder is album&lt;/b&gt; in Options to treat all the files as one album.</source>
+        <translation>1 つのフォルダーを 1 つのアルバムとして扱います。オプションの&lt;b&gt;フォルダーごとにアルバム&lt;/b&gt;をオフにすると、対象のファイル全体を 1 つのアルバムとして扱います。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="114"/>
+        <source>Constant Gain</source>
+        <translation>固定ゲイン</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="115"/>
+        <source>&lt;b&gt;Apply Constant Gain&lt;/b&gt; raises or lowers files by a fixed amount, without analysis. Files are changed. One step is 1.5 dB, and it can be applied to one channel only.</source>
+        <translation>&lt;b&gt;固定ゲインを適用&lt;/b&gt;は、解析せずに決まった量だけ上げ下げします。ファイルが変更されます。1 段階は 1.5 dB で、片方のチャンネルだけに適用することもできます。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="118"/>
+        <source>Maximizing features</source>
+        <translation>最大化機能</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="119"/>
+        <source>Turn on &lt;b&gt;Enable &quot;Maximizing&quot; features&lt;/b&gt; in Options to show the menu items and column for raising files as far as they can go without clipping.</source>
+        <translation>オプションの&lt;b&gt;「最大化」機能を有効にする&lt;/b&gt;をオンにすると、クリッピングが起きない限度まで音量を上げるためのメニューと列が表示されます。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="122"/>
+        <source>Applying them changes the files. This does not make volumes even, so files can still differ in volume afterwards.</source>
+        <translation>適用するとファイルが変更されます。音量をそろえる機能ではないため、適用後もファイルごとに音量が異なることがあります。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="124"/>
+        <source>Clipping marks</source>
+        <translation>クリッピングの表示</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="125"/>
+        <source>The &lt;b&gt;clip mark&lt;/b&gt; means the sound is expected to distort if the gain is applied. The &lt;b&gt;? mark&lt;/b&gt; means it may distort.</source>
+        <translation>&lt;b&gt;clip の表示&lt;/b&gt;は、ゲインを適用すると音がひずむと予想されることを表します。&lt;b&gt;? の表示&lt;/b&gt;は、ひずむ可能性があることを表します。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="127"/>
+        <source>Turn on &lt;b&gt;Don&apos;t clip when doing Track Gain&lt;/b&gt; in Options to lower Track Gain so that no clipping occurs.</source>
+        <translation>オプションの&lt;b&gt;トラックゲイン適用時にクリッピングしない&lt;/b&gt;をオンにすると、クリッピングが起きないようにトラックゲインを下げて適用します。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="129"/>
+        <source>Undo and tags</source>
+        <translation>元に戻す操作とタグ</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="130"/>
+        <source>Files are not re-encoded, so sound quality is not reduced. You can reverse volume changes with &lt;b&gt;Undo Gain Changes&lt;/b&gt;.</source>
+        <translation>再エンコードしないので、音質は低下しません。変更した音量は&lt;b&gt;ゲイン変更を元に戻す&lt;/b&gt;で元に戻せます。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="132"/>
+        <source>The undo information is stored in the file&apos;s tag. Right-clicking a file and choosing &lt;b&gt;Remove Tags from Files&lt;/b&gt; deletes it too, and the changes can no longer be undone.</source>
+        <translation>元に戻すための情報はファイルのタグに保存されます。ファイルを右クリックして&lt;b&gt;ファイルからタグを削除&lt;/b&gt;を選ぶとこの情報も削除され、変更を元に戻せなくなります。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="135"/>
+        <source>Turn on &lt;b&gt;Re-calculate (do not read tags)&lt;/b&gt; in Options to ignore stored values and analyze files again.</source>
+        <translation>オプションの&lt;b&gt;再計算（タグを読み込まない）&lt;/b&gt;をオンにすると、保存された値を使わずに解析し直します。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="137"/>
+        <source>Installing ffmpeg</source>
+        <translation>ffmpeg のインストール</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="138"/>
+        <source>Analysis needs ffmpeg. It is not included with Gain dB, so install it separately.</source>
+        <translation>解析には ffmpeg が必要です。Gain dB には含まれていないため、別途インストールしてください。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="141"/>
+        <source>Keyboard shortcuts</source>
+        <translation>キーボードショートカット</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="106"/>
         <source>If you choose a gain without analyzing, files are analyzed first.</source>
         <translation>解析せずにゲインを選ぶと、先に解析してから適用します。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="78"/>
-        <source>Other features</source>
-        <translation>その他の機能</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="81"/>
-        <source>&lt;b&gt;Apply Constant Gain&lt;/b&gt;: raises or lowers files by a fixed amount, without analysis. One step is 1.5 dB.</source>
-        <translation>&lt;b&gt;固定ゲインを適用&lt;/b&gt;：解析せずに、決まった量だけ上げ下げします。1 段階は 1.5 dB です。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="83"/>
-        <source>&lt;b&gt;Enable &quot;Maximizing&quot; features&lt;/b&gt;: shows the menu items and column for raising files as far as they can go without clipping. This does not make volumes even.</source>
-        <translation>&lt;b&gt;「最大化」機能を有効にする&lt;/b&gt;：クリッピングが起きない限度まで音量を上げるためのメニューと列を表示します。音量をそろえる機能ではありません。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="91"/>
-        <source>&lt;b&gt;Each folder is album&lt;/b&gt;: turn it off to treat all the files as one album.</source>
-        <translation>&lt;b&gt;フォルダーごとにアルバム&lt;/b&gt;：オフにすると、対象のファイル全体を 1 つのアルバムとして扱います。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="93"/>
-        <source>&lt;b&gt;Don&apos;t clip when doing Track Gain&lt;/b&gt;: lowers Track Gain so that no clipping occurs.</source>
-        <translation>&lt;b&gt;トラックゲイン適用時にクリッピングしない&lt;/b&gt;：クリッピングが起きないように、トラックゲインを下げて適用します。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="95"/>
-        <source>&lt;b&gt;Re-calculate (do not read tags)&lt;/b&gt;: ignores the values stored in files and analyzes them again.</source>
-        <translation>&lt;b&gt;再計算（タグを読み込まない）&lt;/b&gt;：ファイルに保存された値を使わず、解析し直します。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="99"/>
-        <source>Marks in the clipping columns</source>
-        <translation>クリッピング列の表示</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="102"/>
-        <source>&lt;b&gt;clip mark&lt;/b&gt;: the sound is expected to distort if the gain is applied.</source>
-        <translation>&lt;b&gt;clip の表示&lt;/b&gt;：ゲインを適用すると音がひずむと予想されます。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="104"/>
-        <source>&lt;b&gt;? mark&lt;/b&gt;: the sound may distort.</source>
-        <translation>&lt;b&gt;? の表示&lt;/b&gt;：音がひずむ可能性があります。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="107"/>
-        <source>Good to know</source>
-        <translation>知っておきたいこと</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="110"/>
-        <source>If files are selected, only those are processed; otherwise the whole list is.</source>
-        <translation>ファイルを選択しているときは選択したファイルだけ、選択していないときは一覧全体を処理します。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="112"/>
-        <source>Sound quality is not reduced, and &lt;b&gt;Undo Gain Changes&lt;/b&gt; can reverse the changes.</source>
-        <translation>音質は低下せず、&lt;b&gt;ゲイン変更を元に戻す&lt;/b&gt;で元に戻せます。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="114"/>
-        <source>&lt;b&gt;Remove Tags from Files&lt;/b&gt; also deletes the undo information.</source>
-        <translation>&lt;b&gt;ファイルからタグを削除&lt;/b&gt;を行うと、元に戻すための情報も削除されます。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="115"/>
-        <source>Analysis needs ffmpeg.</source>
-        <translation>解析には ffmpeg が必要です。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="117"/>
-        <source>Point at a menu item to see its description.</source>
-        <translation>メニュー項目にマウスを合わせると説明が表示されます。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="88"/>
-        <source>Options</source>
-        <translation>オプション</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="116"/>
+        <location filename="../dialogs/help_window.py" line="140"/>
         <source>How to install ffmpeg</source>
         <translation>ffmpeg のインストール方法</translation>
     </message>
@@ -763,7 +773,7 @@
     <message>
         <location filename="../main_window.py" line="906"/>
         <location filename="../main_window.py" line="1092"/>
-        <location filename="../main_window.py" line="1896"/>
+        <location filename="../main_window.py" line="1902"/>
         <source>Remove Tags from Files</source>
         <translation>ファイルからタグを削除</translation>
     </message>
@@ -787,8 +797,8 @@
     </message>
     <message>
         <location filename="../main_window.py" line="1062"/>
-        <location filename="../main_window.py" line="1431"/>
-        <location filename="../main_window.py" line="1438"/>
+        <location filename="../main_window.py" line="1437"/>
+        <location filename="../main_window.py" line="1444"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
@@ -798,308 +808,308 @@
         <translation>準備完了</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1241"/>
+        <location filename="../main_window.py" line="1247"/>
         <source>Log write failed: %1</source>
         <translation>ログの書き込みに失敗しました：%1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1358"/>
+        <location filename="../main_window.py" line="1364"/>
         <source>Column widths reset to defaults</source>
         <translation>列幅を既定値に戻しました</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1382"/>
+        <location filename="../main_window.py" line="1388"/>
         <source>Cancelled - %1</source>
         <translation>キャンセルしました - %1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1429"/>
+        <location filename="../main_window.py" line="1435"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1435"/>
+        <location filename="../main_window.py" line="1441"/>
         <source>Rescan</source>
         <translation>再スキャン</translation>
     </message>
     <message numerus="yes">
-        <location filename="../main_window.py" line="1443"/>
+        <location filename="../main_window.py" line="1449"/>
         <source>%n file(s)</source>
         <translation>
             <numerusform>%n 個のファイル</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1461"/>
+        <location filename="../main_window.py" line="1467"/>
         <source>Pausing after current file...</source>
         <translation>現在のファイルの完了後に一時停止します...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1463"/>
+        <location filename="../main_window.py" line="1469"/>
         <source>Cancelling...</source>
         <translation>キャンセルしています...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1513"/>
+        <location filename="../main_window.py" line="1519"/>
         <source>Scanning tags %1/%2</source>
         <translation>タグを読み込み中 %1/%2</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1521"/>
+        <location filename="../main_window.py" line="1527"/>
         <source>Busy - wait for the current task</source>
         <translation>処理中 - 現在の作業が終わるまでお待ちください</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1525"/>
+        <location filename="../main_window.py" line="1531"/>
         <source>No .mp3 files found</source>
         <translation>.mp3 ファイルが見つかりません</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1530"/>
+        <location filename="../main_window.py" line="1536"/>
         <source>No new files, %1 total</source>
         <translation>新しいファイルはありません。合計 %1 個</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1539"/>
+        <location filename="../main_window.py" line="1545"/>
         <source>Added %1 file(s), %2 total</source>
         <translation>%1 個のファイルを追加、合計 %2 個</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1544"/>
+        <location filename="../main_window.py" line="1550"/>
         <source>Added %1 file(s), %2 total - scanning tags...</source>
         <translation>%1 個のファイルを追加、合計 %2 個 - タグを読み込み中...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1552"/>
+        <location filename="../main_window.py" line="1558"/>
         <source>Add MP3 files</source>
         <translation>MP3 ファイルを追加</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1553"/>
+        <location filename="../main_window.py" line="1559"/>
         <source>MP3 files (*.mp3);;All files (*.*)</source>
         <translation>MP3 ファイル (*.mp3);;すべてのファイル (*.*)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1559"/>
+        <location filename="../main_window.py" line="1565"/>
         <source>Add folder</source>
         <translation>フォルダーを追加</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1573"/>
+        <location filename="../main_window.py" line="1579"/>
         <source>ffmpeg not found</source>
         <translation>ffmpeg が見つかりません</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1574"/>
+        <location filename="../main_window.py" line="1580"/>
         <source>Analysis needs ffmpeg and ffprobe, but they were not found.</source>
         <translation>解析には ffmpeg と ffprobe が必要ですが、見つかりませんでした。</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1576"/>
+        <location filename="../main_window.py" line="1582"/>
         <source>How to install ffmpeg</source>
         <translation>ffmpeg のインストール方法</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1599"/>
+        <location filename="../main_window.py" line="1605"/>
         <source>Nothing to analyze (all selected files already have values)</source>
         <translation>解析する対象がありません（選択したファイルにはすでに値があります）</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1627"/>
+        <location filename="../main_window.py" line="1633"/>
         <source>Analyzing %1 file(s)...</source>
         <translation>%1 個のファイルを解析中...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1648"/>
+        <location filename="../main_window.py" line="1654"/>
         <source>Nothing to apply (all target files already at target)</source>
         <translation>適用する対象がありません（すべての対象ファイルがすでに目標値です）</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1682"/>
+        <location filename="../main_window.py" line="1688"/>
         <source>Applying gain to %1 file(s)...</source>
         <translation>%1 個のファイルにゲインを適用中...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1700"/>
-        <location filename="../main_window.py" line="1961"/>
+        <location filename="../main_window.py" line="1706"/>
+        <location filename="../main_window.py" line="1967"/>
         <source>No files to analyze</source>
         <translation>解析するファイルがありません</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1732"/>
+        <location filename="../main_window.py" line="1738"/>
         <source>Analyzing %1 file(s) in %2 album(s)...</source>
         <translation>%2 個のアルバムの %1 個のファイルを解析中...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1764"/>
+        <location filename="../main_window.py" line="1770"/>
         <source>No files to apply</source>
         <translation>適用するファイルがありません</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1803"/>
+        <location filename="../main_window.py" line="1809"/>
         <source>Applying album gain to %1 file(s) in %2 album(s)...</source>
         <translation>%2 個のアルバムの %1 個のファイルにアルバムゲインを適用中...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1836"/>
+        <location filename="../main_window.py" line="1842"/>
         <source>File not found: %1</source>
         <translation>ファイルが見つかりません：%1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1841"/>
+        <location filename="../main_window.py" line="1847"/>
         <source>Could not open file: %1</source>
         <translation>ファイルを開けません：%1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1855"/>
+        <location filename="../main_window.py" line="1861"/>
         <source>Target set to %1 dB</source>
         <translation>目標を %1 dB に設定しました</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1886"/>
+        <location filename="../main_window.py" line="1892"/>
         <source>Cleared analysis of %1 file(s)</source>
         <translation>%1 個のファイルの解析値をクリアしました</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1897"/>
+        <location filename="../main_window.py" line="1903"/>
         <source>Remove tags from %1 file(s)? The undo information is removed too, so gain changes can no longer be undone.</source>
         <translation>%1 個のファイルからタグを削除しますか？元に戻すための情報も削除されるため、ゲインの変更を元に戻せなくなります。</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1932"/>
+        <location filename="../main_window.py" line="1938"/>
         <source>Note on Maximizing</source>
         <translation>最大化について</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1933"/>
+        <location filename="../main_window.py" line="1939"/>
         <source>Maximizing raises each file as far as it can go without clipping. It is not volume normalizing: maximized files can still sound louder or quieter than each other. Use Track Gain or Album Gain to make volumes even.</source>
         <translation>最大化は各ファイルをクリッピングしない限界まで上げます。音量の正規化ではないため、最大化したファイル同士でも大きさが違って聞こえることがあります。音量をそろえるにはトラックゲインかアルバムゲインを使ってください。</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2010"/>
+        <location filename="../main_window.py" line="2016"/>
         <source>No files selected</source>
         <translation>ファイルが選択されていません</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2017"/>
+        <location filename="../main_window.py" line="2023"/>
         <source>Undoing</source>
         <translation>元に戻しています</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2018"/>
+        <location filename="../main_window.py" line="2024"/>
         <source>Changing gain</source>
         <translation>ゲインを変更しています</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2019"/>
+        <location filename="../main_window.py" line="2025"/>
         <source>Finding max amplitude</source>
         <translation>最大振幅を求めています</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2020"/>
+        <location filename="../main_window.py" line="2026"/>
         <source>Applying max no-clip gain</source>
         <translation>クリップなし最大ゲインを適用しています</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2021"/>
+        <location filename="../main_window.py" line="2027"/>
         <source>Removing tags</source>
         <translation>タグを削除しています</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2040"/>
+        <location filename="../main_window.py" line="2046"/>
         <source>Undoing %1 file(s)...</source>
         <translation>%1 個のファイルを元に戻しています...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2041"/>
+        <location filename="../main_window.py" line="2047"/>
         <source>Applying constant gain to %1 file(s)...</source>
         <translation>%1 個のファイルに固定ゲインを適用しています...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2042"/>
+        <location filename="../main_window.py" line="2048"/>
         <source>Finding max amplitude of %1 file(s)...</source>
         <translation>%1 個のファイルの最大振幅を求めています...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2043"/>
+        <location filename="../main_window.py" line="2049"/>
         <source>Applying max no-clip gain to %1 file(s)...</source>
         <translation>%1 個のファイルにクリップなし最大ゲインを適用しています...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2044"/>
+        <location filename="../main_window.py" line="2050"/>
         <source>Removing tags from %1 file(s)...</source>
         <translation>%1 個のファイルからタグを削除しています...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2052"/>
+        <location filename="../main_window.py" line="2058"/>
         <source>Scanning tags %1/%2 - %3</source>
         <translation>タグを読み込み中 %1/%2 - %3</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2077"/>
+        <location filename="../main_window.py" line="2083"/>
         <source>Paused - scanned %1/%2 tag(s). Press Rescan to continue.</source>
         <translation>一時停止中 - %1/%2 個のタグを読み込みました。続けるには「再スキャン」を押してください。</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2083"/>
+        <location filename="../main_window.py" line="2089"/>
         <source>Tag scan done - %1 file(s) total</source>
         <translation>タグの読み込み完了 - 合計 %1 個のファイル</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2091"/>
         <location filename="../main_window.py" line="2097"/>
-        <location filename="../main_window.py" line="2178"/>
-        <location filename="../main_window.py" line="2189"/>
+        <location filename="../main_window.py" line="2103"/>
+        <location filename="../main_window.py" line="2184"/>
+        <location filename="../main_window.py" line="2195"/>
         <source>Analyzing</source>
         <translation>解析中</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2147"/>
+        <location filename="../main_window.py" line="2153"/>
         <source>Analyzed %1 file(s)</source>
         <translation>%1 個のファイルを解析しました</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2149"/>
-        <location filename="../main_window.py" line="2250"/>
-        <location filename="../main_window.py" line="2319"/>
+        <location filename="../main_window.py" line="2155"/>
+        <location filename="../main_window.py" line="2256"/>
+        <location filename="../main_window.py" line="2325"/>
         <source>%1 failed</source>
         <translation>%1 個失敗</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2180"/>
-        <location filename="../main_window.py" line="2191"/>
-        <location filename="../main_window.py" line="2206"/>
+        <location filename="../main_window.py" line="2186"/>
+        <location filename="../main_window.py" line="2197"/>
+        <location filename="../main_window.py" line="2212"/>
         <source>Applying</source>
         <translation>適用中</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2246"/>
+        <location filename="../main_window.py" line="2252"/>
         <source>Applied gain to %1 file(s)</source>
         <translation>%1 個のファイルにゲインを適用しました</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2248"/>
+        <location filename="../main_window.py" line="2254"/>
         <source>%1 already at target</source>
         <translation>%1 個はすでに目標値</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2312"/>
+        <location filename="../main_window.py" line="2318"/>
         <source>Undone %1 file(s)</source>
         <translation>%1 個のファイルを元に戻しました</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2313"/>
-        <location filename="../main_window.py" line="2315"/>
+        <location filename="../main_window.py" line="2319"/>
+        <location filename="../main_window.py" line="2321"/>
         <source>Changed gain of %1 file(s)</source>
         <translation>%1 個のファイルのゲインを変更しました</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2314"/>
+        <location filename="../main_window.py" line="2320"/>
         <source>Found max amplitude of %1 file(s)</source>
         <translation>%1 個のファイルの最大振幅を求めました</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2316"/>
+        <location filename="../main_window.py" line="2322"/>
         <source>Removed tags from %1 file(s)</source>
         <translation>%1 個のファイルからタグを削除しました</translation>
     </message>

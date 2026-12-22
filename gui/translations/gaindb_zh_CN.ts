@@ -146,142 +146,152 @@
 <context>
     <name>HelpWindow</name>
     <message>
-        <location filename="../dialogs/help_window.py" line="46"/>
+        <location filename="../dialogs/help_window.py" line="60"/>
         <source>%1 Help</source>
         <translation>%1 帮助</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="54"/>
-        <source>Basic steps</source>
-        <translation>基本步骤</translation>
+        <location filename="../dialogs/help_window.py" line="81"/>
+        <source>Remove the selected files from the list</source>
+        <translation>从列表中移除所选文件</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="57"/>
-        <source>Add MP3s with &lt;b&gt;Add Files&lt;/b&gt; or &lt;b&gt;Add Folder&lt;/b&gt;.</source>
-        <translation>用&lt;b&gt;添加文件&lt;/b&gt;或&lt;b&gt;添加文件夹&lt;/b&gt;添加 MP3。</translation>
+        <location filename="../dialogs/help_window.py" line="92"/>
+        <source>Quick start</source>
+        <translation>快速入门</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="58"/>
-        <source>Use &lt;b&gt;Analysis&lt;/b&gt; to see the current volume and the change needed.</source>
-        <translation>用&lt;b&gt;分析&lt;/b&gt;查看当前音量和所需的调整幅度。</translation>
+        <location filename="../dialogs/help_window.py" line="93"/>
+        <source>Add MP3s with &lt;b&gt;Add Files&lt;/b&gt; or &lt;b&gt;Add Folder&lt;/b&gt;, or drag them onto the window. Check the current volume with &lt;b&gt;Track Analysis&lt;/b&gt;, then change it with &lt;b&gt;Track Gain&lt;/b&gt;.</source>
+        <translation>用&lt;b&gt;添加文件&lt;/b&gt;或&lt;b&gt;添加文件夹&lt;/b&gt;添加 MP3，也可以直接拖放到窗口中。用&lt;b&gt;音轨分析&lt;/b&gt;查看当前音量，再用&lt;b&gt;音轨增益&lt;/b&gt;更改音量。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="60"/>
-        <source>Use &lt;b&gt;Gain&lt;/b&gt; to change the volume.</source>
-        <translation>用&lt;b&gt;增益&lt;/b&gt;更改音量。</translation>
+        <location filename="../dialogs/help_window.py" line="96"/>
+        <source>If files are selected, only those are processed; otherwise the whole list is. Undoing, clearing analysis and removing tags need a selection.</source>
+        <translation>如果选择了文件，则只处理所选文件；否则处理整个列表。撤销、清除分析和移除标签需要先选择文件。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="63"/>
-        <source>Analysis and Gain</source>
-        <translation>分析与增益</translation>
+        <location filename="../dialogs/help_window.py" line="99"/>
+        <source>Double-click a file to play it in your default app.</source>
+        <translation>双击文件即可用默认应用播放。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="66"/>
-        <source>&lt;b&gt;Track Analysis&lt;/b&gt;: measures the volume of each file and shows the change needed to reach the target volume. Files are not changed.</source>
-        <translation>&lt;b&gt;音轨分析&lt;/b&gt;：测量每个文件的音量，并显示达到目标音量所需的调整幅度。不会更改文件。</translation>
+        <location filename="../dialogs/help_window.py" line="100"/>
+        <source>Track Analysis and Track Gain</source>
+        <translation>音轨分析与音轨增益</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="69"/>
-        <source>&lt;b&gt;Track Gain&lt;/b&gt;: brings each file to the target volume on its own. Files are changed. Good for songs from different places.</source>
-        <translation>&lt;b&gt;音轨增益&lt;/b&gt;：将每个文件单独调整到目标音量。会更改文件。适合来源不同的歌曲。</translation>
+        <location filename="../dialogs/help_window.py" line="101"/>
+        <source>&lt;b&gt;Track Analysis&lt;/b&gt; measures the volume of each file and shows the change needed to reach the target volume. Files are not changed.</source>
+        <translation>&lt;b&gt;音轨分析&lt;/b&gt;测量每个文件的音量，并显示达到目标音量所需的调整幅度。不会更改文件。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="71"/>
-        <source>&lt;b&gt;Album Analysis&lt;/b&gt;: measures the volume of a whole album and shows the change the album needs. Files are not changed.</source>
-        <translation>&lt;b&gt;专辑分析&lt;/b&gt;：测量整张专辑的音量，并显示专辑所需的调整幅度。不会更改文件。</translation>
+        <location filename="../dialogs/help_window.py" line="104"/>
+        <source>&lt;b&gt;Track Gain&lt;/b&gt; brings each file to the target volume on its own. Files are changed. Good for songs from different places.</source>
+        <translation>&lt;b&gt;音轨增益&lt;/b&gt;将每个文件单独调整到目标音量。会更改文件。适合来源不同的歌曲。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="73"/>
-        <source>&lt;b&gt;Album Gain&lt;/b&gt;: changes every song of an album by the same amount. Files are changed. Songs keep their volume differences.</source>
-        <translation>&lt;b&gt;专辑增益&lt;/b&gt;：将专辑中的所有歌曲调整相同的幅度。会更改文件。歌曲之间的音量差别保持不变。</translation>
+        <location filename="../dialogs/help_window.py" line="107"/>
+        <source>Album Analysis and Album Gain</source>
+        <translation>专辑分析与专辑增益</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="75"/>
+        <location filename="../dialogs/help_window.py" line="108"/>
+        <source>&lt;b&gt;Album Analysis&lt;/b&gt; measures the volume of a whole album and shows the change the album needs. Files are not changed.</source>
+        <translation>&lt;b&gt;专辑分析&lt;/b&gt;测量整张专辑的音量，并显示专辑所需的调整幅度。不会更改文件。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="110"/>
+        <source>&lt;b&gt;Album Gain&lt;/b&gt; changes every song of an album by the same amount. Files are changed. Songs keep their volume differences.</source>
+        <translation>&lt;b&gt;专辑增益&lt;/b&gt;将专辑中的所有歌曲调整相同的幅度。会更改文件。歌曲之间的音量差别保持不变。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="112"/>
+        <source>Each folder is one album. Turn off &lt;b&gt;Each folder is album&lt;/b&gt; in Options to treat all the files as one album.</source>
+        <translation>每个文件夹视为一张专辑。在“选项”中关闭&lt;b&gt;每个文件夹为一张专辑&lt;/b&gt;后，所有文件将视为一张专辑。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="114"/>
+        <source>Constant Gain</source>
+        <translation>固定增益</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="115"/>
+        <source>&lt;b&gt;Apply Constant Gain&lt;/b&gt; raises or lowers files by a fixed amount, without analysis. Files are changed. One step is 1.5 dB, and it can be applied to one channel only.</source>
+        <translation>&lt;b&gt;应用固定增益&lt;/b&gt;无需分析，按固定幅度提高或降低音量。会更改文件。每级为 1.5 dB，也可以只应用到一个声道。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="118"/>
+        <source>Maximizing features</source>
+        <translation>最大化功能</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="119"/>
+        <source>Turn on &lt;b&gt;Enable &quot;Maximizing&quot; features&lt;/b&gt; in Options to show the menu items and column for raising files as far as they can go without clipping.</source>
+        <translation>在“选项”中打开&lt;b&gt;启用“最大化”功能&lt;/b&gt;后，会显示用于在不产生削波的前提下尽量提高音量的菜单项和列。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="122"/>
+        <source>Applying them changes the files. This does not make volumes even, so files can still differ in volume afterwards.</source>
+        <translation>应用后会更改文件。此功能不会使音量一致，因此应用后各文件的音量仍可能不同。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="124"/>
+        <source>Clipping marks</source>
+        <translation>削波标记</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="125"/>
+        <source>The &lt;b&gt;clip mark&lt;/b&gt; means the sound is expected to distort if the gain is applied. The &lt;b&gt;? mark&lt;/b&gt; means it may distort.</source>
+        <translation>&lt;b&gt;clip 标记&lt;/b&gt;表示应用增益后声音预计会失真，&lt;b&gt;? 标记&lt;/b&gt;表示可能会失真。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="127"/>
+        <source>Turn on &lt;b&gt;Don&apos;t clip when doing Track Gain&lt;/b&gt; in Options to lower Track Gain so that no clipping occurs.</source>
+        <translation>在“选项”中打开&lt;b&gt;应用音轨增益时防止削波&lt;/b&gt;后，会降低音轨增益，使其不产生削波。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="129"/>
+        <source>Undo and tags</source>
+        <translation>撤销与标签</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="130"/>
+        <source>Files are not re-encoded, so sound quality is not reduced. You can reverse volume changes with &lt;b&gt;Undo Gain Changes&lt;/b&gt;.</source>
+        <translation>文件不会重新编码，因此音质不会降低。可以用&lt;b&gt;撤销增益更改&lt;/b&gt;还原音量更改。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="132"/>
+        <source>The undo information is stored in the file&apos;s tag. Right-clicking a file and choosing &lt;b&gt;Remove Tags from Files&lt;/b&gt; deletes it too, and the changes can no longer be undone.</source>
+        <translation>撤销信息保存在文件的标签中。右键单击文件并选择&lt;b&gt;从文件中移除标签&lt;/b&gt;会一并删除这些信息，之后将无法撤销更改。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="135"/>
+        <source>Turn on &lt;b&gt;Re-calculate (do not read tags)&lt;/b&gt; in Options to ignore stored values and analyze files again.</source>
+        <translation>在“选项”中打开&lt;b&gt;重新计算（不读取标签）&lt;/b&gt;后，会忽略已保存的值，重新分析文件。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="137"/>
+        <source>Installing ffmpeg</source>
+        <translation>安装 ffmpeg</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="138"/>
+        <source>Analysis needs ffmpeg. It is not included with Gain dB, so install it separately.</source>
+        <translation>分析需要 ffmpeg。Gain dB 不包含它，请另行安装。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="141"/>
+        <source>Keyboard shortcuts</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="106"/>
         <source>If you choose a gain without analyzing, files are analyzed first.</source>
         <translation>如果未分析就应用增益，会先分析文件再应用。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="78"/>
-        <source>Other features</source>
-        <translation>其他功能</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="81"/>
-        <source>&lt;b&gt;Apply Constant Gain&lt;/b&gt;: raises or lowers files by a fixed amount, without analysis. One step is 1.5 dB.</source>
-        <translation>&lt;b&gt;应用固定增益&lt;/b&gt;：无需分析，按固定幅度提高或降低音量。每级为 1.5 dB。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="83"/>
-        <source>&lt;b&gt;Enable &quot;Maximizing&quot; features&lt;/b&gt;: shows the menu items and column for raising files as far as they can go without clipping. This does not make volumes even.</source>
-        <translation>&lt;b&gt;启用“最大化”功能&lt;/b&gt;：显示用于在不产生削波的前提下尽量提高音量的菜单项和列。它不会使各文件的音量一致。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="91"/>
-        <source>&lt;b&gt;Each folder is album&lt;/b&gt;: turn it off to treat all the files as one album.</source>
-        <translation>&lt;b&gt;每个文件夹为一张专辑&lt;/b&gt;：关闭后，所有文件将视为一张专辑。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="93"/>
-        <source>&lt;b&gt;Don&apos;t clip when doing Track Gain&lt;/b&gt;: lowers Track Gain so that no clipping occurs.</source>
-        <translation>&lt;b&gt;应用音轨增益时防止削波&lt;/b&gt;：降低音轨增益，使其不产生削波。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="95"/>
-        <source>&lt;b&gt;Re-calculate (do not read tags)&lt;/b&gt;: ignores the values stored in files and analyzes them again.</source>
-        <translation>&lt;b&gt;重新计算（不读取标签）&lt;/b&gt;：忽略文件中保存的值，重新分析。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="99"/>
-        <source>Marks in the clipping columns</source>
-        <translation>削波列中的标记</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="102"/>
-        <source>&lt;b&gt;clip mark&lt;/b&gt;: the sound is expected to distort if the gain is applied.</source>
-        <translation>&lt;b&gt;clip 标记&lt;/b&gt;：应用增益后，声音预计会失真。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="104"/>
-        <source>&lt;b&gt;? mark&lt;/b&gt;: the sound may distort.</source>
-        <translation>&lt;b&gt;? 标记&lt;/b&gt;：声音可能会失真。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="107"/>
-        <source>Good to know</source>
-        <translation>须知</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="110"/>
-        <source>If files are selected, only those are processed; otherwise the whole list is.</source>
-        <translation>如果选择了文件，则只处理所选文件；否则处理整个列表。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="112"/>
-        <source>Sound quality is not reduced, and &lt;b&gt;Undo Gain Changes&lt;/b&gt; can reverse the changes.</source>
-        <translation>音质不会降低，并且可以用&lt;b&gt;撤销增益更改&lt;/b&gt;还原。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="114"/>
-        <source>&lt;b&gt;Remove Tags from Files&lt;/b&gt; also deletes the undo information.</source>
-        <translation>&lt;b&gt;从文件中移除标签&lt;/b&gt;也会删除撤销所需的信息。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="115"/>
-        <source>Analysis needs ffmpeg.</source>
-        <translation>分析需要 ffmpeg。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="117"/>
-        <source>Point at a menu item to see its description.</source>
-        <translation>将鼠标指向菜单项即可查看说明。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="88"/>
-        <source>Options</source>
-        <translation>选项</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="116"/>
+        <location filename="../dialogs/help_window.py" line="140"/>
         <source>How to install ffmpeg</source>
         <translation>如何安装 ffmpeg</translation>
     </message>
@@ -763,7 +773,7 @@
     <message>
         <location filename="../main_window.py" line="906"/>
         <location filename="../main_window.py" line="1092"/>
-        <location filename="../main_window.py" line="1896"/>
+        <location filename="../main_window.py" line="1902"/>
         <source>Remove Tags from Files</source>
         <translation>从文件中移除标签</translation>
     </message>
@@ -787,8 +797,8 @@
     </message>
     <message>
         <location filename="../main_window.py" line="1062"/>
-        <location filename="../main_window.py" line="1431"/>
-        <location filename="../main_window.py" line="1438"/>
+        <location filename="../main_window.py" line="1437"/>
+        <location filename="../main_window.py" line="1444"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -798,308 +808,308 @@
         <translation>就绪</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1241"/>
+        <location filename="../main_window.py" line="1247"/>
         <source>Log write failed: %1</source>
         <translation>日志写入失败：%1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1358"/>
+        <location filename="../main_window.py" line="1364"/>
         <source>Column widths reset to defaults</source>
         <translation>列宽已恢复为默认值</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1382"/>
+        <location filename="../main_window.py" line="1388"/>
         <source>Cancelled - %1</source>
         <translation>已取消 - %1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1429"/>
+        <location filename="../main_window.py" line="1435"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1435"/>
+        <location filename="../main_window.py" line="1441"/>
         <source>Rescan</source>
         <translation>重新扫描</translation>
     </message>
     <message numerus="yes">
-        <location filename="../main_window.py" line="1443"/>
+        <location filename="../main_window.py" line="1449"/>
         <source>%n file(s)</source>
         <translation>
             <numerusform>%n 个文件</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1461"/>
+        <location filename="../main_window.py" line="1467"/>
         <source>Pausing after current file...</source>
         <translation>当前文件完成后暂停...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1463"/>
+        <location filename="../main_window.py" line="1469"/>
         <source>Cancelling...</source>
         <translation>正在取消...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1513"/>
+        <location filename="../main_window.py" line="1519"/>
         <source>Scanning tags %1/%2</source>
         <translation>正在读取标签 %1/%2</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1521"/>
+        <location filename="../main_window.py" line="1527"/>
         <source>Busy - wait for the current task</source>
         <translation>忙碌中 - 请等待当前任务完成</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1525"/>
+        <location filename="../main_window.py" line="1531"/>
         <source>No .mp3 files found</source>
         <translation>未找到 .mp3 文件</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1530"/>
+        <location filename="../main_window.py" line="1536"/>
         <source>No new files, %1 total</source>
         <translation>没有新文件，共 %1 个</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1539"/>
+        <location filename="../main_window.py" line="1545"/>
         <source>Added %1 file(s), %2 total</source>
         <translation>已添加 %1 个文件，共 %2 个</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1544"/>
+        <location filename="../main_window.py" line="1550"/>
         <source>Added %1 file(s), %2 total - scanning tags...</source>
         <translation>已添加 %1 个文件，共 %2 个 - 正在读取标签...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1552"/>
+        <location filename="../main_window.py" line="1558"/>
         <source>Add MP3 files</source>
         <translation>添加 MP3 文件</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1553"/>
+        <location filename="../main_window.py" line="1559"/>
         <source>MP3 files (*.mp3);;All files (*.*)</source>
         <translation>MP3 文件 (*.mp3);;所有文件 (*.*)</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1559"/>
+        <location filename="../main_window.py" line="1565"/>
         <source>Add folder</source>
         <translation>添加文件夹</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1573"/>
+        <location filename="../main_window.py" line="1579"/>
         <source>ffmpeg not found</source>
         <translation>未找到 ffmpeg</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1574"/>
+        <location filename="../main_window.py" line="1580"/>
         <source>Analysis needs ffmpeg and ffprobe, but they were not found.</source>
         <translation>分析需要 ffmpeg 和 ffprobe，但未找到它们。</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1576"/>
+        <location filename="../main_window.py" line="1582"/>
         <source>How to install ffmpeg</source>
         <translation>如何安装 ffmpeg</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1599"/>
+        <location filename="../main_window.py" line="1605"/>
         <source>Nothing to analyze (all selected files already have values)</source>
         <translation>没有要分析的文件（所选文件都已有值）</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1627"/>
+        <location filename="../main_window.py" line="1633"/>
         <source>Analyzing %1 file(s)...</source>
         <translation>正在分析 %1 个文件...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1648"/>
+        <location filename="../main_window.py" line="1654"/>
         <source>Nothing to apply (all target files already at target)</source>
         <translation>没有要应用的文件（所有目标文件都已达到目标值）</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1682"/>
+        <location filename="../main_window.py" line="1688"/>
         <source>Applying gain to %1 file(s)...</source>
         <translation>正在对 %1 个文件应用增益...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1700"/>
-        <location filename="../main_window.py" line="1961"/>
+        <location filename="../main_window.py" line="1706"/>
+        <location filename="../main_window.py" line="1967"/>
         <source>No files to analyze</source>
         <translation>没有可分析的文件</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1732"/>
+        <location filename="../main_window.py" line="1738"/>
         <source>Analyzing %1 file(s) in %2 album(s)...</source>
         <translation>正在分析 %2 张专辑中的 %1 个文件...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1764"/>
+        <location filename="../main_window.py" line="1770"/>
         <source>No files to apply</source>
         <translation>没有可应用的文件</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1803"/>
+        <location filename="../main_window.py" line="1809"/>
         <source>Applying album gain to %1 file(s) in %2 album(s)...</source>
         <translation>正在对 %2 张专辑中的 %1 个文件应用专辑增益...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1836"/>
+        <location filename="../main_window.py" line="1842"/>
         <source>File not found: %1</source>
         <translation>未找到文件：%1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1841"/>
+        <location filename="../main_window.py" line="1847"/>
         <source>Could not open file: %1</source>
         <translation>无法打开文件：%1</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1855"/>
+        <location filename="../main_window.py" line="1861"/>
         <source>Target set to %1 dB</source>
         <translation>目标已设为 %1 dB</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1886"/>
+        <location filename="../main_window.py" line="1892"/>
         <source>Cleared analysis of %1 file(s)</source>
         <translation>已清除 %1 个文件的分析值</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1897"/>
+        <location filename="../main_window.py" line="1903"/>
         <source>Remove tags from %1 file(s)? The undo information is removed too, so gain changes can no longer be undone.</source>
         <translation>要从 %1 个文件中移除标签吗？撤销信息也会一并删除，增益更改将无法再撤销。</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1932"/>
+        <location filename="../main_window.py" line="1938"/>
         <source>Note on Maximizing</source>
         <translation>关于最大化</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1933"/>
+        <location filename="../main_window.py" line="1939"/>
         <source>Maximizing raises each file as far as it can go without clipping. It is not volume normalizing: maximized files can still sound louder or quieter than each other. Use Track Gain or Album Gain to make volumes even.</source>
         <translation>最大化会把每个文件提升到不削波的上限。它不是音量标准化：最大化后的文件之间听起来仍可能有大有小。要让音量一致，请使用音轨增益或专辑增益。</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2010"/>
+        <location filename="../main_window.py" line="2016"/>
         <source>No files selected</source>
         <translation>未选择文件</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2017"/>
+        <location filename="../main_window.py" line="2023"/>
         <source>Undoing</source>
         <translation>正在撤销</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2018"/>
+        <location filename="../main_window.py" line="2024"/>
         <source>Changing gain</source>
         <translation>正在调整增益</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2019"/>
+        <location filename="../main_window.py" line="2025"/>
         <source>Finding max amplitude</source>
         <translation>正在求最大振幅</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2020"/>
+        <location filename="../main_window.py" line="2026"/>
         <source>Applying max no-clip gain</source>
         <translation>正在应用无削波最大增益</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2021"/>
+        <location filename="../main_window.py" line="2027"/>
         <source>Removing tags</source>
         <translation>正在移除标签</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2040"/>
+        <location filename="../main_window.py" line="2046"/>
         <source>Undoing %1 file(s)...</source>
         <translation>正在撤销 %1 个文件...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2041"/>
+        <location filename="../main_window.py" line="2047"/>
         <source>Applying constant gain to %1 file(s)...</source>
         <translation>正在将固定增益应用到 %1 个文件...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2042"/>
+        <location filename="../main_window.py" line="2048"/>
         <source>Finding max amplitude of %1 file(s)...</source>
         <translation>正在求 %1 个文件的最大振幅...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2043"/>
+        <location filename="../main_window.py" line="2049"/>
         <source>Applying max no-clip gain to %1 file(s)...</source>
         <translation>正在为 %1 个文件应用无削波最大增益...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2044"/>
+        <location filename="../main_window.py" line="2050"/>
         <source>Removing tags from %1 file(s)...</source>
         <translation>正在从 %1 个文件中移除标签...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2052"/>
+        <location filename="../main_window.py" line="2058"/>
         <source>Scanning tags %1/%2 - %3</source>
         <translation>正在读取标签 %1/%2 - %3</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2077"/>
+        <location filename="../main_window.py" line="2083"/>
         <source>Paused - scanned %1/%2 tag(s). Press Rescan to continue.</source>
         <translation>已暂停 - 已读取 %1/%2 个标签。按“重新扫描”继续。</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2083"/>
+        <location filename="../main_window.py" line="2089"/>
         <source>Tag scan done - %1 file(s) total</source>
         <translation>标签读取完成 - 共 %1 个文件</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2091"/>
         <location filename="../main_window.py" line="2097"/>
-        <location filename="../main_window.py" line="2178"/>
-        <location filename="../main_window.py" line="2189"/>
+        <location filename="../main_window.py" line="2103"/>
+        <location filename="../main_window.py" line="2184"/>
+        <location filename="../main_window.py" line="2195"/>
         <source>Analyzing</source>
         <translation>正在分析</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2147"/>
+        <location filename="../main_window.py" line="2153"/>
         <source>Analyzed %1 file(s)</source>
         <translation>已分析 %1 个文件</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2149"/>
-        <location filename="../main_window.py" line="2250"/>
-        <location filename="../main_window.py" line="2319"/>
+        <location filename="../main_window.py" line="2155"/>
+        <location filename="../main_window.py" line="2256"/>
+        <location filename="../main_window.py" line="2325"/>
         <source>%1 failed</source>
         <translation>%1 个失败</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2180"/>
-        <location filename="../main_window.py" line="2191"/>
-        <location filename="../main_window.py" line="2206"/>
+        <location filename="../main_window.py" line="2186"/>
+        <location filename="../main_window.py" line="2197"/>
+        <location filename="../main_window.py" line="2212"/>
         <source>Applying</source>
         <translation>正在应用</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2246"/>
+        <location filename="../main_window.py" line="2252"/>
         <source>Applied gain to %1 file(s)</source>
         <translation>已对 %1 个文件应用增益</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2248"/>
+        <location filename="../main_window.py" line="2254"/>
         <source>%1 already at target</source>
         <translation>%1 个已达到目标值</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2312"/>
+        <location filename="../main_window.py" line="2318"/>
         <source>Undone %1 file(s)</source>
         <translation>已撤销 %1 个文件</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2313"/>
-        <location filename="../main_window.py" line="2315"/>
+        <location filename="../main_window.py" line="2319"/>
+        <location filename="../main_window.py" line="2321"/>
         <source>Changed gain of %1 file(s)</source>
         <translation>已调整 %1 个文件的增益</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2314"/>
+        <location filename="../main_window.py" line="2320"/>
         <source>Found max amplitude of %1 file(s)</source>
         <translation>已求得 %1 个文件的最大振幅</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2316"/>
+        <location filename="../main_window.py" line="2322"/>
         <source>Removed tags from %1 file(s)</source>
         <translation>已从 %1 个文件中移除标签</translation>
     </message>

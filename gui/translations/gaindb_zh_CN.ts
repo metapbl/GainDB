@@ -146,154 +146,284 @@
 <context>
     <name>HelpWindow</name>
     <message>
-        <location filename="../dialogs/help_window.py" line="60"/>
+        <location filename="../dialogs/help_window.py" line="61"/>
         <source>%1 Help</source>
         <translation>%1 帮助</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="81"/>
+        <location filename="../dialogs/help_window.py" line="104"/>
         <source>Remove the selected files from the list</source>
         <translation>从列表中移除所选文件</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="92"/>
+        <location filename="../dialogs/help_window.py" line="115"/>
         <source>Quick start</source>
         <translation>快速入门</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="93"/>
-        <source>Add MP3s with &lt;b&gt;Add Files&lt;/b&gt; or &lt;b&gt;Add Folder&lt;/b&gt;, or drag them onto the window. Check the current volume with &lt;b&gt;Track Analysis&lt;/b&gt;, then change it with &lt;b&gt;Track Gain&lt;/b&gt;.</source>
-        <translation>用&lt;b&gt;添加文件&lt;/b&gt;或&lt;b&gt;添加文件夹&lt;/b&gt;添加 MP3，也可以直接拖放到窗口中。用&lt;b&gt;音轨分析&lt;/b&gt;查看当前音量，再用&lt;b&gt;音轨增益&lt;/b&gt;更改音量。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="96"/>
+        <location filename="../dialogs/help_window.py" line="125"/>
         <source>If files are selected, only those are processed; otherwise the whole list is. Undoing, clearing analysis and removing tags need a selection.</source>
         <translation>如果选择了文件，则只处理所选文件；否则处理整个列表。撤销、清除分析和移除标签需要先选择文件。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="99"/>
-        <source>Double-click a file to play it in your default app.</source>
-        <translation>双击文件即可用默认应用播放。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="100"/>
+        <location filename="../dialogs/help_window.py" line="152"/>
         <source>Track Analysis and Track Gain</source>
         <translation>音轨分析与音轨增益</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="101"/>
+        <location filename="../dialogs/help_window.py" line="153"/>
         <source>&lt;b&gt;Track Analysis&lt;/b&gt; measures the volume of each file and shows the change needed to reach the target volume. Files are not changed.</source>
         <translation>&lt;b&gt;音轨分析&lt;/b&gt;测量每个文件的音量，并显示达到目标音量所需的调整幅度。不会更改文件。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="104"/>
-        <source>&lt;b&gt;Track Gain&lt;/b&gt; brings each file to the target volume on its own. Files are changed. Good for songs from different places.</source>
-        <translation>&lt;b&gt;音轨增益&lt;/b&gt;将每个文件单独调整到目标音量。会更改文件。适合来源不同的歌曲。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="107"/>
+        <location filename="../dialogs/help_window.py" line="161"/>
         <source>Album Analysis and Album Gain</source>
         <translation>专辑分析与专辑增益</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="108"/>
+        <location filename="../dialogs/help_window.py" line="162"/>
         <source>&lt;b&gt;Album Analysis&lt;/b&gt; measures the volume of a whole album and shows the change the album needs. Files are not changed.</source>
         <translation>&lt;b&gt;专辑分析&lt;/b&gt;测量整张专辑的音量，并显示专辑所需的调整幅度。不会更改文件。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="110"/>
-        <source>&lt;b&gt;Album Gain&lt;/b&gt; changes every song of an album by the same amount. Files are changed. Songs keep their volume differences.</source>
-        <translation>&lt;b&gt;专辑增益&lt;/b&gt;将专辑中的所有歌曲调整相同的幅度。会更改文件。歌曲之间的音量差别保持不变。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="112"/>
-        <source>Each folder is one album. Turn off &lt;b&gt;Each folder is album&lt;/b&gt; in Options to treat all the files as one album.</source>
-        <translation>每个文件夹视为一张专辑。在“选项”中关闭&lt;b&gt;每个文件夹为一张专辑&lt;/b&gt;后，所有文件将视为一张专辑。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="114"/>
+        <location filename="../dialogs/help_window.py" line="172"/>
         <source>Constant Gain</source>
         <translation>固定增益</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="115"/>
-        <source>&lt;b&gt;Apply Constant Gain&lt;/b&gt; raises or lowers files by a fixed amount, without analysis. Files are changed. One step is 1.5 dB, and it can be applied to one channel only.</source>
-        <translation>&lt;b&gt;应用固定增益&lt;/b&gt;无需分析，按固定幅度提高或降低音量。会更改文件。每级为 1.5 dB，也可以只应用到一个声道。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="118"/>
+        <location filename="../dialogs/help_window.py" line="181"/>
         <source>Maximizing features</source>
         <translation>最大化功能</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="119"/>
-        <source>Turn on &lt;b&gt;Enable &quot;Maximizing&quot; features&lt;/b&gt; in Options to show the menu items and column for raising files as far as they can go without clipping.</source>
-        <translation>在“选项”中打开&lt;b&gt;启用“最大化”功能&lt;/b&gt;后，会显示用于在不产生削波的前提下尽量提高音量的菜单项和列。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="122"/>
-        <source>Applying them changes the files. This does not make volumes even, so files can still differ in volume afterwards.</source>
-        <translation>应用后会更改文件。此功能不会使音量一致，因此应用后各文件的音量仍可能不同。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="124"/>
+        <location filename="../dialogs/help_window.py" line="191"/>
         <source>Clipping marks</source>
         <translation>削波标记</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="125"/>
+        <location filename="../dialogs/help_window.py" line="195"/>
         <source>The &lt;b&gt;clip mark&lt;/b&gt; means the sound is expected to distort if the gain is applied. The &lt;b&gt;? mark&lt;/b&gt; means it may distort.</source>
         <translation>&lt;b&gt;clip 标记&lt;/b&gt;表示应用增益后声音预计会失真，&lt;b&gt;? 标记&lt;/b&gt;表示可能会失真。</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="127"/>
-        <source>Turn on &lt;b&gt;Don&apos;t clip when doing Track Gain&lt;/b&gt; in Options to lower Track Gain so that no clipping occurs.</source>
-        <translation>在“选项”中打开&lt;b&gt;应用音轨增益时防止削波&lt;/b&gt;后，会降低音轨增益，使其不产生削波。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="129"/>
+        <location filename="../dialogs/help_window.py" line="202"/>
         <source>Undo and tags</source>
         <translation>撤销与标签</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="130"/>
-        <source>Files are not re-encoded, so sound quality is not reduced. You can reverse volume changes with &lt;b&gt;Undo Gain Changes&lt;/b&gt;.</source>
-        <translation>文件不会重新编码，因此音质不会降低。可以用&lt;b&gt;撤销增益更改&lt;/b&gt;还原音量更改。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="132"/>
-        <source>The undo information is stored in the file&apos;s tag. Right-clicking a file and choosing &lt;b&gt;Remove Tags from Files&lt;/b&gt; deletes it too, and the changes can no longer be undone.</source>
-        <translation>撤销信息保存在文件的标签中。右键单击文件并选择&lt;b&gt;从文件中移除标签&lt;/b&gt;会一并删除这些信息，之后将无法撤销更改。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="135"/>
-        <source>Turn on &lt;b&gt;Re-calculate (do not read tags)&lt;/b&gt; in Options to ignore stored values and analyze files again.</source>
-        <translation>在“选项”中打开&lt;b&gt;重新计算（不读取标签）&lt;/b&gt;后，会忽略已保存的值，重新分析文件。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="137"/>
+        <location filename="../dialogs/help_window.py" line="221"/>
         <source>Installing ffmpeg</source>
         <translation>安装 ffmpeg</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="138"/>
-        <source>Analysis needs ffmpeg. It is not included with Gain dB, so install it separately.</source>
-        <translation>分析需要 ffmpeg。Gain dB 不包含它，请另行安装。</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="141"/>
+        <location filename="../dialogs/help_window.py" line="228"/>
         <source>Keyboard shortcuts</source>
         <translation>键盘快捷键</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="106"/>
+        <location filename="../dialogs/help_window.py" line="160"/>
         <source>If you choose a gain without analyzing, files are analyzed first.</source>
         <translation>如果未分析就应用增益，会先分析文件再应用。</translation>
     </message>
     <message>
+        <location filename="../dialogs/help_window.py" line="117"/>
+        <source>1. Add MP3s with &lt;b&gt;Add Files&lt;/b&gt; or &lt;b&gt;Add Folder&lt;/b&gt;. You can also drag them onto the window.</source>
+        <translation>1. 用&lt;b&gt;添加文件&lt;/b&gt;或&lt;b&gt;添加文件夹&lt;/b&gt;添加 MP3，也可以直接拖放到窗口中。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="119"/>
+        <source>2. Choose &lt;b&gt;Track Analysis&lt;/b&gt; to see the current volume and the change needed. Files are not changed.</source>
+        <translation>2. 选择&lt;b&gt;音轨分析&lt;/b&gt;，查看当前音量和所需的调整幅度。不会更改文件。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="121"/>
+        <source>3. Choose &lt;b&gt;Track Gain&lt;/b&gt; to bring every song to the target volume. This changes the files.</source>
+        <translation>3. 选择&lt;b&gt;音轨增益&lt;/b&gt;，将所有歌曲调整到目标音量。此时会更改文件。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="123"/>
+        <source>To keep the original volume differences between the songs of an album, use &lt;b&gt;Album Analysis&lt;/b&gt; and &lt;b&gt;Album Gain&lt;/b&gt; instead.</source>
+        <translation>如果要保留专辑中歌曲之间原有的音量差别，请改用&lt;b&gt;专辑分析&lt;/b&gt;和&lt;b&gt;专辑增益&lt;/b&gt;。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="128"/>
+        <source>Double-click a file to play it in your default app, so you can hear it before and after a change.</source>
+        <translation>双击文件即可用默认应用播放，方便您试听更改前后的声音。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="130"/>
+        <source>Target volume</source>
+        <translation>目标音量</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="131"/>
+        <source>The &lt;b&gt;Target Volume&lt;/b&gt; is the volume that Track Gain and Album Gain aim for. It is 89 dB by default and can be set from 75 to 105. Higher values are louder.</source>
+        <translation>&lt;b&gt;目标音量&lt;/b&gt;是音轨增益和专辑增益要达到的音量。默认值为 89 dB，可在 75 到 105 之间设置。数值越大，声音越响。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="134"/>
+        <source>Higher values also make clipping, which distorts the sound, more likely. Start with 89 dB, and check the clipping columns if you raise it.</source>
+        <translation>数值越大，也越容易出现使声音失真的削波。请先从 89 dB 开始；如果调高，请查看削波列。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="137"/>
+        <source>When you change the target, the values of analyzed files are recalculated at once. You do not need to analyze again, and files are not changed until you apply a gain.</source>
+        <translation>更改目标后，已分析文件的数值会立即重新计算。无需再次分析，在应用增益之前也不会更改文件。</translation>
+    </message>
+    <message>
         <location filename="../dialogs/help_window.py" line="140"/>
+        <source>Reading the columns</source>
+        <translation>列的含义</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="141"/>
+        <source>&lt;b&gt;Volume&lt;/b&gt; is the current volume of the file, and &lt;b&gt;Track Gain&lt;/b&gt; is the change needed to reach the target. For example, if the volume is 95.0 and the target is 89, Track Gain is -6.0.</source>
+        <translation>&lt;b&gt;音量&lt;/b&gt;是文件当前的音量，&lt;b&gt;音轨增益&lt;/b&gt;是达到目标所需的调整幅度。例如，音量为 95.0、目标为 89 时，音轨增益为 -6.0。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="144"/>
+        <source>&lt;b&gt;Album Volume&lt;/b&gt; and &lt;b&gt;Album Gain&lt;/b&gt; are the same values for the whole album. &lt;b&gt;clipping&lt;/b&gt; and &lt;b&gt;clip(Album)&lt;/b&gt; show whether the sound would distort if that gain were applied.</source>
+        <translation>&lt;b&gt;专辑音量&lt;/b&gt;和&lt;b&gt;专辑增益&lt;/b&gt;是按整张专辑计算的相同数值。&lt;b&gt;削波&lt;/b&gt;和&lt;b&gt;削波(专辑)&lt;/b&gt;显示应用相应增益后声音是否会失真。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="147"/>
+        <source>&lt;b&gt;Curr Max Amp&lt;/b&gt; is the level of the loudest sound in the file. Above 32767, the file clips even as it is now.</source>
+        <translation>&lt;b&gt;当前最大振幅&lt;/b&gt;是文件中最响声音的大小。超过 32767 时，文件在当前状态下就已经削波。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="149"/>
+        <source>Empty cells mean that the file has not been analyzed yet. Files processed before are filled in from their stored values, without analysis.</source>
+        <translation>空白表示文件尚未分析。以前处理过的文件会读取已保存的值，无需分析即可显示。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="155"/>
+        <source>&lt;b&gt;Track Gain&lt;/b&gt; brings each file to the target volume on its own. Files are changed. Good for songs from different places and for mixed playlists.</source>
+        <translation>&lt;b&gt;音轨增益&lt;/b&gt;将每个文件单独调整到目标音量。会更改文件。适合来源不同的歌曲和混合播放列表。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="158"/>
+        <source>Volume changes in steps of 1.5 dB, so the result can differ slightly from the target.</source>
+        <translation>音量以 1.5 dB 为单位变化，因此应用后的音量可能与目标略有差别。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="164"/>
+        <source>&lt;b&gt;Album Gain&lt;/b&gt; changes every song of an album by the same amount. Files are changed. Quiet songs stay quiet and loud songs stay loud, which suits listening to an album in order.</source>
+        <translation>&lt;b&gt;专辑增益&lt;/b&gt;将专辑中的所有歌曲调整相同的幅度。会更改文件。安静的歌曲仍然安静，响亮的歌曲仍然响亮，适合按顺序聆听专辑。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="167"/>
+        <source>Each folder is one album. To process an album split into folders such as CD1 and CD2 as one, turn off &lt;b&gt;Each folder is album&lt;/b&gt; in Options and select only the files of that album.</source>
+        <translation>每个文件夹视为一张专辑。如果一张专辑分成 CD1、CD2 等文件夹，要将其作为一张专辑处理，请在“选项”中关闭&lt;b&gt;每个文件夹为一张专辑&lt;/b&gt;，并只选择该专辑的文件。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="170"/>
+        <source>If you select only some songs of an album, only those are used in the calculation. It is best to select the whole album.</source>
+        <translation>如果只选择专辑中的部分歌曲，则只用所选歌曲计算。建议选择整张专辑。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="173"/>
+        <source>&lt;b&gt;Apply Constant Gain&lt;/b&gt; raises or lowers the volume by a fixed amount, without analysis. Files are changed. Use it to make files a little louder or quieter without aiming for the target.</source>
+        <translation>&lt;b&gt;应用固定增益&lt;/b&gt;无需分析，按固定幅度提高或降低音量。会更改文件。适合不以目标音量为准、只想稍微调高或调低的情况。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="176"/>
+        <source>One step is 1.5 dB, and you can change up to 8 steps (12 dB) at a time.</source>
+        <translation>每级为 1.5 dB，一次最多可更改 8 级（12 dB）。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="178"/>
+        <source>It can also be applied to the left or right channel only. Mono and joint stereo files cannot be changed on one side, so they are shown as failed.</source>
+        <translation>也可以只应用到左声道或右声道。单声道和联合立体声文件无法只更改一侧，因此会显示为失败。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="182"/>
+        <source>Turn on &lt;b&gt;Enable &quot;Maximizing&quot; features&lt;/b&gt; in Options to show the menu items for raising files as far as they can go without clipping, and the &lt;b&gt;Max Noclip Gain&lt;/b&gt; column.</source>
+        <translation>在“选项”中打开&lt;b&gt;启用“最大化”功能&lt;/b&gt;后，会显示在不产生削波的前提下尽量提高音量的菜单项，以及&lt;b&gt;无削波最大增益&lt;/b&gt;列。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="185"/>
+        <source>&lt;b&gt;Apply Max No-clip Gain for Each file&lt;/b&gt; takes each file to its own limit. &lt;b&gt;Apply Max No-clip Gain for Album&lt;/b&gt; changes every song of an album by the same amount. Both change the files.</source>
+        <translation>&lt;b&gt;为每个文件应用无削波最大增益&lt;/b&gt;将每个文件调整到各自的上限，&lt;b&gt;为专辑应用无削波最大增益&lt;/b&gt;将专辑中的所有歌曲调整相同的幅度。两者都会更改文件。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="188"/>
+        <source>This does not make volumes even. Files can still sound louder or quieter than each other afterwards, so use Track Gain or Album Gain to even them out.</source>
+        <translation>此功能不会使音量一致。应用后各文件听起来仍可能有大有小，如需使音量一致，请使用音轨增益或专辑增益。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="192"/>
+        <source>Clipping is distortion that occurs when sound goes over the highest level a file can hold. The more you raise the volume, the more likely it is.</source>
+        <translation>削波是指声音超过文件所能容纳的上限而产生的失真。音量提高得越多，越容易出现。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="197"/>
+        <source>If you see a mark, lower the target volume. The marks are recalculated at once.</source>
+        <translation>如果看到标记，请降低目标音量。标记会立即重新计算。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="199"/>
+        <source>Turn on &lt;b&gt;Don&apos;t clip when doing Track Gain&lt;/b&gt; in Options to lower Track Gain so that no clipping occurs. Such files can stay quieter than the target. It does not affect Album Gain.</source>
+        <translation>在“选项”中打开&lt;b&gt;应用音轨增益时防止削波&lt;/b&gt;后，会降低音轨增益，使其不产生削波。这些文件的音量可能低于目标。此选项不影响专辑增益。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="203"/>
+        <source>MP3s are not re-encoded; only the volume values inside the file change, so sound quality is not reduced. To reverse volume changes, select the files and choose &lt;b&gt;Undo Gain Changes&lt;/b&gt;. Even after several changes, one undo returns to the original volume.</source>
+        <translation>MP3 不会重新编码，只更改文件中的音量值，因此音质不会降低。要还原音量更改，请选择文件，然后选择&lt;b&gt;撤销增益更改&lt;/b&gt;。即使更改过多次，撤销一次即可恢复到最初的音量。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="207"/>
+        <source>The undo information and analysis values are stored in the file&apos;s tag. They remain after you close the program or move the file.</source>
+        <translation>撤销信息和分析值保存在文件的标签中。关闭程序或移动文件后仍会保留。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="209"/>
+        <source>Right-clicking a file and choosing &lt;b&gt;Remove Tags from Files&lt;/b&gt; deletes this information too. The volume stays changed and can no longer be undone, so undo first if you want the original back.</source>
+        <translation>右键单击文件并选择&lt;b&gt;从文件中移除标签&lt;/b&gt;会一并删除这些信息。音量将保持更改后的状态且无法再撤销，因此如需恢复原状，请先撤销。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="212"/>
+        <source>Turn on &lt;b&gt;Re-calculate (do not read tags)&lt;/b&gt; in Options to analyze files added after that again instead of using their stored values.</source>
+        <translation>在“选项”中打开&lt;b&gt;重新计算（不读取标签）&lt;/b&gt;后，之后添加的文件将不使用已保存的值，而是重新分析。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="214"/>
+        <source>If something goes wrong</source>
+        <translation>出现问题时</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="215"/>
+        <source>The path of a file that could not be processed is shown in red. Point at it to see the reason. The other files are still processed.</source>
+        <translation>无法处理的文件，其路径会显示为红色。将鼠标指向它即可查看原因。其他文件会继续处理。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="217"/>
+        <source>To stop a task, press &lt;b&gt;Cancel&lt;/b&gt;. Files already finished stay changed, and you can undo them.</source>
+        <translation>要停止任务，请按&lt;b&gt;取消&lt;/b&gt;。已完成的文件会保持更改后的状态，可以撤销。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="219"/>
+        <source>&lt;b&gt;Logs&lt;/b&gt; in Options can save errors, analysis results and gain changes to files.</source>
+        <translation>使用“选项”中的&lt;b&gt;日志&lt;/b&gt;，可以将错误、分析结果和增益更改保存到文件。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="222"/>
+        <source>Measuring volume needs ffmpeg, a free program. It is not included with Gain dB, so install it separately.</source>
+        <translation>测量音量需要免费程序 ffmpeg。Gain dB 不包含它，请另行安装。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="224"/>
         <source>How to install ffmpeg</source>
         <translation>如何安装 ffmpeg</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="225"/>
+        <source>If it is still not found after you install it, close Gain dB and open it again.</source>
+        <translation>如果安装后仍然找不到，请关闭 Gain dB 后重新打开。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="227"/>
+        <source>Constant Gain, undo and removing tags work without ffmpeg.</source>
+        <translation>固定增益、撤销和移除标签无需 ffmpeg 也可使用。</translation>
     </message>
 </context>
 <context>
@@ -931,7 +1061,7 @@
     </message>
     <message>
         <location filename="../main_window.py" line="1706"/>
-        <location filename="../main_window.py" line="1967"/>
+        <location filename="../main_window.py" line="1969"/>
         <source>No files to analyze</source>
         <translation>没有可分析的文件</translation>
     </message>
@@ -976,140 +1106,140 @@
         <translation>要从 %1 个文件中移除标签吗？撤销信息也会一并删除，增益更改将无法再撤销。</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1938"/>
+        <location filename="../main_window.py" line="1940"/>
         <source>Note on Maximizing</source>
         <translation>关于最大化</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="1939"/>
+        <location filename="../main_window.py" line="1941"/>
         <source>Maximizing raises each file as far as it can go without clipping. It is not volume normalizing: maximized files can still sound louder or quieter than each other. Use Track Gain or Album Gain to make volumes even.</source>
         <translation>最大化会把每个文件提升到不削波的上限。它不是音量标准化：最大化后的文件之间听起来仍可能有大有小。要让音量一致，请使用音轨增益或专辑增益。</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2016"/>
+        <location filename="../main_window.py" line="2018"/>
         <source>No files selected</source>
         <translation>未选择文件</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2023"/>
+        <location filename="../main_window.py" line="2025"/>
         <source>Undoing</source>
         <translation>正在撤销</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2024"/>
+        <location filename="../main_window.py" line="2026"/>
         <source>Changing gain</source>
         <translation>正在调整增益</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2025"/>
+        <location filename="../main_window.py" line="2027"/>
         <source>Finding max amplitude</source>
         <translation>正在求最大振幅</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2026"/>
+        <location filename="../main_window.py" line="2028"/>
         <source>Applying max no-clip gain</source>
         <translation>正在应用无削波最大增益</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2027"/>
+        <location filename="../main_window.py" line="2029"/>
         <source>Removing tags</source>
         <translation>正在移除标签</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2046"/>
+        <location filename="../main_window.py" line="2048"/>
         <source>Undoing %1 file(s)...</source>
         <translation>正在撤销 %1 个文件...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2047"/>
+        <location filename="../main_window.py" line="2049"/>
         <source>Applying constant gain to %1 file(s)...</source>
         <translation>正在将固定增益应用到 %1 个文件...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2048"/>
+        <location filename="../main_window.py" line="2050"/>
         <source>Finding max amplitude of %1 file(s)...</source>
         <translation>正在求 %1 个文件的最大振幅...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2049"/>
+        <location filename="../main_window.py" line="2051"/>
         <source>Applying max no-clip gain to %1 file(s)...</source>
         <translation>正在为 %1 个文件应用无削波最大增益...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2050"/>
+        <location filename="../main_window.py" line="2052"/>
         <source>Removing tags from %1 file(s)...</source>
         <translation>正在从 %1 个文件中移除标签...</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2058"/>
+        <location filename="../main_window.py" line="2060"/>
         <source>Scanning tags %1/%2 - %3</source>
         <translation>正在读取标签 %1/%2 - %3</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2083"/>
+        <location filename="../main_window.py" line="2085"/>
         <source>Paused - scanned %1/%2 tag(s). Press Rescan to continue.</source>
         <translation>已暂停 - 已读取 %1/%2 个标签。按“重新扫描”继续。</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2089"/>
+        <location filename="../main_window.py" line="2091"/>
         <source>Tag scan done - %1 file(s) total</source>
         <translation>标签读取完成 - 共 %1 个文件</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2097"/>
-        <location filename="../main_window.py" line="2103"/>
-        <location filename="../main_window.py" line="2184"/>
-        <location filename="../main_window.py" line="2195"/>
+        <location filename="../main_window.py" line="2099"/>
+        <location filename="../main_window.py" line="2105"/>
+        <location filename="../main_window.py" line="2186"/>
+        <location filename="../main_window.py" line="2197"/>
         <source>Analyzing</source>
         <translation>正在分析</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2153"/>
+        <location filename="../main_window.py" line="2155"/>
         <source>Analyzed %1 file(s)</source>
         <translation>已分析 %1 个文件</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2155"/>
-        <location filename="../main_window.py" line="2256"/>
-        <location filename="../main_window.py" line="2325"/>
+        <location filename="../main_window.py" line="2157"/>
+        <location filename="../main_window.py" line="2258"/>
+        <location filename="../main_window.py" line="2327"/>
         <source>%1 failed</source>
         <translation>%1 个失败</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2186"/>
-        <location filename="../main_window.py" line="2197"/>
-        <location filename="../main_window.py" line="2212"/>
+        <location filename="../main_window.py" line="2188"/>
+        <location filename="../main_window.py" line="2199"/>
+        <location filename="../main_window.py" line="2214"/>
         <source>Applying</source>
         <translation>正在应用</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2252"/>
+        <location filename="../main_window.py" line="2254"/>
         <source>Applied gain to %1 file(s)</source>
         <translation>已对 %1 个文件应用增益</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2254"/>
+        <location filename="../main_window.py" line="2256"/>
         <source>%1 already at target</source>
         <translation>%1 个已达到目标值</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2318"/>
+        <location filename="../main_window.py" line="2320"/>
         <source>Undone %1 file(s)</source>
         <translation>已撤销 %1 个文件</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2319"/>
         <location filename="../main_window.py" line="2321"/>
+        <location filename="../main_window.py" line="2323"/>
         <source>Changed gain of %1 file(s)</source>
         <translation>已调整 %1 个文件的增益</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2320"/>
+        <location filename="../main_window.py" line="2322"/>
         <source>Found max amplitude of %1 file(s)</source>
         <translation>已求得 %1 个文件的最大振幅</translation>
     </message>
     <message>
-        <location filename="../main_window.py" line="2322"/>
+        <location filename="../main_window.py" line="2324"/>
         <source>Removed tags from %1 file(s)</source>
         <translation>已从 %1 个文件中移除标签</translation>
     </message>

@@ -1932,6 +1932,8 @@ class MainWindow(QMainWindow):
             act.setVisible(on)
         self.table.setColumnHidden(int(Col.MAX_NOCLIP), not on)
         self._fit_header_widths()  # 숨긴 동안 언어가 바뀌었을 수 있다
+        if self._help_window is not None:  # 단축키 표의 줄 수가 달라진다
+            self._help_window.render_text(self._ffmpeg_help_url())
 
     def _on_toggle_maximizing(self, on: bool):
         if on:  # 원본처럼 켤 때 한 번 안내한다

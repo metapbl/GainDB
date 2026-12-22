@@ -5,7 +5,7 @@ Analyze and even out MP3 loudness without re-encoding, from the command line or 
 The GUI now has a built-in help window. Analysis numbers, tag formats and CLI output are unchanged.
 
 ### Added
-- Help window: press F1 or choose Help > Gain dB Help. Pick a topic on the left: quick start, Track and Album Analysis and Gain, Constant Gain, the "Maximizing" features, clipping marks, undo and tags, installing ffmpeg and keyboard shortcuts. It works offline, stays open next to the main window and follows the app's language and theme.
+- Help window: press F1 or choose Help > Gain dB Help. Pick a topic on the left: quick start, target volume, reading the columns, Track and Album Analysis and Gain, Constant Gain, the "Maximizing" features, clipping marks, undo and tags, what to do when something goes wrong, installing ffmpeg and keyboard shortcuts. It works offline, stays open next to the main window and follows the app's language and theme.
 - Menu tooltips: point at a menu item to see its description. They may not appear in the macOS menu bar.
 
 The help is available in English, Korean, Simplified Chinese, Japanese, Spanish and Russian. The Chinese, Japanese, Spanish and Russian texts are AI translations that no native speaker has reviewed.

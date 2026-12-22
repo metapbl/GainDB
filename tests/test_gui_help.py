@@ -65,12 +65,12 @@ class HelpWindowTest(WindowTestBase):
         self.f1()
         topics, browser = self.win._help_window.topics, self.win._help_window.browser
         self.assertEqual(topics.currentRow(), 0)
-        topics.setCurrentRow(7)
+        topics.setCurrentRow(10)
         self.assertIn("README.md#", browser.toHtml())
         self.win._current_language = "ko"
         install_translator(self.app, "ko")
         self.app.processEvents()
-        self.assertEqual(topics.currentRow(), 7)
+        self.assertEqual(topics.currentRow(), 10)
         self.assertIn("ffmpeg 설치\n", browser.toPlainText())
         self.assertIn("README.ko.md#", browser.toHtml())
         self.assertEqual(self.win._help_window.windowTitle(), "Gain dB 도움말")
@@ -105,26 +105,36 @@ class HelpTextTest(WindowTestBase):
              "Track Gain", "Album Gain", "Apply Constant Gain...",
              "Enable \"Maximizing\" features", "Each folder is album",
              "Don't clip when doing Track Gain", "Re-calculate (do not read tags)",
-             "Undo Gain Changes", "Remove Tags from Files")
+             "Undo Gain Changes", "Remove Tags from Files", "Target Volume:",
+             "Apply Max No-clip Gain for Each file", "Apply Max No-clip Gain for Album",
+             "Cancel", "Logs...")
+    COLUMNS = ("Volume", "Track Gain", "Album Volume", "Album Gain", "clipping",
+               "clip(Album)", "Curr Max Amp", "Max Noclip Gain")
 
     def test_names_match_screen_and_topics_fit_in_every_language(self):
         from PySide6.QtCore import QCoreApplication
         from gui.i18n import LANGUAGES, install_translator
         self.addCleanup(install_translator, self.app, "en")
+        with mock.patch.object(self.mw.QMessageBox, "information"):
+            self.win.act_maximizing.setChecked(True)  # 단축키 표가 가장 길 때
         self.win.act_help.trigger()
         window = self.win._help_window
         self.addCleanup(window.close)
+        limit = window.screen().availableGeometry().height() - 60
         for lang in LANGUAGES:
             with self.subTest(lang=lang):
                 self.assertEqual(install_translator(self.app, lang), lang)
                 self.win._retranslate_ui()
                 pages = window._pages()
-                self.assertEqual([window.topics.item(i).text() for i in range(9)],
+                self.assertEqual([window.topics.item(i).text()
+                                  for i in range(window.topics.count())],
                                  [title for title, _body in pages])
                 text = "".join(body for _title, body in pages[:-1])
                 bold = {html.unescape(b) for b in re.findall(r"<b>(.*?)</b>", text)}
-                on_screen = {QCoreApplication.translate("MainWindow", n).rstrip(".")
+                on_screen = {QCoreApplication.translate("MainWindow", n).rstrip(".:：")
                              for n in self.NAMES}
+                on_screen |= {QCoreApplication.translate("FileTableModel", n)
+                              for n in self.COLUMNS}
                 self.assertEqual(on_screen - bold, set())
                 # 화면 이름이 아닌 굵은 글씨는 clip 표시, ? 표시 둘뿐이다.
                 self.assertEqual(len(bold - on_screen), 2, bold - on_screen)
@@ -133,19 +143,21 @@ class HelpTextTest(WindowTestBase):
                     window.topics.setCurrentRow(row)
                     self.assertIn(pages[row][0], window.browser.toPlainText())
                     self.assertEqual(window.browser.horizontalScrollBar().maximum(), 0)
+                    # 오프스크린 상자 글꼴은 넓어서 창이 화면 높이 한계에 닿을 수 있다 (T24).
+                    if window.height() < limit:
+                        self.assertEqual(window.browser.verticalScrollBar().maximum(), 0)
 
     def test_shortcut_table_follows_actions(self):
         self.win.act_help.trigger()
         window = self.win._help_window
         self.addCleanup(window.close)
-        window.topics.setCurrentRow(8)
+        window.topics.setCurrentRow(window.topics.count() - 1)
         shown = window.browser.toPlainText()
         self.assertIn(self.win.act_gain.text(), shown)
         self.assertNotIn(self.win.act_max_noclip_each.text(), shown)
         with mock.patch.object(self.mw.QMessageBox, "information"):
             self.win.act_maximizing.setChecked(True)
-        window.topics.setCurrentRow(0)
-        window.topics.setCurrentRow(8)
+        self.assertEqual(window.browser.verticalScrollBar().maximum(), 0)
         self.assertIn(self.win.act_max_noclip_each.text(), window.browser.toPlainText())
 
 

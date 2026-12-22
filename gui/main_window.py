@@ -126,6 +126,7 @@ from gui.logging import (
 from gui.dialogs.logs_dialog import LogsDialog
 from gui.dialogs.about_dialog import AboutDialog
 from gui.dialogs.constant_gain_dialog import ConstantGainDialog
+from gui.dialogs.help_window import HelpWindow
 from gui.resources import app_icon
 from gui.i18n import LANGUAGES, resolve_language, save_language, saved_language, install_translator
 from gaindb.api import (
@@ -651,6 +652,12 @@ class MainWindow(QMainWindow):
             "Reset all column widths to their defaults"))
         self.act_reset_columns.triggered.connect(self._reset_column_widths)
 
+        # 도움말 창(F12). 작업 중에도 열 수 있게 _update_action_states 에서 끄지 않는다.
+        self._help_window = None
+        self.act_help = QAction(self.tr("%1 Help").replace("%1", "Gain dB"), self)
+        self.act_help.setShortcut(QKeySequence("F1"))
+        self.act_help.triggered.connect(self._on_help)
+
         # About — 프로그램 정보·라이선스·서드파티 고지 다이얼로그.
         self.act_about = QAction(
             self.tr("About %1").replace("%1", "Gain dB"), self)
@@ -765,9 +772,16 @@ class MainWindow(QMainWindow):
 
         self._lang_group.triggered.connect(self._on_language_selected)
 
-        # Help 메뉴(맨 오른쪽): About 액션은 _build_menubar 에서 생성됨.
+        # Help 메뉴(맨 오른쪽): 액션은 _build_menubar 에서 생성됨.
         self.menu_help = mb.addMenu(self.tr("Help"))
+        self.menu_help.addAction(self.act_help)
+        self.menu_help.addSeparator()
         self.menu_help.addAction(self.act_about)
+
+        # 액션에 이미 있는 설명을 메뉴에서도 보인다(D130).
+        for menu in (self.menu_file, self.menu_analysis, self.menu_modify,
+                     self.menu_options, self.menu_help):
+            menu.setToolTipsVisible(True)
 
     def _on_language_selected(self, action: QAction):
         """언어 메뉴 선택: 저장(System default 면 지움) 후, 언어가 바뀌면 즉시 전환."""
@@ -870,6 +884,9 @@ class MainWindow(QMainWindow):
         self.act_reset_columns.setText(self.tr("Reset Column Widths"))
         self.act_reset_columns.setToolTip(self.tr(
             "Reset all column widths to their defaults"))
+        self.act_help.setText(self.tr("%1 Help").replace("%1", "Gain dB"))
+        if self._help_window is not None:
+            self._help_window.render_text(self._ffmpeg_help_url())
         self.act_about.setText(self.tr("About %1").replace("%1", "Gain dB"))
         self.act_about.setToolTip(self.tr(
             "Show program information and license notices"))
@@ -1196,6 +1213,15 @@ class MainWindow(QMainWindow):
         """Options → Logs...: 로그 설정 다이얼로그를 연다."""
         dlg = LogsDialog(self._log_config, self)
         dlg.exec()
+
+    def _on_help(self):
+        """Help → Gain dB Help(F1): 도움말 창을 열거나, 이미 열려 있으면 앞으로 가져온다."""
+        if self._help_window is None:
+            self._help_window = HelpWindow(self)
+            self._help_window.render_text(self._ffmpeg_help_url())
+        self._help_window.show()
+        self._help_window.raise_()
+        self._help_window.activateWindow()
 
     def _on_about(self):
         """Help → About: 프로그램 정보 다이얼로그를 연다."""
@@ -1534,12 +1560,15 @@ class MainWindow(QMainWindow):
         if folder:
             self._add_from([folder])
 
+    def _ffmpeg_help_url(self) -> str:
+        return _FFMPEG_HELP_URL.get(self._current_language, _FFMPEG_HELP_URL["en"])
+
     def _ffmpeg_missing(self) -> bool:
         """분석 시작 전 ffmpeg 확인(F6). 없으면 안내 대화상자를 한 번 띄우고 True."""
         try:
             find_ffmpeg()
         except DecodeError as exc:
-            url = _FFMPEG_HELP_URL.get(self._current_language, _FFMPEG_HELP_URL["en"])
+            url = self._ffmpeg_help_url()
             QMessageBox.warning(
                 self, self.tr("ffmpeg not found"),
                 self.tr("Analysis needs ffmpeg and ffprobe, but they were not found.")
@@ -2327,6 +2356,8 @@ class MainWindow(QMainWindow):
         self._save_settings()
         if self._tray is not None:
             self._tray.hide()
+        if self._help_window is not None:
+            self._help_window.close()
         w = self._worker
         if w is not None:
             w.request_cancel()

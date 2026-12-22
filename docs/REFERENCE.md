@@ -13,6 +13,7 @@
 - `gaindb/apply_gain.py` — 게인 적용(수동/auto/album)
 - `gaindb_cli.py` — mp3gain 옵션 체계, recalc 비트마스크로 디코딩 스킵 (원본 개작)
 - `gui/main_window.py` — 메인 창 배선 · `gui/workers.py` — QThread 워커(TagScan/Analyze/Apply) · `gui/model.py` — FileTableModel
+- `gui/dialogs/help_window.py` — 도움말 창(F1). 굵은 메뉴 이름은 화면 번역과 같아야 함(`tests/test_gui_help.py`)
 - `gui/i18n.py`·`gui/translations/` — en(원문)+ko(.qm), lupdate → .ts → lrelease
 - `GainDB.spec`·`build_release.ps1` — PyInstaller onedir, 라이선스 복사·검증 · `licenses/qt/` — Qt LGPL/GPL 전문 고정본
 

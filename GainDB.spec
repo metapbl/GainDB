@@ -8,6 +8,8 @@
 # License texts are copied into dist/<app>/licenses/ by build_release.ps1.
 
 import os
+import runpy
+import sys
 from PyInstaller.utils.hooks import collect_submodules
 
 block_cipher = None
@@ -85,3 +87,14 @@ coll = COLLECT(
     upx_exclude=[],
     name=APP_NAME,          # dist/<distpath>/GainDB/ (onedir folder)
 )
+
+# macOS: the user builds this app on their own Mac (tools/build_macos.sh, D139).
+if sys.platform == "darwin":
+    app = BUNDLE(
+        coll,
+        name=APP_NAME + ".app",
+        icon=os.path.join(ROOT, "gui", "assets", "GainDB.png"),
+        bundle_identifier="io.github.metapbl.gaindb",
+        version=runpy.run_path(os.path.join(ROOT, "gaindb", "__init__.py"))["__version__"],
+        info_plist={"LSMinimumSystemVersion": "13.0"},
+    )

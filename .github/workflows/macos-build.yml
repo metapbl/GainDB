@@ -1,0 +1,119 @@
+name: macOS app build
+
+# PRD F13: tools/build_macos.sh 를 도구가 없는 Mac 처럼 만든 러너에서 시험한다.
+# source=checkout 은 이 커밋의 소스를, release 는 README 명령처럼 최신 릴리스를 빌드한다.
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        type: choice
+        default: checkout
+        options: [checkout, release]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      APP: /Applications/GainDB.app
+      SCRIPT: ${{ github.workspace }}/tools/build_macos.sh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Hide Python and ffmpeg, choose the source
+        run: |
+          for p in /usr/local/bin/python3.1[3-9] /opt/homebrew/bin/python3.1[3-9] \
+                   {/usr/local,/opt/homebrew}/bin/{ffmpeg,ffprobe}; do
+            if [ -e "$p" ] || [ -L "$p" ]; then sudo mv "$p" "$p.off"; echo "hid $p"; fi
+          done
+          if [ "${{ inputs.source }}" = checkout ]; then
+            dir=$GITHUB_WORKSPACE
+          else
+            dir=$RUNNER_TEMP/empty; mkdir "$dir"
+          fi
+          {
+            echo "RUN_DIR=$dir"
+            echo "PATH=/usr/bin:/bin:/usr/sbin:/sbin"
+          } >> "$GITHUB_ENV"
+          mkdir -p "$GITHUB_WORKSPACE/capture"
+
+      - name: Stops when Homebrew is missing (Apple Silicon)
+        if: matrix.os == 'macos-15'
+        run: |
+          sudo mv /opt/homebrew/bin/brew /opt/homebrew/bin/brew.off
+          cd "$RUN_DIR"
+          if bash < "$SCRIPT" > out.txt 2>&1; then cat out.txt; exit 1; fi
+          cat out.txt
+          grep "Install Homebrew from https://brew.sh first" out.txt
+          test ! -e "$APP"
+          sudo mv /opt/homebrew/bin/brew.off /opt/homebrew/bin/brew
+
+      - name: Stops when the ffmpeg SHA-256 differs (Intel)
+        if: matrix.os == 'macos-15-intel'
+        run: |
+          sed 's/^FFPROBE_SHA256=.*/FFPROBE_SHA256=0000/' "$SCRIPT" > "$RUNNER_TEMP/bad.sh"
+          cd "$RUN_DIR"
+          if bash < "$RUNNER_TEMP/bad.sh" > out.txt 2>&1; then cat out.txt; exit 1; fi
+          cat out.txt
+          grep "The downloaded ffprobe is not the file this script expects" out.txt
+          test ! -e /usr/local/bin/ffmpeg
+          test ! -e /usr/local/bin/ffprobe
+          test ! -e "$APP"
+
+      - name: Fresh install
+        run: |
+          cd "$RUN_DIR"
+          bash < "$SCRIPT"
+          for i in $(seq 90); do pgrep -x GainDB && break; sleep 1; done
+          pgrep -x GainDB
+          sleep 20                    # 첫 실행은 macOS 가 파일을 검사하느라 느리다
+          pgrep -x GainDB
+          screencapture -x "$GITHUB_WORKSPACE/capture/first.png"
+          codesign --verify --deep --strict "$APP"
+          /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Contents/Info.plist"
+          file "$APP/Contents/MacOS/GainDB"
+          ls -l {/usr/local,/opt/homebrew}/bin/ff{mpeg,probe} 2>/dev/null || true
+
+      - name: Stops while the app is running
+        run: |
+          touch "$APP/Contents/old-build"
+          cd "$RUN_DIR"
+          if bash < "$SCRIPT" > out.txt 2>&1; then cat out.txt; exit 1; fi
+          cat out.txt
+          grep "Quit GainDB first" out.txt
+          test -e "$APP/Contents/old-build"
+
+      - name: Second run updates the app and keeps the settings
+        run: |
+          osascript -e 'quit app "GainDB"' || true
+          for i in $(seq 30); do pgrep -x GainDB >/dev/null || break; sleep 1; done
+          if pgrep -lx GainDB; then echo "still running"; exit 1; fi
+          defaults read com.gaindb.GaindB | cut -c1-120    # 앱이 닫힐 때 저장한 것
+          defaults write com.gaindb.GaindB i18n.language ja
+          cd "$RUN_DIR"
+          bash < "$SCRIPT"
+          test ! -e "$APP/Contents/old-build"
+          for i in $(seq 90); do pgrep -x GainDB && break; sleep 1; done
+          sleep 20
+          pgrep -x GainDB
+          screencapture -x "$GITHUB_WORKSPACE/capture/second-ja.png"
+          test "$(defaults read com.gaindb.GaindB i18n.language)" = ja
+
+      - name: Upload captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}-app
+          path: capture

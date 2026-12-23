@@ -101,22 +101,24 @@ class HelpWindowTest(WindowTestBase):
 
 
 class HelpTextTest(WindowTestBase):
-    NAMES = ("Add Files", "Add Folder", "Track Analysis", "Album Analysis",
-             "Track Gain", "Album Gain", "Apply Constant Gain...",
-             "Enable \"Maximizing\" features", "Each folder is album",
-             "Don't clip when doing Track Gain", "Re-calculate (do not read tags)",
-             "Undo Gain Changes", "Remove Tags from Files", "Target Volume:",
-             "Apply Max No-clip Gain for Each file", "Apply Max No-clip Gain for Album",
-             "Cancel", "Logs...")
-    COLUMNS = ("Volume", "Track Gain", "Album Volume", "Album Gain", "clipping",
-               "clip(Album)", "Curr Max Amp", "Max Noclip Gain")
+    # 도움말에 이름이 나와야 하는 메뉴·버튼. 이름은 화면에서 읽는다.
+    WIDGETS = ("act_add_files", "act_add_folder", "act_analyze", "act_album_analyze",
+               "act_gain", "act_album_gain", "act_constant_gain", "act_maximizing",
+               "act_each_folder_album", "act_track_no_clip", "act_recalc_tags",
+               "act_undo", "ctx_remove_tags", "lbl_target", "act_max_noclip_each",
+               "act_max_noclip_album", "btn_action", "act_logs")
 
     def test_names_match_screen_and_topics_fit_in_every_language(self):
         from PySide6.QtCore import QCoreApplication
+        from gui.columns import COLUMNS, Col
         from gui.i18n import LANGUAGES, install_translator
         self.addCleanup(install_translator, self.app, "en")
         with mock.patch.object(self.mw.QMessageBox, "information"):
             self.win.act_maximizing.setChecked(True)  # 단축키 표가 가장 길 때
+        # 미처리 파일이 있으면 버튼이 Cancel 이 아니라 Rescan 이다.
+        pending = mock.patch.object(self.win, "_has_pending", return_value=False)
+        pending.start()
+        self.addCleanup(pending.stop)
         self.win.act_help.trigger()
         window = self.win._help_window
         self.addCleanup(window.close)
@@ -131,10 +133,10 @@ class HelpTextTest(WindowTestBase):
                                  [title for title, _body in pages])
                 text = "".join(body for _title, body in pages[:-1])
                 bold = {html.unescape(b) for b in re.findall(r"<b>(.*?)</b>", text)}
-                on_screen = {QCoreApplication.translate("MainWindow", n).rstrip(".:：")
-                             for n in self.NAMES}
-                on_screen |= {QCoreApplication.translate("FileTableModel", n)
-                              for n in self.COLUMNS}
+                on_screen = {getattr(self.win, name).text().rstrip(".:：")
+                             for name in self.WIDGETS}
+                on_screen |= {QCoreApplication.translate("FileTableModel", c.header)
+                              for c in COLUMNS if c.index != Col.NAME}
                 self.assertEqual(on_screen - bold, set())
                 # 화면 이름이 아닌 굵은 글씨는 clip 표시, ? 표시 둘뿐이다.
                 self.assertEqual(len(bold - on_screen), 2, bold - on_screen)

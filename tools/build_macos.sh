@@ -55,7 +55,7 @@ find_python() {
 
 main() {
     [ "$(uname -s)" = Darwin ] || die "This script is for macOS."
-    [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 13 ] || die "macOS 13 or later is required."
+    [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 15 ] || die "macOS 15 or later is required."
     ! pgrep -xq GainDB || die "Quit GainDB first, then run this again."
 
     export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"

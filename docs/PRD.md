@@ -254,10 +254,10 @@ Status: approved (2026-12-24) | 단계: 5 확정 | 갱신: 2026-12-24
 - 확인 방법: 자동 테스트(offscreen), 6개 언어·라이트·다크 캡처, ko 문구와 빌드 exe의 F1·메뉴 툴팁 사용자 확인. [AI]
 ### F13 macOS 앱 직접 빌드 (1.7.2)
 - 사용자는 README의 명령 하나를 터미널에 붙여넣는다. 스크립트가 없는 도구를 설치하고, 최신 릴리스의 소스를 받아 `GainDB.app`을 만들고, 응용 프로그램 폴더에 넣고 연다. 다시 실행하면 갱신된다. 완성된 앱은 배포하지 않는다. [U] (D139, D141)
-- 지원: macOS 13 이상, Apple Silicon과 Intel. [U] (D140)
+- 지원: macOS 15 이상, Apple Silicon과 Intel. 그보다 낮은 버전은 소스로 실행한다. [U] (D144)
 - 설치하는 것: Apple 명령줄 도구, Python(3.13 이상이 없을 때 python.org 설치 파일), ffmpeg·ffprobe(없을 때). ffmpeg는 Apple Silicon에서 Homebrew로, Intel에서 evermeet.cx의 정해 둔 버전을 `/usr/local/bin`에 넣는다. 이미 있으면 건드리지 않는다. Mac 암호를 물을 수 있다. [U][AI] (D142, D143)
 - 받은 파일 확인: python.org 설치 파일은 서명, evermeet.cx 파일은 스크립트에 적어 둔 SHA-256과 대조한다. 다르면 멈춘다. [AI] (D143)
-- 멈추는 경우: macOS가 아님, macOS 13 미만, GainDB가 실행 중, Apple Silicon에 ffmpeg도 Homebrew도 없음, 다운로드·확인·빌드 실패. 이유를 영문 한 줄로 알리고, 이미 설치된 앱은 그대로 둔다. [AI] (D143)
+- 멈추는 경우: macOS가 아님, macOS 15 미만, GainDB가 실행 중, Apple Silicon에 ffmpeg도 Homebrew도 없음, 다운로드·확인·빌드 실패. 이유를 영문 한 줄로 알리고, 이미 설치된 앱은 그대로 둔다. [AI] (D143)
 - 소스 폴더 안에서 실행하면 그 소스를 빌드한다(릴리스 전 시험용). [AI] (D143)
 - 설정은 지금처럼 앱 밖(QSettings)에 있어 다시 빌드해도 남는다. 코어는 바꾸지 않으므로 AVD 동기화 대상이 아니다. [X][AI] (D012, D142)
 - 인수 기준: [AI]
@@ -266,7 +266,7 @@ Status: approved (2026-12-24) | 단계: 5 확정 | 갱신: 2026-12-24
   - Given 언어를 바꿔 둔 앱 / When 명령을 다시 실행 / Then 앱이 갱신되고 언어 설정이 그대로다
   - Given GainDB 실행 중 / When 명령 실행 / Then 앱을 끄라는 안내와 함께 멈추고 설치된 앱은 그대로다
   - Given 받은 ffmpeg의 SHA-256이 다름 / When 명령 실행 / Then 설치하지 않고 멈춘다
-- 확인 방법: GitHub의 Apple Silicon·Intel macOS 실행기에서 이미 있는 Python·ffmpeg를 숨기고 자동 확인. Intel 가상 머신의 macOS 13과 26은 사용자 확인. [AI]
+- 확인 방법: GitHub의 macOS 15·26 Apple Silicon·Intel 실행기에서 이미 있는 Python·ffmpeg를 숨기고 자동 확인. Intel 가상 머신의 macOS 26은 사용자 확인. [AI]
 ## 4. 기술 결정
 | 항목 | 선택 | 버린 안 (이유) | 근거 |
 |---|---|---|---|
@@ -280,7 +280,7 @@ Status: approved (2026-12-24) | 단계: 5 확정 | 갱신: 2026-12-24
 | CI | GitHub Actions (Windows·macOS·Ubuntu), mp3gain CLI 대조 포함 | 수동 대조만 | D038, D039 |
 
 ## 5. 비기능 요구
-- 실행 환경 (OS, 언어 버전, 네트워크): Windows·macOS(직접 빌드한 앱은 13 이상, D140), Python ≥3.13 (개발 PC는 3.15), ffmpeg/ffprobe는 F6대로 찾음, 네트워크 불필요(F13 빌드 때만 필요). [X][U]
+- 실행 환경 (OS, 언어 버전, 네트워크): Windows·macOS(직접 빌드한 앱은 15 이상, D144), Python ≥3.13 (개발 PC는 3.15), ffmpeg/ffprobe는 F6대로 찾음, 네트워크 불필요(F13 빌드 때만 필요). [X][U]
 - 성능 (시작 시간, 반응 속도, 자원): 수 시간 곡도 메모리 폭증 없이 분석(스트리밍). [X] (D010)
 - 배포 형태: GitHub 소스 + Windows exe(onedir, 로컬에서 build_release.ps1로 빌드). macOS는 배포물 없음(D045), 사용자가 자기 Mac에서 명령 하나로 앱을 빌드하거나(F13) 소스로 실행한다. 법률 관문은 해소. [X][U][AI] (D020, D026, D139)
 - 로그 (위치, 형식, 상세 모드): GUI 로그 파일, ISO 8601, 영문. [X] (D016)
@@ -334,3 +334,4 @@ Status: approved (2026-12-24) | 단계: 5 확정 | 갱신: 2026-12-24
 | 2026-12-23 | F12 도움말 단축키를 macOS에서는 Cmd+?로 (§3). 사용자 승인으로 직접 수정 | Q084, D136 |
 | 2026-12-23 | 위 변경을 되돌리고 macOS에서도 F1로 엶. Shift+Cmd+/는 Help 메뉴를 펼침(시스템 단축키라 앱이 받을 수 없음, macOS 13에서 확인) (§3) | Q085, D137 |
 | 2026-12-24 | 1.7.2 범위: F13 macOS 앱 직접 빌드, README 안내, 1.7.2 릴리스 (§2.1, §3, §5, §6). 보안 정책 §1·§2·§4·§8에 빌드 스크립트 추가 | Q087~Q089, D139~D143 |
+| 2026-12-24 | F13 지원 버전을 macOS 13 이상에서 15 이상으로 (§3, §5). macOS 13을 더는 확인할 수 없음, 사용자 승인으로 직접 수정 | Q090, Q091, D144 |

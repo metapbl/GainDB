@@ -96,5 +96,5 @@ if sys.platform == "darwin":
         icon=os.path.join(ROOT, "gui", "assets", "GainDB.png"),
         bundle_identifier="io.github.metapbl.gaindb",
         version=runpy.run_path(os.path.join(ROOT, "gaindb", "__init__.py"))["__version__"],
-        info_plist={"LSMinimumSystemVersion": "13.0"},
+        info_plist={"LSMinimumSystemVersion": "15.0"},
     )

@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-15-intel]
+        os: [macos-15, macos-15-intel, macos-26, macos-26-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     defaults:
@@ -49,8 +49,19 @@ jobs:
           } >> "$GITHUB_ENV"
           mkdir -p "$GITHUB_WORKSPACE/capture"
 
+      - name: Stops on macOS 14
+        run: |
+          mkdir "$RUNNER_TEMP/fake"
+          printf '#!/bin/sh\necho 14.7\n' > "$RUNNER_TEMP/fake/sw_vers"
+          chmod +x "$RUNNER_TEMP/fake/sw_vers"
+          cd "$RUN_DIR"
+          if PATH="$RUNNER_TEMP/fake:$PATH" bash < "$SCRIPT" > out.txt 2>&1; then cat out.txt; exit 1; fi
+          cat out.txt
+          grep "macOS 15 or later is required" out.txt
+          test ! -e "$APP"
+
       - name: Stops when Homebrew is missing (Apple Silicon)
-        if: matrix.os == 'macos-15'
+        if: ${{ !endsWith(matrix.os, '-intel') }}
         run: |
           sudo mv /opt/homebrew/bin/brew /opt/homebrew/bin/brew.off
           cd "$RUN_DIR"
@@ -61,7 +72,7 @@ jobs:
           sudo mv /opt/homebrew/bin/brew.off /opt/homebrew/bin/brew
 
       - name: Stops when the ffmpeg SHA-256 differs (Intel)
-        if: matrix.os == 'macos-15-intel'
+        if: ${{ endsWith(matrix.os, '-intel') }}
         run: |
           sed 's/^FFPROBE_SHA256=.*/FFPROBE_SHA256=0000/' "$SCRIPT" > "$RUNNER_TEMP/bad.sh"
           cd "$RUN_DIR"

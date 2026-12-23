@@ -56,6 +56,18 @@ jobs:
           print(all.filter { $0["kCGWindowOwnerName"] as? String == "GainDB" && $0["kCGWindowLayer"] as? Int == 0 }.count)
           EOS
           swiftc -o "$RUNNER_TEMP/windows" "$RUNNER_TEMP/windows.swift"
+          # macos-26-intel 에서 GainDB 가 macOS 아이콘 서비스의 답을 기다리며 멈췄다. 같은 호출을
+          # GainDB 없이 해 보아 러너의 문제인지 가린다.
+          cat > "$RUNNER_TEMP/icon.swift" <<'EOS'
+          import AppKit
+          import UniformTypeIdentifiers
+          alarm(60)
+          let start = Date()
+          _ = NSWorkspace.shared.icon(for: .folder)
+          print("icon service answered after \(Int(Date().timeIntervalSince(start))) s")
+          EOS
+          swiftc -o "$RUNNER_TEMP/icon" "$RUNNER_TEMP/icon.swift"
+          "$RUNNER_TEMP/icon" || echo "icon service: no answer in 60 s, before GainDB is installed"
           cat > "$RUNNER_TEMP/ready.sh" <<'EOS'
           wait_ready() {
             start=$SECONDS
@@ -63,7 +75,8 @@ jobs:
             while [ "$("$RUNNER_TEMP/windows")" = 0 ]; do
               if [ -z "$sampled" ] && [ $((SECONDS - start)) -gt 120 ]; then
                 sample GainDB 5 -file "$GITHUB_WORKSPACE/capture/$1-sample.txt" || true
-                ps -Ao pid,%cpu,time,comm -r | head -15
+                sudo sample iconservicesagent 5 -file "$GITHUB_WORKSPACE/capture/$1-iconservicesagent.txt" || true
+                "$RUNNER_TEMP/icon" || echo "icon service: no answer in 60 s"
                 sampled=1
               fi
               if [ $((SECONDS - start)) -gt 600 ]; then

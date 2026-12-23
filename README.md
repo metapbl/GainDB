@@ -201,9 +201,9 @@ See [NOTICE](NOTICE) for details.
   are not expected to change.
 - Every push runs the test suite on Windows, macOS and Ubuntu. On macOS and
   Ubuntu it also compares dB values, gain steps and tags with mp3gain.
-- The GUI is checked on Windows and on a macOS runner. Release builds are for
-  Windows only; on macOS and Linux, run from source. The GUI has not been
-  tried on Linux.
+- The GUI is checked on Windows and on a macOS runner; 1.7.1 was also checked
+  by hand on macOS 13 (Intel). Release builds are for Windows only; on macOS
+  and Linux, run from source. The GUI has not been tried on Linux.
 
 ## Help and contributing
 

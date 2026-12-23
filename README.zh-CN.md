@@ -185,8 +185,9 @@ C 源代码，后者以 GNU LGPL v2.1 或更高版本授权，Gain dB 整体也�
 - 版本 1.x，正在实际使用。命令行选项遵循 mp3gain，预计不会改变。
 - 每次 push 都会在 Windows、macOS 和 Ubuntu 上运行测试。在 macOS 和 Ubuntu 上
   还会将 dB 值、增益步数和标签与 mp3gain 对比。
-- GUI 在 Windows 和 macOS 运行器上检查。发布版本只提供 Windows 版；在 macOS
-  和 Linux 上请从源代码运行。GUI 尚未在 Linux 上试过。
+- GUI 在 Windows 和 macOS 运行器上检查；1.7.1 还在 macOS 13（Intel）上手动检查过。
+  发布版本只提供 Windows 版；在 macOS 和 Linux 上请从源代码运行。GUI 尚未在
+  Linux 上试过。
 
 ## 帮助与贡献
 

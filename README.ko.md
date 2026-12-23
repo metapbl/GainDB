@@ -194,8 +194,9 @@ ReplayGain 사양을 따르며, 필터 계수는 여러 독립 구현이 공유�
   없습니다.
 - push마다 Windows·macOS·Ubuntu에서 테스트를 돌립니다. macOS와 Ubuntu에서는
   dB 값·게인 단계·태그를 mp3gain과 대조합니다.
-- GUI는 Windows와 macOS 러너에서 확인합니다. 릴리스 빌드는 Windows용뿐이고,
-  macOS·Linux에서는 소스로 실행합니다. Linux GUI는 시험하지 않았습니다.
+- GUI는 Windows와 macOS 러너에서 확인하고, 1.7.1은 macOS 13(Intel)에서도 직접
+  확인했습니다. 릴리스 빌드는 Windows용뿐이고, macOS·Linux에서는 소스로
+  실행합니다. Linux GUI는 시험하지 않았습니다.
 
 ## 도움말과 기여
 

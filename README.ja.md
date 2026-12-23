@@ -198,8 +198,9 @@ LGPL v2.1 以降で提供されている mp3gain の C ソースを改変した�
   従っており、変更の予定はありません。
 - push のたびに Windows・macOS・Ubuntu でテストを実行します。macOS と Ubuntu では
   dB 値・ゲインステップ・タグを mp3gain と照合します。
-- GUI は Windows と macOS のランナーで確認しています。リリースビルドは Windows
-  用のみで、macOS と Linux ではソースから実行します。Linux での GUI は未検証です。
+- GUI は Windows と macOS のランナーで確認しています。1.7.1 は macOS 13 (Intel)
+  でも手動で確認しました。リリースビルドは Windows 用のみで、macOS と Linux では
+  ソースから実行します。Linux での GUI は未検証です。
 
 ## ヘルプと貢献
 

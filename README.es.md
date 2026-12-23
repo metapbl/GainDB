@@ -208,9 +208,10 @@ estándar compartidos por implementaciones independientes. Consulta
 - Cada push ejecuta las pruebas en Windows, macOS y Ubuntu. En macOS y Ubuntu
   también compara los valores en dB, los pasos de ganancia y las etiquetas con
   mp3gain.
-- La GUI se comprueba en Windows y en un runner de macOS. Las versiones
-  compiladas son solo para Windows; en macOS y Linux, ejecútalo desde el código
-  fuente. La GUI no se ha probado en Linux.
+- La GUI se comprueba en Windows y en un runner de macOS; la 1.7.1 también se
+  comprobó a mano en macOS 13 (Intel). Las versiones compiladas son solo para
+  Windows; en macOS y Linux, ejecútalo desde el código fuente. La GUI no se ha
+  probado en Linux.
 
 ## Ayuda y contribuciones
 

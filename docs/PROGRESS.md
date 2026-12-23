@@ -19,7 +19,7 @@
 
 ## 다음 할 일
 - 릴리스 전 변경: macOS의 Shift+Cmd+/가 도움말 메뉴를 펼치게 함(D137, 테스트 296건). 도움말 창은 모든 OS에서 F1. Windows는 달라진 것이 없어 다음 버전에 넣는다. macOS 13에서 사용자 확인 통과(2026-12-23, ce2fd5d: Shift+Cmd+/, 메뉴 항목, F1, 언어 변경 뒤). 도움말 표의 나머지 단축키(최대화 옵션의 3개 포함)도 macOS 13에서 사용자가 눌러 확인, 모두 정상(2026-12-23, 로그는 받지 않음). macOS 26 GUI check도 통과: 메뉴 등록됨, 6개 언어 스크롤 없음(run 51249593332). 이 점검은 키를 누르지 않음
-- macOS 직접 빌드 명령 추가(D139): CastPlayer 시험 통과(Intel macOS 26 사용자 확인, 2026-12-24)로 시작. PRD F13·보안 정책 변경 승인(2026-12-24, D140~D143). 계획 `docs/plans/2026-12-24-v172-macos-build.md` 진행 중(승인 2026-12-24). 1번(스크립트·`.app`) 완료, 2번은 macOS 26 가상 머신 확인 대기. macOS 13은 2026-12-24부터 확인할 수 없어 지원을 15 이상으로 올림(D144). 필요한 것: `GainDB.spec`에 `.app`(BUNDLE, 지금은 폴더만 만듦), 빌드 스크립트, README 6개 언어, 새 macOS 시험. 설정은 앱 밖(QSettings), ffmpeg는 Homebrew 폴더·`/usr/local/bin`도 찾음. CastPlayer `tools/build_macos.sh`는 참고만(ffmpeg 서명·해시 확인 없음, main을 받음)
+- macOS 직접 빌드 명령 추가(D139): CastPlayer 시험 통과(Intel macOS 26 사용자 확인, 2026-12-24)로 시작. PRD F13·보안 정책 변경 승인(2026-12-24, D140~D143). 계획 `docs/plans/2026-12-24-v172-macos-build.md` 진행 중(승인 2026-12-24). 1번(스크립트·`.app`) 완료, 2번은 macOS 26 가상 머신 확인 대기. macOS 13은 2026-12-24부터 확인할 수 없어 지원을 15 이상으로 올림(D144). 직접 확인할 수 있는 Mac은 Intel macOS 26 가상 머신 하나, 나머지는 GitHub 실행기로 대신함(D145). 필요한 것: `GainDB.spec`에 `.app`(BUNDLE, 지금은 폴더만 만듦), 빌드 스크립트, README 6개 언어, 새 macOS 시험. 설정은 앱 밖(QSettings), ffmpeg는 Homebrew 폴더·`/usr/local/bin`도 찾음. CastPlayer `tools/build_macos.sh`는 참고만(ffmpeg 서명·해시 확인 없음, main을 받음)
 - README 명령 블록 정리(2026-12-24, 6개 언어, readme 표준 §4·§6): Windows 블록은 새 clone에서 확인, macOS·Linux 블록은 실행 안 해 봄
 - 다음 범위 정하기 (사용자 선택)
 - AVD 사본 동기화(D012)는 1.6.1 코어까지 완료(2026-12-22, AVD c3bda2f, 태그 v1.6.1과 같음 확인. AVD push·릴리스는 AVD 쪽에서 정함). 이후 코어를 바꾸면 다시 알린다

@@ -186,8 +186,8 @@ mp3gain. El menú Archivo puede seleccionar todos los archivos, ninguno o invert
 la selección, e Idioma > Predeterminado del sistema sigue el idioma del sistema
 operativo.
 
-Pulsa F1 (Cmd+? en macOS) para abrir una breve ventana de ayuda. Los textos de
-la aplicación en chino, japonés, español y ruso, incluida la ayuda, son traducciones hechas con IA.
+Pulsa F1 para abrir una breve ventana de ayuda. Los textos de la aplicación en
+chino, japonés, español y ruso, incluida la ayuda, son traducciones hechas con IA.
 
 ## Relación con mp3gain
 

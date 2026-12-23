@@ -99,6 +99,9 @@ def main() -> int:
         win.act_maximizing.blockSignals(True)
         win.act_maximizing.setChecked(True)
         win._apply_maximizing()
+        if sys.platform == "darwin":
+            from gui.main_window import register_macos_help_menu
+            print("macOS help menu:", register_macos_help_menu(win.menu_help.title()), flush=True)
         win.act_help.trigger()
         window = win._help_window
         for mode in ("dark", "light"):

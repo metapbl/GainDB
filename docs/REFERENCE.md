@@ -85,6 +85,7 @@
 | T29 | 릴리스 빌드가 `dist/GainDB`에 있던 사용자 로그(analysis·change·error.log)를 지움 | `build_release.ps1`이 `dist`를 통째로 지우는데, exe는 로그를 자기 폴더에 씀 | 빌드 전 `dist/GainDB/*.log`가 있으면 먼저 다른 곳에 복사한다 | v1.6.1 (2026-12-22) |
 | T30 | 도움말 창의 단축키 주제에 세로 스크롤이 생김(사용자 지적) | 최대화 옵션을 켜면 단축키가 3줄 늘어나는데 창 높이가 고정이었고, 옵션을 끈 상태로만 확인함 | 화면은 옵션을 모두 켠 상태로 확인한다. 창 높이는 가장 긴 주제에 맞춘다(`HelpWindow._fit_height`, D135) | v1.7.0 (2026-12-22) |
 | T31 | CI의 macOS 작업이 테스트 없이 실패·취소로 끝남(두 번) | GitHub가 macOS 실행기를 배정하지 못함(`The job was not acquired by Runner of type hosted`). 테스트 실패가 아님 | `gh run view <id>`의 ANNOTATIONS를 먼저 보고, 이 문구면 `gh run rerun <id> --failed`로 그 작업만 다시 실행한다 | CI run 51069381778, 51193171293 |
+| T32 | macOS에서 도움말 단축키를 Cmd+?로 바꿨더니 눌러도 아무 일이 없음(사용자 확인). offscreen 테스트는 통과 | Shift+Cmd+/는 시스템 단축키 "도움말 메뉴 보기"라 앱보다 먼저 처리되고, Qt는 Help 메뉴를 `NSApp.helpMenu`로 알리지 않음 | 앱 단축키로 받지 말고 메뉴를 시스템에 알린다(`register_macos_help_menu`, D137). 시스템 단축키와 겹치는 키는 실제 macOS에서 눌러 확인한다 | macOS 13, 2026-12-23 |
 
 ## R§5 환경·도구
 - 개발 PC: Windows 11, PowerShell 7, Python 3.15 (`py` launcher; `python`은 스토어 별칭). `.venv`는 재생성 필요(D046).

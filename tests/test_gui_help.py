@@ -22,9 +22,9 @@ class HelpWindowTest(WindowTestBase):
         self.addCleanup(self.win.hide)
 
     def f1(self, widget=None) -> None:
-        """도움말 단축키를 누른다(macOS 는 Cmd+?)."""
+        from PySide6.QtCore import Qt
         from PySide6.QtTest import QTest
-        QTest.keySequence(widget or self.win, self.win.act_help.shortcut())
+        QTest.keyClick(widget or self.win, Qt.Key.Key_F1)
         self.app.processEvents()
 
     def test_f1_opens_one_modeless_window(self):
@@ -40,10 +40,6 @@ class HelpWindowTest(WindowTestBase):
         self.assertEqual(actions[0].text(), "Gain dB Help")
         self.assertTrue(actions[1].isSeparator())
         self.assertIs(actions[2], self.win.act_about)
-
-    def test_shortcut_follows_platform(self):
-        expected = "Ctrl+?" if sys.platform == "darwin" else "F1"  # macOS 의 Ctrl 은 Cmd
-        self.assertEqual(self.win.act_help.shortcut().toString(), expected)
 
     def test_help_opens_while_busy(self):
         with mock.patch.object(self.win, "_is_busy", return_value=True):
@@ -97,6 +93,19 @@ class HelpWindowTest(WindowTestBase):
         self.assertTrue(help_window.isVisible())
         self.win.close()
         self.assertFalse(help_window.isVisible())
+
+    def test_macos_help_menu_registered_on_activation(self):
+        from PySide6.QtCore import QEvent
+        with mock.patch.object(self.mw.sys, "platform", "darwin"), \
+                mock.patch.object(self.win, "isActiveWindow", return_value=True), \
+                mock.patch.object(self.mw, "register_macos_help_menu") as register:
+            self.app.sendEvent(self.win, QEvent(QEvent.Type.ActivationChange))
+            self.app.processEvents()
+        register.assert_called_with("Help")
+
+    @unittest.skipUnless(sys.platform == "darwin", "macOS only")
+    def test_macos_help_menu_not_found(self):
+        self.assertFalse(self.mw.register_macos_help_menu("no such menu"))
 
     def test_menu_shows_existing_tips(self):
         win = self.win

@@ -225,6 +225,36 @@ def open_with_default_app(path: str) -> None:
         subprocess.run(["xdg-open", path], check=False)
 
 
+def register_macos_help_menu(title: str) -> bool:
+    """메뉴 막대에서 title 메뉴를 찾아 macOS 에 도움말 메뉴로 알린다(D137). 찾으면 True.
+
+    알리지 않으면 시스템 단축키 Shift+Cmd+/ (도움말 메뉴 보기)가 이 메뉴를 펼치지 못한다.
+    Qt 에는 이 기능이 없어 Objective-C 런타임을 직접 부른다. macOS 전용.
+    """
+    import ctypes
+    from ctypes import c_char_p, c_long, c_void_p
+    objc = ctypes.CDLL("/usr/lib/libobjc.dylib")
+    objc.objc_getClass.restype = c_void_p
+    objc.objc_getClass.argtypes = [c_char_p]
+    objc.sel_registerName.restype = c_void_p
+    objc.sel_registerName.argtypes = [c_char_p]
+
+    def send(obj, selector, *args, restype=c_void_p, argtypes=()):
+        call = ctypes.CFUNCTYPE(restype, c_void_p, c_void_p, *argtypes)(("objc_msgSend", objc))
+        return call(obj, objc.sel_registerName(selector), *args)
+
+    app = send(objc.objc_getClass(b"NSApplication"), b"sharedApplication")
+    bar = send(app, b"mainMenu")
+    for i in range(send(bar, b"numberOfItems", restype=c_long)):
+        item = send(bar, b"itemAtIndex:", i, argtypes=(c_long,))
+        menu = send(item, b"submenu")
+        name = send(send(menu, b"title"), b"UTF8String", restype=c_char_p)
+        if name is not None and name.decode("utf-8") == title:
+            send(app, b"setHelpMenu:", menu, restype=None, argtypes=(c_void_p,))
+            return True
+    return False
+
+
 class PathElideDelegate(QStyledItemDelegate):
     r"""Path\File 컬럼 전용 델리게이트: 경로를 먼저 접고 파일명을 최후까지 보존.
 
@@ -655,8 +685,7 @@ class MainWindow(QMainWindow):
         # 도움말 창(F12). 작업 중에도 열 수 있게 _update_action_states 에서 끄지 않는다.
         self._help_window = None
         self.act_help = QAction(self.tr("%1 Help").replace("%1", "Gain dB"), self)
-        # Windows·Linux F1, macOS Cmd+? (D136)
-        self.act_help.setShortcut(QKeySequence(QKeySequence.StandardKey.HelpContents))
+        self.act_help.setShortcut(QKeySequence("F1"))
         self.act_help.triggered.connect(self._on_help)
 
         # About — 프로그램 정보·라이선스·서드파티 고지 다이얼로그.
@@ -1175,6 +1204,8 @@ class MainWindow(QMainWindow):
           무동작.
         - LanguageChange: install_translator 후 Qt 가 흘리는 이벤트. 정적 UI
           문자열을 새 언어로 다시 세팅(_retranslate_ui).
+        - ActivationChange: macOS 에 도움말 메뉴를 알린다(D137). 메뉴 막대는 창이
+          활성화될 때 채워지므로 다음 이벤트 루프로 미룬다.
         """
         etype = event.type()
         if etype == QEvent.Type.WindowStateChange:
@@ -1189,6 +1220,10 @@ class MainWindow(QMainWindow):
                 QTimer.singleShot(0, self.hide)
         elif etype == QEvent.Type.LanguageChange:
             self._retranslate_ui()
+        elif (etype == QEvent.Type.ActivationChange and sys.platform == "darwin"
+                and self.isActiveWindow()):
+            from PySide6.QtCore import QTimer
+            QTimer.singleShot(0, lambda: register_macos_help_menu(self.menu_help.title()))
         super().changeEvent(event)
 
     # --- 설정(컬럼폭·정렬·창 기하·로그·트레이) 저장/복원 ---
@@ -1216,7 +1251,7 @@ class MainWindow(QMainWindow):
         dlg.exec()
 
     def _on_help(self):
-        """Help → Gain dB Help(F1, macOS Cmd+?): 도움말 창을 열거나, 이미 열려 있으면 앞으로 가져온다."""
+        """Help → Gain dB Help(F1): 도움말 창을 열거나, 이미 열려 있으면 앞으로 가져온다."""
         if self._help_window is None:
             # 도움말의 단축키 표에 보일 액션. 숨긴 액션(Maximizing)은 표에서도 빠진다.
             self._help_window = HelpWindow([

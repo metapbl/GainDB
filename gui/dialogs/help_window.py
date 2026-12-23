@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # SPDX-FileCopyrightText: 2026 META PUBLIC
-"""gui/dialogs/help_window.py - Help window (F1, Cmd+? on macOS).
+"""gui/dialogs/help_window.py - Help window (F1).
 
 A topic list on the left and one short topic at a time on the right. Unlike the
 other dialogs it is modeless, so it can stay open while the main window is used.

@@ -48,6 +48,30 @@ jobs:
             echo "PATH=/usr/bin:/bin:/usr/sbin:/sbin"
           } >> "$GITHUB_ENV"
           mkdir -p "$GITHUB_WORKSPACE/capture"
+          # 앱이 이벤트에 답할 때까지 기다린다(시간 초과 -1712 는 아직 시작 중). 5분을 넘기면
+          # 멈춘 위치와 화면을 남기고 실패한다. 첫 실행은 macOS 가 파일을 검사해 느릴 수 있다.
+          cat > "$RUNNER_TEMP/ready.sh" <<'EOS'
+          wait_ready() {
+            start=$SECONDS
+            until pgrep -x GainDB >/dev/null; do
+              if [ $((SECONDS - start)) -gt 60 ]; then echo "GainDB did not start"; return 1; fi
+              sleep 1
+            done
+            while osascript -e 'with timeout of 5 seconds' \
+                -e 'tell application id "io.github.metapbl.gaindb" to count windows' \
+                -e 'end timeout' 2>&1 | grep -e '-1712'; do
+              if [ $((SECONDS - start)) -gt 300 ]; then
+                sample GainDB 5 -file "$GITHUB_WORKSPACE/capture/$1-sample.txt" || true
+                screencapture -x "$GITHUB_WORKSPACE/capture/$1.png"
+                echo "GainDB is not responding"; return 1
+              fi
+            done
+            echo "ready after $((SECONDS - start)) s"
+            sleep 3
+            pgrep -x GainDB
+            screencapture -x "$GITHUB_WORKSPACE/capture/$1.png"
+          }
+          EOS
 
       - name: Stops on macOS 14
         run: |
@@ -87,11 +111,8 @@ jobs:
         run: |
           cd "$RUN_DIR"
           bash < "$SCRIPT"
-          for i in $(seq 90); do pgrep -x GainDB && break; sleep 1; done
-          pgrep -x GainDB
-          sleep 20                    # 첫 실행은 macOS 가 파일을 검사하느라 느리다
-          pgrep -x GainDB
-          screencapture -x "$GITHUB_WORKSPACE/capture/first.png"
+          . "$RUNNER_TEMP/ready.sh"
+          wait_ready first
           codesign --verify --deep --strict "$APP"
           /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Contents/Info.plist"
           file "$APP/Contents/MacOS/GainDB"
@@ -116,10 +137,8 @@ jobs:
           cd "$RUN_DIR"
           bash < "$SCRIPT"
           test ! -e "$APP/Contents/old-build"
-          for i in $(seq 90); do pgrep -x GainDB && break; sleep 1; done
-          sleep 20
-          pgrep -x GainDB
-          screencapture -x "$GITHUB_WORKSPACE/capture/second-ja.png"
+          . "$RUNNER_TEMP/ready.sh"
+          wait_ready second-ja
           test "$(defaults read com.gaindb.GaindB i18n.language)" = ja
 
       - name: Upload captures

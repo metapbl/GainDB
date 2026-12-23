@@ -40,7 +40,8 @@ have_ffmpeg() {
 
 install_ffmpeg_tool() {     # name, SHA-256 of the zip file
     if [ -e "/usr/local/bin/$1" ]; then return 0; fi
-    curl -fL -o "$work/$1.zip" "https://evermeet.cx/ffmpeg/$1-$FFMPEG_VERSION.zip"
+    # The site answers 429 when it is asked too often; curl then waits and tries again.
+    curl -fL --retry 6 --retry-max-time 300 -o "$work/$1.zip" "https://evermeet.cx/ffmpeg/$1-$FFMPEG_VERSION.zip"
     echo "$2  $work/$1.zip" | shasum -a 256 -c - >/dev/null 2>&1 \
         || die "The downloaded $1 is not the file this script expects, so it was not installed."
     unzip -oq "$work/$1.zip" -d "$work"

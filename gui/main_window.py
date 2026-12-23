@@ -655,7 +655,8 @@ class MainWindow(QMainWindow):
         # 도움말 창(F12). 작업 중에도 열 수 있게 _update_action_states 에서 끄지 않는다.
         self._help_window = None
         self.act_help = QAction(self.tr("%1 Help").replace("%1", "Gain dB"), self)
-        self.act_help.setShortcut(QKeySequence("F1"))
+        # Windows·Linux F1, macOS Cmd+? (D136)
+        self.act_help.setShortcut(QKeySequence(QKeySequence.StandardKey.HelpContents))
         self.act_help.triggered.connect(self._on_help)
 
         # About — 프로그램 정보·라이선스·서드파티 고지 다이얼로그.
@@ -1215,7 +1216,7 @@ class MainWindow(QMainWindow):
         dlg.exec()
 
     def _on_help(self):
-        """Help → Gain dB Help(F1): 도움말 창을 열거나, 이미 열려 있으면 앞으로 가져온다."""
+        """Help → Gain dB Help(F1, macOS Cmd+?): 도움말 창을 열거나, 이미 열려 있으면 앞으로 가져온다."""
         if self._help_window is None:
             # 도움말의 단축키 표에 보일 액션. 숨긴 액션(Maximizing)은 표에서도 빠진다.
             self._help_window = HelpWindow([

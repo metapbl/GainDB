@@ -181,8 +181,8 @@ features adds the max no-clip analysis and gain of the original mp3gain GUI.
 The File menu can select all files, none, or the opposite of the current
 selection, and Language > System default follows the language of your OS.
 
-Press F1 for a short help window. The Chinese, Japanese, Spanish and Russian
-texts of the app, including its help, are AI translations.
+Press F1 (Cmd+? on macOS) for a short help window. The Chinese, Japanese,
+Spanish and Russian texts of the app, including its help, are AI translations.
 
 ## How this project relates to mp3gain
 

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import html
 import re
+import sys
 import unittest
 from unittest import mock
 
@@ -21,9 +22,9 @@ class HelpWindowTest(WindowTestBase):
         self.addCleanup(self.win.hide)
 
     def f1(self, widget=None) -> None:
-        from PySide6.QtCore import Qt
+        """도움말 단축키를 누른다(macOS 는 Cmd+?)."""
         from PySide6.QtTest import QTest
-        QTest.keyClick(widget or self.win, Qt.Key.Key_F1)
+        QTest.keySequence(widget or self.win, self.win.act_help.shortcut())
         self.app.processEvents()
 
     def test_f1_opens_one_modeless_window(self):
@@ -39,6 +40,10 @@ class HelpWindowTest(WindowTestBase):
         self.assertEqual(actions[0].text(), "Gain dB Help")
         self.assertTrue(actions[1].isSeparator())
         self.assertIs(actions[2], self.win.act_about)
+
+    def test_shortcut_follows_platform(self):
+        expected = "Ctrl+?" if sys.platform == "darwin" else "F1"  # macOS 의 Ctrl 은 Cmd
+        self.assertEqual(self.win.act_help.shortcut().toString(), expected)
 
     def test_help_opens_while_busy(self):
         with mock.patch.object(self.win, "_is_busy", return_value=True):

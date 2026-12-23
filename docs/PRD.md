@@ -1,6 +1,6 @@
 # PRD — Gain dB (GaindB)
 
-Status: approved (2026-12-22) | 단계: 5 확정 | 갱신: 2026-12-23
+Status: approved (2026-12-24) | 단계: 5 확정 | 갱신: 2026-12-24
 <!-- 상태가 approved (YYYY-MM-DD)가 되기 전에는 코드·뼈대·의존성 설치를 하지 않는다. -->
 <!-- 모든 항목 끝에 출처를 단다: [U] 사용자 · [X] 기존 코드·문서 · [AI] AI 기본값. 근거 결정은 (D###). -->
 
@@ -55,6 +55,10 @@ Status: approved (2026-12-22) | 단계: 5 확정 | 갱신: 2026-12-23
 - 1.7 작업 (순서대로): [U][AI] (D128~D131)
   1. F12 도움말 창과 F1, 메뉴 툴팁 (§3 F12).
   2. 1.7.0 GitHub Release — 완료 기준은 1.0.0과 같고, 빌드 exe에서 F1·도움말·메뉴 툴팁을 사용자가 확인한다. 게시 전에 zip 파일 목록을 1.6.1과 비교한다(T28). [AI] (D131)
+- 1.7.2 작업 (순서대로): [U][AI] (D139~D143)
+  1. F13 macOS 앱 직접 빌드 (§3 F13).
+  2. README 갱신 — 6개 언어에 macOS 빌드 안내(readme 표준 §8 순서: 명령 앞 준비 사항, 명령, 뒤 설명, 소스 실행 방법). 시험에 통과한 macOS 버전과 CPU만 확인됨으로 적는다. 완료 기준: readme 표준 §6 검사 통과. [AI]
+  3. 1.7.2 GitHub Release — 완료 기준은 1.0.0과 같고, 첨부물은 Windows zip만이다(D045). macOS 도움말 메뉴 수정(D137)을 포함한다. 게시 뒤 README의 명령을 도구가 없는 새 macOS 가상 머신에서 사용자가 실행해 확인한다. [U][AI] (D141)
 ### 2.2 있으면 좋음
 - 없음. 보류 목록(2.3)이 그 역할. [U] (D034)
 ### 2.3 이번에는 안 함
@@ -248,6 +252,21 @@ Status: approved (2026-12-22) | 단계: 5 확정 | 갱신: 2026-12-23
   - Given 도움말 창 / When Esc / Then 도움말만 닫힌다. When 주 창을 닫음 / Then 앱이 끝난다
   - Given 메뉴 / When 설명이 있는 항목에 마우스를 올림 / Then 설명이 보인다
 - 확인 방법: 자동 테스트(offscreen), 6개 언어·라이트·다크 캡처, ko 문구와 빌드 exe의 F1·메뉴 툴팁 사용자 확인. [AI]
+### F13 macOS 앱 직접 빌드 (1.7.2)
+- 사용자는 README의 명령 하나를 터미널에 붙여넣는다. 스크립트가 없는 도구를 설치하고, 최신 릴리스의 소스를 받아 `GainDB.app`을 만들고, 응용 프로그램 폴더에 넣고 연다. 다시 실행하면 갱신된다. 완성된 앱은 배포하지 않는다. [U] (D139, D141)
+- 지원: macOS 13 이상, Apple Silicon과 Intel. [U] (D140)
+- 설치하는 것: Apple 명령줄 도구, Python(3.13 이상이 없을 때 python.org 설치 파일), ffmpeg·ffprobe(없을 때). ffmpeg는 Apple Silicon에서 Homebrew로, Intel에서 evermeet.cx의 정해 둔 버전을 `/usr/local/bin`에 넣는다. 이미 있으면 건드리지 않는다. Mac 암호를 물을 수 있다. [U][AI] (D142, D143)
+- 받은 파일 확인: python.org 설치 파일은 서명, evermeet.cx 파일은 스크립트에 적어 둔 SHA-256과 대조한다. 다르면 멈춘다. [AI] (D143)
+- 멈추는 경우: macOS가 아님, macOS 13 미만, GainDB가 실행 중, Apple Silicon에 ffmpeg도 Homebrew도 없음, 다운로드·확인·빌드 실패. 이유를 영문 한 줄로 알리고, 이미 설치된 앱은 그대로 둔다. [AI] (D143)
+- 소스 폴더 안에서 실행하면 그 소스를 빌드한다(릴리스 전 시험용). [AI] (D143)
+- 설정은 지금처럼 앱 밖(QSettings)에 있어 다시 빌드해도 남는다. 코어는 바꾸지 않으므로 AVD 동기화 대상이 아니다. [X][AI] (D012, D142)
+- 인수 기준: [AI]
+  - Given Python 3.13 이상과 ffmpeg가 없는 Mac(Apple Silicon은 Homebrew 있음) / When 명령 실행 / Then `GainDB.app`이 응용 프로그램 폴더에 있고 열린다
+  - Given 그 앱을 Finder에서 켬 / When MP3를 분석 / Then ffmpeg를 찾아 dB 값이 나온다
+  - Given 언어를 바꿔 둔 앱 / When 명령을 다시 실행 / Then 앱이 갱신되고 언어 설정이 그대로다
+  - Given GainDB 실행 중 / When 명령 실행 / Then 앱을 끄라는 안내와 함께 멈추고 설치된 앱은 그대로다
+  - Given 받은 ffmpeg의 SHA-256이 다름 / When 명령 실행 / Then 설치하지 않고 멈춘다
+- 확인 방법: GitHub의 Apple Silicon·Intel macOS 실행기에서 이미 있는 Python·ffmpeg를 숨기고 자동 확인. Intel 가상 머신의 macOS 13과 26은 사용자 확인. [AI]
 ## 4. 기술 결정
 | 항목 | 선택 | 버린 안 (이유) | 근거 |
 |---|---|---|---|
@@ -261,9 +280,9 @@ Status: approved (2026-12-22) | 단계: 5 확정 | 갱신: 2026-12-23
 | CI | GitHub Actions (Windows·macOS·Ubuntu), mp3gain CLI 대조 포함 | 수동 대조만 | D038, D039 |
 
 ## 5. 비기능 요구
-- 실행 환경 (OS, 언어 버전, 네트워크): Windows·macOS, Python ≥3.13 (개발 PC는 3.15), ffmpeg/ffprobe는 F6대로 찾음, 네트워크 불필요. [X][U]
+- 실행 환경 (OS, 언어 버전, 네트워크): Windows·macOS(직접 빌드한 앱은 13 이상, D140), Python ≥3.13 (개발 PC는 3.15), ffmpeg/ffprobe는 F6대로 찾음, 네트워크 불필요(F13 빌드 때만 필요). [X][U]
 - 성능 (시작 시간, 반응 속도, 자원): 수 시간 곡도 메모리 폭증 없이 분석(스트리밍). [X] (D010)
-- 배포 형태: GitHub 소스 + Windows exe(onedir, 로컬에서 build_release.ps1로 빌드). macOS는 소스 실행, 배포물 없음(D045). 법률 관문은 해소. [X][U][AI] (D020, D026)
+- 배포 형태: GitHub 소스 + Windows exe(onedir, 로컬에서 build_release.ps1로 빌드). macOS는 배포물 없음(D045), 사용자가 자기 Mac에서 명령 하나로 앱을 빌드하거나(F13) 소스로 실행한다. 법률 관문은 해소. [X][U][AI] (D020, D026, D139)
 - 로그 (위치, 형식, 상세 모드): GUI 로그 파일, ISO 8601, 영문. [X] (D016)
 - 공개 저장소: GitHub 공개. README는 일반 사용자 대상, 6개 언어(English 기본·한국어·简体中文·日本語·Español·Русский). [X][U] (D080)
 - README 스크린샷: GUI 주 창(Album 분석 후)을 라이트·다크로, 저장소 스크립트가 샘플 데이터로 생성한다(손 캡처 안 함). [U][AI] (D096, D098)
@@ -275,7 +294,7 @@ Status: approved (2026-12-22) | 단계: 5 확정 | 갱신: 2026-12-23
 - 편집 때 자동 검사 (확장자별 린터·타입 검사 명령): `.py` → `python -m py_compile <파일>`. [U] (D040)
 - 응답 끝 검사 (프로젝트 전체 검사 명령): 없음. 전체 테스트가 약 1분 넘게 걸려 응답마다 돌리지 않고 작업마다 직접 실행. [U]
 - 위험한 명령 (실행 전 확인 대상): git push, git tag, gh release, build_release.ps1, `_local/` 삭제. [U] (D041)
-- macOS 검증: GitHub Actions macOS 러너에서 실제 플랫폼 실행, 양 테마 캡처, 조작 자동 실행, PyInstaller 결과 실행. 네이티브 메뉴·파일 대화상자·Finder 드래그는 확인하지 못하며 릴리스 노트에 밝힌다. [U] (D063)
+- macOS 검증: GitHub Actions macOS 러너에서 실제 플랫폼 실행, 양 테마 캡처, 조작 자동 실행, PyInstaller 결과 실행, F13 빌드 스크립트 실행. 네이티브 메뉴·파일 대화상자·Finder 드래그는 확인하지 못하며 릴리스 노트에 밝힌다. [U] (D063)
 - 의존성 취약점 검사: 릴리스 빌드 전 `pip-audit -r requirements.txt` 수동 실행. lock 파일 없음. [U][AI] (D054)
 - 버전 관리 (커밋 단위, 메시지 형식): 의미 단위마다 커밋, Conventional Commits, 신원 metapbl / ggoyong2@gmail.com. [X] 브랜치는 main 하나. [U] (D030)
 
@@ -314,3 +333,4 @@ Status: approved (2026-12-22) | 단계: 5 확정 | 갱신: 2026-12-23
 | 2026-12-22 | F12 주제를 12개로 늘리고 설명을 보강, 세로 스크롤 없음. 사용자 승인 | Q083, D135 |
 | 2026-12-23 | F12 도움말 단축키를 macOS에서는 Cmd+?로 (§3). 사용자 승인으로 직접 수정 | Q084, D136 |
 | 2026-12-23 | 위 변경을 되돌리고 macOS에서도 F1로 엶. Shift+Cmd+/는 Help 메뉴를 펼침(시스템 단축키라 앱이 받을 수 없음, macOS 13에서 확인) (§3) | Q085, D137 |
+| 2026-12-24 | 1.7.2 범위: F13 macOS 앱 직접 빌드, README 안내, 1.7.2 릴리스 (§2.1, §3, §5, §6). 보안 정책 §1·§2·§4·§8에 빌드 스크립트 추가 | Q087~Q089, D139~D143 |

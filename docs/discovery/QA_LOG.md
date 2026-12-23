@@ -404,3 +404,13 @@ A: "원어민 검수는 불가능합니다. 기록에 그부분을 명확히 해
 Q: (Metarche 세션이 readme 표준 §8을 전달) 자기 Mac에서 앱을 빌드하는 명령을 추가할지. 1 CastPlayer 시험이 통과한 뒤 추가 (추천) / 2 추가 안 함
 A: "시험 통과 뒤 추가"
 → D139
+
+### Q088 · 2026-12-24 · 단계 7 (PRD 변경) · [U] · macOS 직접 빌드 세부
+Q: CastPlayer 시험 통과를 받고 물음. 1 macOS 13 이상 (추천) / 14 이상. 2 최신 릴리스를 빌드하고 1.7.2 릴리스 (추천) / main. 3 Intel ffmpeg는 `/usr/local/bin` (추천). CastPlayer 기록 확인: 한 줄 빌드 단계는 macOS 15 Apple Silicon(run 51376134772)·Intel(run 51364804413)에서 성공, Homebrew ffmpeg 설치와 SHA-256 대조는 시험 안 됨
+A: "추천안대로 시작"
+→ D140~D142, 세부는 D143([AI])
+
+### Q089 · 2026-12-24 · 단계 7 (PRD 변경) · [U] · CastPlayer 검증 범위
+Q: (변경안을 쓰는 중 사용자가 알림)
+A: "현재 castplayer는 인텔 macos26검증을 하였습니다."
+→ 참고 구현은 Intel macOS 26에서 사용자 확인됨. GainDB는 따로 확인한다 (PRD F13)

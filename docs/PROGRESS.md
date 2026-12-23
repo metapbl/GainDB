@@ -1,7 +1,7 @@
 # PROGRESS — Gain dB (GaindB)
 
 ## 상태
-- 단계: 8 구현 · 활성 계획 없음 (`docs/plans/2026-12-22-v170-help-window.md` 완료)
+- 단계: 8 구현 · 활성 계획 `docs/plans/2026-12-24-v172-macos-build.md`
 - 버전: 1.7.1 게시 (태그 v1.7.1 = 51eb1b1, v1.7.0 = 17bd5dd) · 테스트 294건 (로컬 OK, skip 4 = mp3gain 대조 / CI 3개 OS 초록, run 51221577443 at 51eb1b1), 약 1분 (.venv Python 3.15.1). 1.7.1 뒤 main은 296건 (로컬 OK, skip 5 / CI 3개 OS 초록, run 51249593711 at ce2fd5d)
 - 갱신: 2026-12-02 · v1.6.0 Release: Arche Light/Dark 2.0.2 테마(OS 팔레트 색·고대비, 메뉴 빈 체크칸·배타 항목 점), 고대비 때 테마 메뉴 비활성·안내(6개 언어), 빈 목록 안내 muted, 도구 모음 구분선 `@line2`, README 스크린샷 -v6 (Q079, D123~D126)
 - 2026-12-23 · v1.7.0 Release: F12 도움말 창(F1)·메뉴 툴팁, 6개 언어, 주제 12개 (D128~D135). 코어는 버전만 바뀜. zip 65704303 bytes, 파일 목록은 1.6.1과 같음. 고대비 화면은 사용자 확인, macOS 화면은 캡처로 확인(2026-12-23)
@@ -19,7 +19,7 @@
 
 ## 다음 할 일
 - 릴리스 전 변경: macOS의 Shift+Cmd+/가 도움말 메뉴를 펼치게 함(D137, 테스트 296건). 도움말 창은 모든 OS에서 F1. Windows는 달라진 것이 없어 다음 버전에 넣는다. macOS 13에서 사용자 확인 통과(2026-12-23, ce2fd5d: Shift+Cmd+/, 메뉴 항목, F1, 언어 변경 뒤). 도움말 표의 나머지 단축키(최대화 옵션의 3개 포함)도 macOS 13에서 사용자가 눌러 확인, 모두 정상(2026-12-23, 로그는 받지 않음). macOS 26 GUI check도 통과: 메뉴 등록됨, 6개 언어 스크롤 없음(run 51249593332). 이 점검은 키를 누르지 않음
-- macOS 직접 빌드 명령 추가(D139): CastPlayer의 새로 설치한 macOS 시험이 통과하면 시작(2026-12-24 결과 대기). 시작 때 PRD 변경부터. 필요한 것: `GainDB.spec`에 `.app`(BUNDLE, 지금은 폴더만 만듦), 빌드 스크립트, README 6개 언어, 새 macOS 시험. 설정은 앱 밖(QSettings), ffmpeg는 Homebrew 폴더·`/usr/local/bin`도 찾음. CastPlayer `tools/build_macos.sh`는 참고만(ffmpeg 서명·해시 확인 없음, main을 받음)
+- macOS 직접 빌드 명령 추가(D139): CastPlayer 시험 통과(Intel macOS 26 사용자 확인, 2026-12-24)로 시작. PRD F13·보안 정책 변경 승인(2026-12-24, D140~D143). 계획 `docs/plans/2026-12-24-v172-macos-build.md` 진행 중(승인 2026-12-24). 필요한 것: `GainDB.spec`에 `.app`(BUNDLE, 지금은 폴더만 만듦), 빌드 스크립트, README 6개 언어, 새 macOS 시험. 설정은 앱 밖(QSettings), ffmpeg는 Homebrew 폴더·`/usr/local/bin`도 찾음. CastPlayer `tools/build_macos.sh`는 참고만(ffmpeg 서명·해시 확인 없음, main을 받음)
 - README 명령 블록 정리(2026-12-24, 6개 언어, readme 표준 §4·§6): Windows 블록은 새 clone에서 확인, macOS·Linux 블록은 실행 안 해 봄
 - 다음 범위 정하기 (사용자 선택)
 - AVD 사본 동기화(D012)는 1.6.1 코어까지 완료(2026-12-22, AVD c3bda2f, 태그 v1.6.1과 같음 확인. AVD push·릴리스는 AVD 쪽에서 정함). 이후 코어를 바꾸면 다시 알린다

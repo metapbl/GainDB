@@ -146,9 +146,11 @@ class HelpWindow(QDialog):
                         "the sound would distort if that gain were applied."),
                 self.tr("<b>Curr Max Amp</b> is the level of the loudest sound in the file. "
                         "Above 32767, the file clips even as it is now."),
-                self.tr("Empty cells mean that the file has not been analyzed yet. Files "
-                        "processed before are filled in from their stored values, without "
-                        "analysis."))),
+                self.tr("Empty cells mean that the file has not been analyzed yet. The album "
+                        "columns are filled in only after Album Analysis. In an analyzed "
+                        "file, an empty clipping column means that there is no clipping."),
+                self.tr("If Track Gain or Album Gain was applied to a file before, its track "
+                        "columns are filled in from the stored values when you add it."))),
             (self.tr("Track Analysis and Track Gain"), paragraphs(
                 self.tr("<b>Track Analysis</b> measures the volume of each file and shows the "
                         "change needed to reach the target volume. Files are not changed."),
@@ -185,6 +187,8 @@ class HelpWindow(QDialog):
                 self.tr("<b>Apply Max No-clip Gain for Each file</b> takes each file to its "
                         "own limit. <b>Apply Max No-clip Gain for Album</b> changes every "
                         "song of an album by the same amount. Both change the files."),
+                self.tr("<b>Max No-clip analysis</b> leaves the sound as it is and stores the "
+                        "value it finds in the file's tag."),
                 self.tr("This does not make volumes even. Files can still sound louder or "
                         "quieter than each other afterwards, so use Track Gain or Album Gain "
                         "to even them out."))),
@@ -204,8 +208,10 @@ class HelpWindow(QDialog):
                         "change, so sound quality is not reduced. To reverse volume changes, "
                         "select the files and choose <b>Undo Gain Changes</b>. Even after "
                         "several changes, one undo returns to the original volume."),
-                self.tr("The undo information and analysis values are stored in the file's "
-                        "tag. They remain after you close the program or move the file."),
+                self.tr("Applying a gain stores the undo information in the file's tag. Track "
+                        "Gain and Album Gain store the analysis values too. They remain after "
+                        "you close the program or move the file. Values that were only "
+                        "analyzed are not stored and are lost when you close the program."),
                 self.tr("Right-clicking a file and choosing <b>Remove Tags from Files</b> "
                         "deletes this information too. The volume stays changed and can no "
                         "longer be undone, so undo first if you want the original back."),

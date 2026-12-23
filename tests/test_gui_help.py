@@ -106,7 +106,7 @@ class HelpTextTest(WindowTestBase):
                "act_gain", "act_album_gain", "act_constant_gain", "act_maximizing",
                "act_each_folder_album", "act_track_no_clip", "act_recalc_tags",
                "act_undo", "ctx_remove_tags", "lbl_target", "act_max_noclip_each",
-               "act_max_noclip_album", "btn_action", "act_logs")
+               "act_max_noclip_album", "act_max_amp_analysis", "btn_action", "act_logs")
 
     def test_names_match_screen_and_topics_fit_in_every_language(self):
         from PySide6.QtCore import QCoreApplication

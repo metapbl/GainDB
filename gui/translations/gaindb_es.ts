@@ -166,62 +166,82 @@
         <translation>Si hay archivos seleccionados, solo se procesan esos; si no, se procesa toda la lista. Para deshacer, borrar el análisis y quitar etiquetas hay que seleccionar archivos.</translation>
     </message>
     <message>
+        <location filename="../dialogs/help_window.py" line="149"/>
+        <source>Empty cells mean that the file has not been analyzed yet. The album columns are filled in only after Album Analysis. In an analyzed file, an empty clipping column means that there is no clipping.</source>
+        <translation>Las celdas vacías indican que el archivo aún no se ha analizado. Las columnas de álbum solo se rellenan después del análisis de álbum. En un archivo ya analizado, una columna de saturación vacía indica que no hay saturación.</translation>
+    </message>
+    <message>
         <location filename="../dialogs/help_window.py" line="152"/>
+        <source>If Track Gain or Album Gain was applied to a file before, its track columns are filled in from the stored values when you add it.</source>
+        <translation>Si antes se aplicó a un archivo la ganancia de pista o la de álbum, al añadirlo sus columnas de pista se rellenan con los valores guardados.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="154"/>
         <source>Track Analysis and Track Gain</source>
         <translation>Análisis y ganancia de pista</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="153"/>
+        <location filename="../dialogs/help_window.py" line="155"/>
         <source>&lt;b&gt;Track Analysis&lt;/b&gt; measures the volume of each file and shows the change needed to reach the target volume. Files are not changed.</source>
         <translation>&lt;b&gt;Análisis de pista&lt;/b&gt; mide el volumen de cada archivo y muestra el cambio necesario para alcanzar el volumen objetivo. No modifica los archivos.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="161"/>
+        <location filename="../dialogs/help_window.py" line="163"/>
         <source>Album Analysis and Album Gain</source>
         <translation>Análisis y ganancia de álbum</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="162"/>
+        <location filename="../dialogs/help_window.py" line="164"/>
         <source>&lt;b&gt;Album Analysis&lt;/b&gt; measures the volume of a whole album and shows the change the album needs. Files are not changed.</source>
         <translation>&lt;b&gt;Análisis de álbum&lt;/b&gt; mide el volumen de todo el álbum y muestra el cambio que necesita. No modifica los archivos.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="172"/>
+        <location filename="../dialogs/help_window.py" line="174"/>
         <source>Constant Gain</source>
         <translation>Ganancia constante</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="181"/>
+        <location filename="../dialogs/help_window.py" line="183"/>
         <source>Maximizing features</source>
         <translation>Funciones de maximización</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="191"/>
+        <location filename="../dialogs/help_window.py" line="190"/>
+        <source>&lt;b&gt;Max No-clip analysis&lt;/b&gt; leaves the sound as it is and stores the value it finds in the file&apos;s tag.</source>
+        <translation>&lt;b&gt;Análisis máximo sin saturación&lt;/b&gt; no cambia el sonido y guarda el valor obtenido en la etiqueta del archivo.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="195"/>
         <source>Clipping marks</source>
         <translation>Marcas de saturación</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="195"/>
+        <location filename="../dialogs/help_window.py" line="199"/>
         <source>The &lt;b&gt;clip mark&lt;/b&gt; means the sound is expected to distort if the gain is applied. The &lt;b&gt;? mark&lt;/b&gt; means it may distort.</source>
         <translation>La &lt;b&gt;marca clip&lt;/b&gt; significa que se espera que el sonido se distorsione si se aplica la ganancia. La &lt;b&gt;marca ?&lt;/b&gt; significa que podría distorsionarse.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="202"/>
+        <location filename="../dialogs/help_window.py" line="206"/>
         <source>Undo and tags</source>
         <translation>Deshacer y etiquetas</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="221"/>
+        <location filename="../dialogs/help_window.py" line="211"/>
+        <source>Applying a gain stores the undo information in the file&apos;s tag. Track Gain and Album Gain store the analysis values too. They remain after you close the program or move the file. Values that were only analyzed are not stored and are lost when you close the program.</source>
+        <translation>Al aplicar una ganancia, la información para deshacer se guarda en la etiqueta del archivo. La ganancia de pista y la de álbum guardan también los valores del análisis. Se conservan aunque cierre el programa o mueva el archivo. Los valores que solo se han analizado no se guardan y se pierden al cerrar el programa.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/help_window.py" line="227"/>
         <source>Installing ffmpeg</source>
         <translation>Instalar ffmpeg</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="228"/>
+        <location filename="../dialogs/help_window.py" line="234"/>
         <source>Keyboard shortcuts</source>
         <translation>Atajos de teclado</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="160"/>
+        <location filename="../dialogs/help_window.py" line="162"/>
         <source>If you choose a gain without analyzing, files are analyzed first.</source>
         <translation>Si aplica una ganancia sin analizar, los archivos se analizan primero.</translation>
     </message>
@@ -291,137 +311,127 @@
         <translation>&lt;b&gt;Amplitud máx. actual&lt;/b&gt; es el nivel del sonido más fuerte del archivo. Por encima de 32767, el archivo satura incluso tal como está ahora.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="149"/>
-        <source>Empty cells mean that the file has not been analyzed yet. Files processed before are filled in from their stored values, without analysis.</source>
-        <translation>Las celdas vacías indican que el archivo aún no se ha analizado. Los archivos ya procesados se rellenan con sus valores guardados, sin análisis.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="155"/>
+        <location filename="../dialogs/help_window.py" line="157"/>
         <source>&lt;b&gt;Track Gain&lt;/b&gt; brings each file to the target volume on its own. Files are changed. Good for songs from different places and for mixed playlists.</source>
         <translation>&lt;b&gt;Ganancia de pista&lt;/b&gt; lleva cada archivo por separado al volumen objetivo. Modifica los archivos. Adecuado para canciones de distinta procedencia y listas de reproducción variadas.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="158"/>
+        <location filename="../dialogs/help_window.py" line="160"/>
         <source>Volume changes in steps of 1.5 dB, so the result can differ slightly from the target.</source>
         <translation>El volumen cambia en pasos de 1.5 dB, así que el resultado puede diferir un poco del objetivo.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="164"/>
+        <location filename="../dialogs/help_window.py" line="166"/>
         <source>&lt;b&gt;Album Gain&lt;/b&gt; changes every song of an album by the same amount. Files are changed. Quiet songs stay quiet and loud songs stay loud, which suits listening to an album in order.</source>
         <translation>&lt;b&gt;Ganancia de álbum&lt;/b&gt; cambia todas las canciones de un álbum en la misma cantidad. Modifica los archivos. Las canciones suaves siguen siendo suaves y las fuertes, fuertes, lo que conviene para escuchar un álbum en orden.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="167"/>
+        <location filename="../dialogs/help_window.py" line="169"/>
         <source>Each folder is one album. To process an album split into folders such as CD1 and CD2 as one, turn off &lt;b&gt;Each folder is album&lt;/b&gt; in Options and select only the files of that album.</source>
         <translation>Cada carpeta es un álbum. Para procesar como uno solo un álbum dividido en carpetas como CD1 y CD2, desactive &lt;b&gt;Cada carpeta es un álbum&lt;/b&gt; en Opciones y seleccione solo los archivos de ese álbum.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="170"/>
+        <location filename="../dialogs/help_window.py" line="172"/>
         <source>If you select only some songs of an album, only those are used in the calculation. It is best to select the whole album.</source>
         <translation>Si selecciona solo algunas canciones de un álbum, el cálculo usa solo esas. Es mejor seleccionar el álbum completo.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="173"/>
+        <location filename="../dialogs/help_window.py" line="175"/>
         <source>&lt;b&gt;Apply Constant Gain&lt;/b&gt; raises or lowers the volume by a fixed amount, without analysis. Files are changed. Use it to make files a little louder or quieter without aiming for the target.</source>
         <translation>&lt;b&gt;Aplicar ganancia constante&lt;/b&gt; sube o baja el volumen una cantidad fija, sin análisis. Modifica los archivos. Úselo para subir o bajar un poco los archivos sin buscar el volumen objetivo.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="176"/>
+        <location filename="../dialogs/help_window.py" line="178"/>
         <source>One step is 1.5 dB, and you can change up to 8 steps (12 dB) at a time.</source>
         <translation>Un paso equivale a 1.5 dB y puede cambiar hasta 8 pasos (12 dB) de una vez.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="178"/>
+        <location filename="../dialogs/help_window.py" line="180"/>
         <source>It can also be applied to the left or right channel only. Mono and joint stereo files cannot be changed on one side, so they are shown as failed.</source>
         <translation>También se puede aplicar solo al canal izquierdo o al derecho. Los archivos mono y joint stereo no se pueden cambiar en un solo lado, por lo que se muestran como fallidos.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="182"/>
+        <location filename="../dialogs/help_window.py" line="184"/>
         <source>Turn on &lt;b&gt;Enable &quot;Maximizing&quot; features&lt;/b&gt; in Options to show the menu items for raising files as far as they can go without clipping, and the &lt;b&gt;Max Noclip Gain&lt;/b&gt; column.</source>
         <translation>Active &lt;b&gt;Activar las funciones de &quot;maximización&quot;&lt;/b&gt; en Opciones para mostrar los menús que suben los archivos todo lo posible sin saturación y la columna &lt;b&gt;Ganancia máx. sin saturación&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="185"/>
+        <location filename="../dialogs/help_window.py" line="187"/>
         <source>&lt;b&gt;Apply Max No-clip Gain for Each file&lt;/b&gt; takes each file to its own limit. &lt;b&gt;Apply Max No-clip Gain for Album&lt;/b&gt; changes every song of an album by the same amount. Both change the files.</source>
         <translation>&lt;b&gt;Aplicar ganancia máx. sin saturación a cada archivo&lt;/b&gt; lleva cada archivo a su propio límite. &lt;b&gt;Aplicar ganancia máx. sin saturación al álbum&lt;/b&gt; cambia todas las canciones de un álbum en la misma cantidad. Ambas modifican los archivos.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="188"/>
+        <location filename="../dialogs/help_window.py" line="192"/>
         <source>This does not make volumes even. Files can still sound louder or quieter than each other afterwards, so use Track Gain or Album Gain to even them out.</source>
         <translation>No igualan los volúmenes. Después, unos archivos pueden seguir sonando más fuerte que otros; para igualarlos, use la ganancia de pista o la de álbum.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="192"/>
+        <location filename="../dialogs/help_window.py" line="196"/>
         <source>Clipping is distortion that occurs when sound goes over the highest level a file can hold. The more you raise the volume, the more likely it is.</source>
         <translation>La saturación es la distorsión que se produce cuando el sonido supera el nivel máximo que admite el archivo. Cuanto más se sube el volumen, más probable es.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="197"/>
+        <location filename="../dialogs/help_window.py" line="201"/>
         <source>If you see a mark, lower the target volume. The marks are recalculated at once.</source>
         <translation>Si ve una marca, baje el volumen objetivo. Las marcas se recalculan al instante.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="199"/>
+        <location filename="../dialogs/help_window.py" line="203"/>
         <source>Turn on &lt;b&gt;Don&apos;t clip when doing Track Gain&lt;/b&gt; in Options to lower Track Gain so that no clipping occurs. Such files can stay quieter than the target. It does not affect Album Gain.</source>
         <translation>Active &lt;b&gt;No saturar al aplicar ganancia de pista&lt;/b&gt; en Opciones para reducir la ganancia de pista de modo que no haya saturación. Esos archivos pueden quedar por debajo del objetivo. No afecta a la ganancia de álbum.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="203"/>
+        <location filename="../dialogs/help_window.py" line="207"/>
         <source>MP3s are not re-encoded; only the volume values inside the file change, so sound quality is not reduced. To reverse volume changes, select the files and choose &lt;b&gt;Undo Gain Changes&lt;/b&gt;. Even after several changes, one undo returns to the original volume.</source>
         <translation>Los MP3 no se vuelven a codificar; solo cambian los valores de volumen dentro del archivo, por lo que no se pierde calidad de sonido. Para revertir los cambios de volumen, seleccione los archivos y elija &lt;b&gt;Deshacer cambios de ganancia&lt;/b&gt;. Aunque haya hecho varios cambios, basta una vez para volver al volumen original.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="207"/>
-        <source>The undo information and analysis values are stored in the file&apos;s tag. They remain after you close the program or move the file.</source>
-        <translation>La información para deshacer y los valores del análisis se guardan en la etiqueta del archivo. Se conservan aunque cierre el programa o mueva el archivo.</translation>
-    </message>
-    <message>
-        <location filename="../dialogs/help_window.py" line="209"/>
+        <location filename="../dialogs/help_window.py" line="215"/>
         <source>Right-clicking a file and choosing &lt;b&gt;Remove Tags from Files&lt;/b&gt; deletes this information too. The volume stays changed and can no longer be undone, so undo first if you want the original back.</source>
         <translation>Si hace clic derecho en un archivo y elige &lt;b&gt;Quitar etiquetas de los archivos&lt;/b&gt;, también se borra esta información. El volumen queda cambiado y ya no se puede deshacer, así que deshaga primero si quiere recuperar el original.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="212"/>
+        <location filename="../dialogs/help_window.py" line="218"/>
         <source>Turn on &lt;b&gt;Re-calculate (do not read tags)&lt;/b&gt; in Options to analyze files added after that again instead of using their stored values.</source>
         <translation>Active &lt;b&gt;Recalcular (no leer etiquetas)&lt;/b&gt; en Opciones para que los archivos que añada después se analicen de nuevo en lugar de usar sus valores guardados.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="214"/>
+        <location filename="../dialogs/help_window.py" line="220"/>
         <source>If something goes wrong</source>
         <translation>Si algo va mal</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="215"/>
+        <location filename="../dialogs/help_window.py" line="221"/>
         <source>The path of a file that could not be processed is shown in red. Point at it to see the reason. The other files are still processed.</source>
         <translation>La ruta de un archivo que no se pudo procesar se muestra en rojo. Señálela con el ratón para ver el motivo. Los demás archivos se siguen procesando.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="217"/>
+        <location filename="../dialogs/help_window.py" line="223"/>
         <source>To stop a task, press &lt;b&gt;Cancel&lt;/b&gt;. Files already finished stay changed, and you can undo them.</source>
         <translation>Para detener una tarea, pulse &lt;b&gt;Cancelar&lt;/b&gt;. Los archivos ya terminados quedan modificados y se pueden deshacer.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="219"/>
+        <location filename="../dialogs/help_window.py" line="225"/>
         <source>&lt;b&gt;Logs&lt;/b&gt; in Options can save errors, analysis results and gain changes to files.</source>
         <translation>Con &lt;b&gt;Registros&lt;/b&gt;, en Opciones, puede guardar en archivos los errores, los resultados del análisis y los cambios de ganancia.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="222"/>
+        <location filename="../dialogs/help_window.py" line="228"/>
         <source>Measuring volume needs ffmpeg, a free program. It is not included with Gain dB, so install it separately.</source>
         <translation>Para medir el volumen se necesita ffmpeg, un programa gratuito. No se incluye con Gain dB, así que debe instalarlo por separado.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="224"/>
+        <location filename="../dialogs/help_window.py" line="230"/>
         <source>How to install ffmpeg</source>
         <translation>Cómo instalar ffmpeg</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="225"/>
+        <location filename="../dialogs/help_window.py" line="231"/>
         <source>If it is still not found after you install it, close Gain dB and open it again.</source>
         <translation>Si después de instalarlo sigue sin encontrarse, cierre Gain dB y vuelva a abrirlo.</translation>
     </message>
     <message>
-        <location filename="../dialogs/help_window.py" line="227"/>
+        <location filename="../dialogs/help_window.py" line="233"/>
         <source>Constant Gain, undo and removing tags work without ffmpeg.</source>
         <translation>La ganancia constante, deshacer y quitar etiquetas funcionan sin ffmpeg.</translation>
     </message>

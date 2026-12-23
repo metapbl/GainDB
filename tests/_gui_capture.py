@@ -53,6 +53,8 @@ def main() -> int:
         theme.apply_theme(app, "dark")
     print("platform:", app.platformName(), flush=True)
 
+    from gui import theme
+    from gui.i18n import LANGUAGES, install_translator
     from gui.main_window import MainWindow
     win = MainWindow()
     win.resize(1040, 480)
@@ -92,6 +94,31 @@ def main() -> int:
             shot(f"theme_{mode}")
             screen(f"screen_{mode}")
 
+    def help_window() -> None:
+        # 단축키 표가 가장 긴 상태(Maximizing 켬)로 본다 (T30). 켤 때 뜨는 안내 창은 건너뛴다.
+        win.act_maximizing.blockSignals(True)
+        win.act_maximizing.setChecked(True)
+        win._apply_maximizing()
+        win.act_help.trigger()
+        window = win._help_window
+        for mode in ("dark", "light"):
+            theme.apply_theme(app, mode)
+            for lang in LANGUAGES:
+                install_translator(app, lang)
+                win._retranslate_ui()
+                scrolls = []
+                for row in range(window.topics.count()):
+                    window.topics.setCurrentRow(row)
+                    app.processEvents()
+                    if window.browser.verticalScrollBar().maximum():
+                        scrolls.append(row)
+                    if row in (0, window.topics.count() - 1):
+                        window.grab().save(str(out / f"help_{mode}_{lang}_{row}.png"))
+                print(f"help {mode} {lang}: {window.width()}x{window.height()} "
+                      f"(screen {window.screen().availableGeometry().height()}), "
+                      f"scrolling topics: {scrolls}", flush=True)
+        screen("screen_help")
+
     state = {"step": 0}
 
     def step() -> None:
@@ -119,6 +146,7 @@ def main() -> int:
             print("audio changed after undo:", changed, flush=True)
             themes()
             key_test()
+            help_window()
             finish(1 if changed else 0)
 
     win._add_from([str(album)])

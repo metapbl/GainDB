@@ -103,11 +103,18 @@ jobs:
       - name: Stops when the ffmpeg SHA-256 differs (Intel)
         if: ${{ endsWith(matrix.os, '-intel') }}
         run: |
-          sed 's/^FFPROBE_SHA256=.*/FFPROBE_SHA256=0000/' "$SCRIPT" > "$RUNNER_TEMP/bad.sh"
+          # 다른 파일을 받은 것처럼 한다. 진짜로 받으면 다음 단계의 다운로드가 429 로 막힌다.
+          mkdir "$RUNNER_TEMP/fake-curl"
+          cat > "$RUNNER_TEMP/fake-curl/curl" <<'EOS'
+          #!/bin/bash
+          while [ "$1" != -o ]; do shift; done
+          echo "not ffmpeg" > "$2"
+          EOS
+          chmod +x "$RUNNER_TEMP/fake-curl/curl"
           cd "$RUN_DIR"
-          if bash < "$RUNNER_TEMP/bad.sh" > out.txt 2>&1; then cat out.txt; exit 1; fi
+          if PATH="$RUNNER_TEMP/fake-curl:$PATH" bash < "$SCRIPT" > out.txt 2>&1; then cat out.txt; exit 1; fi
           cat out.txt
-          grep "The downloaded ffprobe is not the file this script expects" out.txt
+          grep "The downloaded ffmpeg is not the file this script expects" out.txt
           test ! -e /usr/local/bin/ffmpeg
           test ! -e /usr/local/bin/ffprobe
           test ! -e "$APP"

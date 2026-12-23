@@ -70,14 +70,38 @@ Gain dB по замыслу работает **только с файлами MP
 
 ### Установка ffmpeg
 
-Скачайте сборку для своей системы и убедитесь, что `ffmpeg` и `ffprobe`
-находятся в PATH:
+Нужны обе программы: `ffmpeg` и `ffprobe`.
 
-- **Windows:** `winget install Gyan.FFmpeg` или сборка "release essentials" с
-  https://www.gyan.dev/ffmpeg/builds/
-- **macOS:** `brew install ffmpeg` или сборка с https://evermeet.cx/ffmpeg/
-- **Linux:** менеджер пакетов (например, `sudo apt install ffmpeg`) или
-  статическая сборка с https://johnvansickle.com/ffmpeg/
+**Windows:**
+
+```
+winget install Gyan.FFmpeg
+```
+
+Команда устанавливает обе программы; после этого откройте новый терминал. Или
+скачайте сборку "release essentials" с https://www.gyan.dev/ffmpeg/builds/ и
+добавьте её папку `bin` в PATH.
+
+**macOS (Apple Silicon)**, через [Homebrew](https://brew.sh):
+
+```
+brew install ffmpeg
+```
+
+Команда устанавливает обе программы.
+
+**macOS (Intel):** в Homebrew нет готового ffmpeg для Intel, поэтому он
+компилируется на месте, а это долго. Вместо этого скачайте `ffmpeg` и `ffprobe` с
+https://evermeet.cx/ffmpeg/ и поместите обе программы в `/usr/local/bin`.
+
+**Linux (Debian, Ubuntu):**
+
+```
+sudo apt install ffmpeg
+```
+
+Команда устанавливает обе программы. В других дистрибутивах используйте менеджер
+пакетов или статическую сборку с https://johnvansickle.com/ffmpeg/
 
 Сначала Gain dB ищет программы в PATH. Если их там нет, он по очереди
 проверяет эти папки и использует папку, только если в ней есть обе программы:
@@ -93,24 +117,40 @@ Gain dB по замыслу работает **только с файлами MP
 [Releases](https://github.com/metapbl/GainDB/releases), распакуйте и запустите
 `GainDB.exe` в папке `GainDB`. Python не нужен.
 
-**Из исходного кода (Windows, macOS, Linux):**
+**Из исходного кода, Windows (командная строка):**
 
 ```
 git clone https://github.com/metapbl/GainDB.git
 cd GainDB
 python -m venv .venv
-.venv\Scripts\activate          # macOS / Linux: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Эти команды создают виртуальное окружение в `.venv` и устанавливают в него пакеты.
+**Из исходного кода, macOS и Linux:**
+
+```
+git clone https://github.com/metapbl/GainDB.git
+cd GainDB
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Эти команды создают виртуальное окружение в `.venv`, активируют его и
+устанавливают в него пакеты. Команды ниже нужно запускать при активном окружении.
 
 ## Быстрый старт
 
-Откройте GUI (из исходного кода: `python -m gui`), добавьте файлы или папку и
-выберите **Анализ > Анализ альбома**, затем **Изменить > Усиление альбома**.
-Анализ заполняет столбцы дБ; шаг усиления изменяет файлы и сохраняет теги для
-отмены.
+Запустите `GainDB.exe` или, из исходного кода:
+
+```
+python -m gui
+```
+
+Откроется главное окно. Добавьте файлы или папку и выберите
+**Анализ > Анализ альбома**, затем **Изменить > Усиление альбома**. Анализ
+заполняет столбцы дБ; шаг усиления изменяет файлы и сохраняет теги для отмены.
 
 В командной строке один только анализ файл не изменяет:
 
@@ -203,8 +243,8 @@ GNU LGPL v2.1 или более поздней, и Gain dB в целом исп�
 - При каждом push тесты запускаются на Windows, macOS и Ubuntu. На macOS и
   Ubuntu значения в дБ, шаги усиления и теги также сверяются с mp3gain.
 - GUI проверяется на Windows и на раннере macOS; версия 1.7.1 также проверена
-  вручную на macOS 13 (Intel). Готовые сборки есть только для Windows; на macOS
-  и Linux запускайте из исходного кода. GUI на Linux не проверялся.
+  вручную в виртуальной машине с macOS 13 (Intel). Готовые сборки есть только для
+  Windows; на macOS и Linux запускайте из исходного кода. GUI на Linux не проверялся.
 
 ## Помощь и участие
 

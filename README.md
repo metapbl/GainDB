@@ -69,14 +69,38 @@ Album Analysis of four sample files, showing each file's volume and its Track an
 
 ### Installing ffmpeg
 
-Download a build for your system and make sure both `ffmpeg` and `ffprobe`
-are on your PATH:
+Gain dB needs both `ffmpeg` and `ffprobe`.
 
-- **Windows:** `winget install Gyan.FFmpeg`, or the "release essentials"
-  build from https://www.gyan.dev/ffmpeg/builds/
-- **macOS:** `brew install ffmpeg`, or a build from https://evermeet.cx/ffmpeg/
-- **Linux:** your package manager (for example `sudo apt install ffmpeg`), or
-  a static build from https://johnvansickle.com/ffmpeg/
+**Windows:**
+
+```
+winget install Gyan.FFmpeg
+```
+
+This installs both programs; open a new terminal afterwards. Or download the
+"release essentials" build from https://www.gyan.dev/ffmpeg/builds/ and add its
+`bin` folder to your PATH.
+
+**macOS (Apple Silicon)**, with [Homebrew](https://brew.sh):
+
+```
+brew install ffmpeg
+```
+
+This installs both programs.
+
+**macOS (Intel):** Homebrew has no ready-made ffmpeg for Intel and compiles it,
+which takes a long time. Download `ffmpeg` and `ffprobe` from
+https://evermeet.cx/ffmpeg/ instead and put both in `/usr/local/bin`.
+
+**Linux (Debian, Ubuntu):**
+
+```
+sudo apt install ffmpeg
+```
+
+This installs both programs. On other distributions use your package manager, or
+a static build from https://johnvansickle.com/ffmpeg/
 
 Gain dB looks on your PATH first. If they are not there, it also checks
 these folders in order, using a folder only if it holds both programs:
@@ -92,24 +116,40 @@ these folders in order, using a folder only if it holds both programs:
 [Releases](https://github.com/metapbl/GainDB/releases), unzip it and run
 `GainDB.exe` in the `GainDB` folder. No Python is needed.
 
-**From source (Windows, macOS, Linux):**
+**From source, Windows (Command Prompt):**
 
 ```
 git clone https://github.com/metapbl/GainDB.git
 cd GainDB
 python -m venv .venv
-.venv\Scripts\activate          # macOS / Linux: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-This creates a virtual environment in `.venv` and installs the packages
-into it.
+**From source, macOS and Linux:**
+
+```
+git clone https://github.com/metapbl/GainDB.git
+cd GainDB
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+This creates a virtual environment in `.venv`, activates it and installs the
+packages into it. The commands below expect it to be active.
 
 ## Quick start
 
-Open the GUI (from source: `python -m gui`), add files or a folder, then
-choose **Analysis > Album Analysis**, then **Modify > Album Gain**. The
-analysis fills in the dB columns; the gain step changes the files and stores undo tags.
+Run `GainDB.exe`, or from source:
+
+```
+python -m gui
+```
+
+The main window opens. Add files or a folder, then choose
+**Analysis > Album Analysis**, then **Modify > Album Gain**. The analysis fills
+in the dB columns; the gain step changes the files and stores undo tags.
 
 On the command line, analysis alone does not change the file:
 
@@ -202,8 +242,8 @@ See [NOTICE](NOTICE) for details.
 - Every push runs the test suite on Windows, macOS and Ubuntu. On macOS and
   Ubuntu it also compares dB values, gain steps and tags with mp3gain.
 - The GUI is checked on Windows and on a macOS runner; 1.7.1 was also checked
-  by hand on macOS 13 (Intel). Release builds are for Windows only; on macOS
-  and Linux, run from source. The GUI has not been tried on Linux.
+  by hand in a macOS 13 (Intel) virtual machine. Release builds are for Windows
+  only; on macOS and Linux, run from source. The GUI has not been tried on Linux.
 
 ## Help and contributing
 

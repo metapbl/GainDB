@@ -72,14 +72,38 @@ Análisis de álbum de cuatro archivos de ejemplo: el volumen de cada archivo y 
 
 ### Instalar ffmpeg
 
-Descarga una compilación para tu sistema y asegúrate de que `ffmpeg` y
-`ffprobe` estén en tu PATH:
+Gain dB necesita tanto `ffmpeg` como `ffprobe`.
 
-- **Windows:** `winget install Gyan.FFmpeg`, o la compilación "release
-  essentials" de https://www.gyan.dev/ffmpeg/builds/
-- **macOS:** `brew install ffmpeg`, o una compilación de https://evermeet.cx/ffmpeg/
-- **Linux:** tu gestor de paquetes (por ejemplo `sudo apt install ffmpeg`), o
-  una compilación estática de https://johnvansickle.com/ffmpeg/
+**Windows:**
+
+```
+winget install Gyan.FFmpeg
+```
+
+Esto instala ambos programas; después abre una terminal nueva. O descarga la
+compilación "release essentials" de https://www.gyan.dev/ffmpeg/builds/ y añade su
+carpeta `bin` a tu PATH.
+
+**macOS (Apple Silicon)**, con [Homebrew](https://brew.sh):
+
+```
+brew install ffmpeg
+```
+
+Esto instala ambos programas.
+
+**macOS (Intel):** Homebrew no tiene un ffmpeg ya compilado para Intel y lo
+compila en tu equipo, lo que tarda mucho. En su lugar, descarga `ffmpeg` y
+`ffprobe` de https://evermeet.cx/ffmpeg/ y pon ambos en `/usr/local/bin`.
+
+**Linux (Debian, Ubuntu):**
+
+```
+sudo apt install ffmpeg
+```
+
+Esto instala ambos programas. En otras distribuciones usa tu gestor de paquetes o
+una compilación estática de https://johnvansickle.com/ffmpeg/
 
 Gain dB busca primero en tu PATH. Si no los encuentra, revisa también estas
 carpetas en orden y solo usa una carpeta si contiene ambos programas:
@@ -95,24 +119,41 @@ carpetas en orden y solo usa una carpeta si contiene ambos programas:
 [Releases](https://github.com/metapbl/GainDB/releases), descomprímelo y ejecuta
 `GainDB.exe` en la carpeta `GainDB`. No hace falta Python.
 
-**Desde el código fuente (Windows, macOS, Linux):**
+**Desde el código fuente, Windows (Símbolo del sistema):**
 
 ```
 git clone https://github.com/metapbl/GainDB.git
 cd GainDB
 python -m venv .venv
-.venv\Scripts\activate          # macOS / Linux: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Esto crea un entorno virtual en `.venv` e instala en él los paquetes.
+**Desde el código fuente, macOS y Linux:**
+
+```
+git clone https://github.com/metapbl/GainDB.git
+cd GainDB
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Esto crea un entorno virtual en `.venv`, lo activa e instala en él los paquetes.
+Los comandos siguientes necesitan que esté activo.
 
 ## Inicio rápido
 
-Abre la GUI (desde el código fuente: `python -m gui`), añade archivos o una
-carpeta y elige **Análisis > Análisis de álbum** y luego **Modificar > Ganancia
-de álbum**. El análisis rellena las columnas de dB; el paso de ganancia
-modifica los archivos y guarda etiquetas para deshacer.
+Ejecuta `GainDB.exe` o, desde el código fuente:
+
+```
+python -m gui
+```
+
+Se abre la ventana principal. Añade archivos o una carpeta y elige
+**Análisis > Análisis de álbum** y luego **Modificar > Ganancia de álbum**. El
+análisis rellena las columnas de dB; el paso de ganancia modifica los archivos y
+guarda etiquetas para deshacer.
 
 En la línea de comandos, solo analizar no modifica el archivo:
 
@@ -209,9 +250,9 @@ estándar compartidos por implementaciones independientes. Consulta
   también compara los valores en dB, los pasos de ganancia y las etiquetas con
   mp3gain.
 - La GUI se comprueba en Windows y en un runner de macOS; la 1.7.1 también se
-  comprobó a mano en macOS 13 (Intel). Las versiones compiladas son solo para
-  Windows; en macOS y Linux, ejecútalo desde el código fuente. La GUI no se ha
-  probado en Linux.
+  comprobó a mano en una máquina virtual con macOS 13 (Intel). Las versiones
+  compiladas son solo para Windows; en macOS y Linux, ejecútalo desde el código
+  fuente. La GUI no se ha probado en Linux.
 
 ## Ayuda y contribuciones
 

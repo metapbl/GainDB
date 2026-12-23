@@ -65,13 +65,38 @@ Gain dB 按设计**只处理 MP3 文件**：无损方法依赖 MP3 的 `global_g
 
 ### 安装 ffmpeg
 
-下载适用于你系统的版本，并确保 `ffmpeg` 和 `ffprobe` 都在 PATH 中：
+`ffmpeg` 和 `ffprobe` 两者都需要。
 
-- **Windows：** `winget install Gyan.FFmpeg`，或
-  https://www.gyan.dev/ffmpeg/builds/ 的 "release essentials" 版本
-- **macOS：** `brew install ffmpeg`，或 https://evermeet.cx/ffmpeg/ 的版本
-- **Linux：** 使用包管理器（例如 `sudo apt install ffmpeg`），或
-  https://johnvansickle.com/ffmpeg/ 的静态版本
+**Windows：**
+
+```
+winget install Gyan.FFmpeg
+```
+
+这会安装两个程序；安装后请打开新的终端。也可以从
+https://www.gyan.dev/ffmpeg/builds/ 下载 "release essentials" 版本，并把其中的
+`bin` 文件夹加入 PATH。
+
+**macOS（Apple Silicon）**，使用 [Homebrew](https://brew.sh)：
+
+```
+brew install ffmpeg
+```
+
+这会安装两个程序。
+
+**macOS（Intel）：** Homebrew 没有现成的 Intel 版 ffmpeg，会在本机编译，耗时很长。
+请改从 https://evermeet.cx/ffmpeg/ 下载 `ffmpeg` 和 `ffprobe`，并把两者都放入
+`/usr/local/bin`。
+
+**Linux（Debian、Ubuntu）：**
+
+```
+sudo apt install ffmpeg
+```
+
+这会安装两个程序。其他发行版请使用包管理器，或
+https://johnvansickle.com/ffmpeg/ 的静态版本。
 
 Gain dB 先在 PATH 中查找。如果找不到，再按顺序检查下列文件夹，只使用同时包含
 两个程序的文件夹：
@@ -87,23 +112,39 @@ Gain dB 先在 PATH 中查找。如果找不到，再按顺序检查下列文件
 下载 `GainDB-<版本>-windows.zip`，解压后运行 `GainDB` 文件夹中的 `GainDB.exe`。
 不需要 Python。
 
-**从源代码（Windows、macOS、Linux）：**
+**从源代码，Windows（命令提示符）：**
 
 ```
 git clone https://github.com/metapbl/GainDB.git
 cd GainDB
 python -m venv .venv
-.venv\Scripts\activate          # macOS / Linux: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-这会在 `.venv` 中创建虚拟环境并把依赖包安装进去。
+**从源代码，macOS 和 Linux：**
+
+```
+git clone https://github.com/metapbl/GainDB.git
+cd GainDB
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+这会在 `.venv` 中创建并激活虚拟环境，然后把依赖包安装进去。下面的命令都需要在
+该环境激活时运行。
 
 ## 快速上手
 
-打开 GUI（从源代码运行：`python -m gui`），添加文件或文件夹，然后依次选择
-**分析 > 专辑分析** 和 **修改 > 专辑增益**。分析会填写 dB 列；增益步骤会修改
-文件并保存撤销标签。
+运行 `GainDB.exe`，或从源代码运行：
+
+```
+python -m gui
+```
+
+主窗口会打开。添加文件或文件夹，然后依次选择 **分析 > 专辑分析** 和
+**修改 > 专辑增益**。分析会填写 dB 列；增益步骤会修改文件并保存撤销标签。
 
 在命令行中，仅做分析不会修改文件：
 
@@ -185,9 +226,9 @@ C 源代码，后者以 GNU LGPL v2.1 或更高版本授权，Gain dB 整体也�
 - 版本 1.x，正在实际使用。命令行选项遵循 mp3gain，预计不会改变。
 - 每次 push 都会在 Windows、macOS 和 Ubuntu 上运行测试。在 macOS 和 Ubuntu 上
   还会将 dB 值、增益步数和标签与 mp3gain 对比。
-- GUI 在 Windows 和 macOS 运行器上检查；1.7.1 还在 macOS 13（Intel）上手动检查过。
-  发布版本只提供 Windows 版；在 macOS 和 Linux 上请从源代码运行。GUI 尚未在
-  Linux 上试过。
+- GUI 在 Windows 和 macOS 运行器上检查；1.7.1 还在 macOS 13（Intel）
+  虚拟机中手动检查过。发布版本只提供 Windows 版；在 macOS 和 Linux 上请从源代码
+  运行。GUI 尚未在 Linux 上试过。
 
 ## 帮助与贡献
 

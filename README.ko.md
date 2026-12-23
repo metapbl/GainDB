@@ -67,14 +67,38 @@ Gain dB는 설계상 **MP3 파일만** 다룹니다. 무손실 방식이 MP3의 
 
 ### ffmpeg 설치
 
-사용하는 시스템용 빌드를 받고 `ffmpeg`와 `ffprobe`가 둘 다 PATH에 있게
-하세요.
+`ffmpeg`와 `ffprobe`가 둘 다 필요합니다.
 
-- **Windows:** `winget install Gyan.FFmpeg`, 또는
-  https://www.gyan.dev/ffmpeg/builds/ 의 "release essentials" 빌드
-- **macOS:** `brew install ffmpeg`, 또는 https://evermeet.cx/ffmpeg/ 의 빌드
-- **Linux:** 패키지 관리자(예: `sudo apt install ffmpeg`), 또는
-  https://johnvansickle.com/ffmpeg/ 의 정적 빌드
+**Windows:**
+
+```
+winget install Gyan.FFmpeg
+```
+
+두 프로그램이 모두 설치됩니다. 설치한 뒤 터미널을 새로 여세요. 또는
+https://www.gyan.dev/ffmpeg/builds/ 의 "release essentials" 빌드를 받아 그 안의
+`bin` 폴더를 PATH에 추가합니다.
+
+**macOS (Apple Silicon)**, [Homebrew](https://brew.sh) 사용:
+
+```
+brew install ffmpeg
+```
+
+두 프로그램이 모두 설치됩니다.
+
+**macOS (Intel):** Homebrew에는 Intel용으로 완성된 ffmpeg가 없어 직접
+컴파일하므로 오래 걸립니다. 대신 https://evermeet.cx/ffmpeg/ 에서 `ffmpeg`와
+`ffprobe`를 받아 둘 다 `/usr/local/bin`에 넣으세요.
+
+**Linux (Debian, Ubuntu):**
+
+```
+sudo apt install ffmpeg
+```
+
+두 프로그램이 모두 설치됩니다. 다른 배포판에서는 패키지 관리자나
+https://johnvansickle.com/ffmpeg/ 의 정적 빌드를 쓰세요.
 
 Gain dB는 먼저 PATH를 찾습니다. 거기 없으면 아래 폴더를 차례로 확인하고,
 두 프로그램이 모두 있는 폴더만 씁니다.
@@ -90,23 +114,40 @@ Gain dB는 먼저 PATH를 찾습니다. 거기 없으면 아래 폴더를 차례
 `GainDB-<버전>-windows.zip`을 받아 압축을 풀고 `GainDB` 폴더의 `GainDB.exe`를
 실행합니다. Python은 필요 없습니다.
 
-**소스에서 (Windows, macOS, Linux):**
+**소스에서, Windows (명령 프롬프트):**
 
 ```
 git clone https://github.com/metapbl/GainDB.git
 cd GainDB
 python -m venv .venv
-.venv\Scripts\activate          # macOS / Linux: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`.venv`에 가상 환경을 만들고 그 안에 패키지를 설치합니다.
+**소스에서, macOS와 Linux:**
+
+```
+git clone https://github.com/metapbl/GainDB.git
+cd GainDB
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+`.venv`에 가상 환경을 만들어 활성화하고 그 안에 패키지를 설치합니다. 아래
+명령은 이 환경이 활성화된 상태에서 실행합니다.
 
 ## 빠른 시작
 
-GUI를 열고(소스에서는 `python -m gui`) 파일이나 폴더를 추가한 다음
-**분석 > 앨범 분석**, **수정 > 앨범 게인** 순서로 고릅니다. 분석이 dB 컬럼을
-채우고, 게인 단계가 파일을 바꾸며 되돌리기 태그를 저장합니다.
+`GainDB.exe`를 실행합니다. 소스에서는 다음 명령을 씁니다.
+
+```
+python -m gui
+```
+
+메인 창이 열립니다. 파일이나 폴더를 추가한 다음 **분석 > 앨범 분석**,
+**수정 > 앨범 게인** 순서로 고릅니다. 분석이 dB 컬럼을 채우고, 게인 단계가
+파일을 바꾸며 되돌리기 태그를 저장합니다.
 
 명령줄에서는 분석만 하면 파일이 바뀌지 않습니다.
 
@@ -194,9 +235,9 @@ ReplayGain 사양을 따르며, 필터 계수는 여러 독립 구현이 공유�
   없습니다.
 - push마다 Windows·macOS·Ubuntu에서 테스트를 돌립니다. macOS와 Ubuntu에서는
   dB 값·게인 단계·태그를 mp3gain과 대조합니다.
-- GUI는 Windows와 macOS 러너에서 확인하고, 1.7.1은 macOS 13(Intel)에서도 직접
-  확인했습니다. 릴리스 빌드는 Windows용뿐이고, macOS·Linux에서는 소스로
-  실행합니다. Linux GUI는 시험하지 않았습니다.
+- GUI는 Windows와 macOS 러너에서 확인하고, 1.7.1은 macOS 13(Intel) 가상
+  머신에서도 직접 확인했습니다. 릴리스 빌드는 Windows용뿐이고, macOS·Linux에서는
+  소스로 실행합니다. Linux GUI는 시험하지 않았습니다.
 
 ## 도움말과 기여
 

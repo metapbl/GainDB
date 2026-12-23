@@ -68,14 +68,39 @@ Gain dB は設計上 **MP3 ファイルのみ** を扱います。無劣化の�
 
 ### ffmpeg のインストール
 
-お使いのシステム用のビルドを入手し、`ffmpeg` と `ffprobe` の両方が PATH に
-あるようにしてください。
+`ffmpeg` と `ffprobe` の両方が必要です。
 
-- **Windows：** `winget install Gyan.FFmpeg`、または
-  https://www.gyan.dev/ffmpeg/builds/ の "release essentials" ビルド
-- **macOS：** `brew install ffmpeg`、または https://evermeet.cx/ffmpeg/ のビルド
-- **Linux：** パッケージマネージャー（例：`sudo apt install ffmpeg`）、または
-  https://johnvansickle.com/ffmpeg/ の静的ビルド
+**Windows：**
+
+```
+winget install Gyan.FFmpeg
+```
+
+両方のプログラムがインストールされます。その後、ターミナルを開き直してください。
+または https://www.gyan.dev/ffmpeg/builds/ の "release essentials" ビルドを
+ダウンロードし、その中の `bin` フォルダーを PATH に追加します。
+
+**macOS（Apple Silicon）**、[Homebrew](https://brew.sh) を使用：
+
+```
+brew install ffmpeg
+```
+
+両方のプログラムがインストールされます。
+
+**macOS（Intel）：** Homebrew には Intel 用のビルド済み ffmpeg がなく、その場で
+コンパイルするため長い時間がかかります。代わりに https://evermeet.cx/ffmpeg/ から
+`ffmpeg` と `ffprobe` をダウンロードし、両方を `/usr/local/bin` に置いてください。
+
+**Linux（Debian、Ubuntu）：**
+
+```
+sudo apt install ffmpeg
+```
+
+両方のプログラムがインストールされます。ほかのディストリビューションでは
+パッケージマネージャーか、https://johnvansickle.com/ffmpeg/ の静的ビルドを
+使ってください。
 
 Gain dB はまず PATH を探します。見つからなければ次のフォルダーを順に確認し、
 両方のプログラムがそろったフォルダーだけを使います。
@@ -91,21 +116,38 @@ Gain dB はまず PATH を探します。見つからなければ次のフォル
 `GainDB-<バージョン>-windows.zip` をダウンロードして展開し、`GainDB` フォルダーの
 `GainDB.exe` を実行します。Python は不要です。
 
-**ソースから（Windows、macOS、Linux）：**
+**ソースから、Windows（コマンドプロンプト）：**
 
 ```
 git clone https://github.com/metapbl/GainDB.git
 cd GainDB
 python -m venv .venv
-.venv\Scripts\activate          # macOS / Linux: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`.venv` に仮想環境を作り、その中にパッケージをインストールします。
+**ソースから、macOS と Linux：**
+
+```
+git clone https://github.com/metapbl/GainDB.git
+cd GainDB
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+`.venv` に仮想環境を作って有効にし、その中にパッケージをインストールします。
+以下のコマンドは、この環境が有効な状態で実行してください。
 
 ## クイックスタート
 
-GUI を開き（ソースからは `python -m gui`）、ファイルかフォルダーを追加して、
+`GainDB.exe` を実行します。ソースからは次のコマンドを使います。
+
+```
+python -m gui
+```
+
+メインウィンドウが開きます。ファイルかフォルダーを追加して、
 **解析 > アルバム解析**、**変更 > アルバムゲイン** の順に選びます。解析で dB の
 列が埋まり、ゲインの段階でファイルが変更され、元に戻すためのタグが保存されます。
 
@@ -199,8 +241,8 @@ LGPL v2.1 以降で提供されている mp3gain の C ソースを改変した�
 - push のたびに Windows・macOS・Ubuntu でテストを実行します。macOS と Ubuntu では
   dB 値・ゲインステップ・タグを mp3gain と照合します。
 - GUI は Windows と macOS のランナーで確認しています。1.7.1 は macOS 13 (Intel)
-  でも手動で確認しました。リリースビルドは Windows 用のみで、macOS と Linux では
-  ソースから実行します。Linux での GUI は未検証です。
+  の仮想マシンでも手動で確認しました。リリースビルドは Windows
+  用のみで、macOS と Linux ではソースから実行します。Linux での GUI は未検証です。
 
 ## ヘルプと貢献
 

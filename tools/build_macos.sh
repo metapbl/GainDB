@@ -129,11 +129,19 @@ main() {
     mkdir -p "$dest"
     rm -rf "$dest/.GainDB.app.new"
     ditto "$work/dist/GainDB.app" "$dest/.GainDB.app.new"
-    rm -rf "$dest/GainDB.app"
-    mv "$dest/.GainDB.app.new" "$dest/GainDB.app"
-
+    # Checked again: the app may have been opened during the build.
+    ! pgrep -xq GainDB || die "Quit GainDB first, then run this again."
+    # Move the old app aside and delete it last, so a failure can put it back.
+    old=$(mktemp -d "$dest/.GainDB.old.XXXXXX")
+    if [ -e "$dest/GainDB.app" ]; then mv "$dest/GainDB.app" "$old/"; fi
+    if ! mv "$dest/.GainDB.app.new" "$dest/GainDB.app"; then
+        if [ -e "$old/GainDB.app" ]; then mv "$old/GainDB.app" "$dest/"; fi
+        false
+    fi
     say "Done: $dest/GainDB.app"
-    open "$dest/GainDB.app"
+    step=   # The new app is in place, so a failure from here on must not say it was not changed.
+    rm -rf "$old" || echo "The old app could not be deleted: $old"
+    open "$dest/GainDB.app" || die "GainDB.app was installed but could not be opened. Open it from $dest."
 }
 
 # Called on the last line, so a download that was cut off runs nothing.

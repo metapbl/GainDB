@@ -109,6 +109,26 @@ class FrameSyncTest(BaseGainTest):
         self.assertEqual(writer.apply_gain(path, 1), len(frames))
         self.assertEqual(_bytes(path)[cut:cut + len(self.JUNK)], self.JUNK)
 
+    def test_junk_before_the_first_frame(self):
+        """앞쪽 쓰레기(둘째 ID3v2 태그의 그림 등) 속 가짜 헤더를 첫 프레임으로 잡지 않는다(D148)."""
+        clean = self.copy_fixture(STEREO)
+        audio = _bytes(clean)
+        writer.apply_gain(clean, 1)
+        path = os.path.join(self._tmpdir, "front.mp3")
+        for name, junk in [("other format", self.JUNK[:404])] + [
+                (f"random {seed}", random.Random(seed).randbytes(60000)) for seed in range(5)]:
+            with self.subTest(junk=name):
+                Path(path).write_bytes(junk + audio)
+                writer.apply_gain(path, 1)
+                self.assertEqual(_bytes(path), junk + _bytes(clean))
+
+    def test_single_frame_before_a_tag(self):
+        """뒤에 이어지는 프레임이 없어도 프레임이 하나뿐인 파일은 읽는다."""
+        path = self.copy_fixture(STEREO)
+        frame = list(parse_file(path))[1]
+        Path(path).write_bytes(_bytes(path)[frame.offset:frame.offset + frame.frame_len] + b"TAG" + bytes(125))
+        self.assertEqual(len(list(parse_file(path))), 1)
+
 
 class DecodeTest(BaseGainTest):
     def test_many_decoder_errors_do_not_hang(self):

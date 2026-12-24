@@ -1,0 +1,23 @@
+## Gain dB 1.7.2
+
+Analyze and even out MP3 loudness without re-encoding, from the command line or a GUI. Refactored into Python from the mp3gain source (LGPL-2.1-or-later).
+
+macOS users can now build GainDB as an app with one command. Nothing changes on Windows, and analysis numbers, tag formats and CLI output are the same as in 1.7.1.
+
+### New
+- macOS: one command installs what is missing (Apple's Command Line Tools, Python, ffmpeg), builds `GainDB.app` on your own Mac, puts it in the Applications folder and opens it. Run it again to update; your settings are kept. It needs macOS 15 or later, on Apple Silicon or Intel. On Apple Silicon, install [Homebrew](https://brew.sh) first. See [Installation](https://github.com/metapbl/GainDB/blob/main/README.md#installation).
+
+### Fixed
+- macOS: the system shortcut Shift+Cmd+/ now opens the Help menu. F1 opens the help window, as before.
+
+### Verification
+- CI on Windows, macOS and Ubuntu (Python 3.13). On macOS and Ubuntu the results are compared with the original mp3gain 1.6.2 CLI.
+- The macOS build script was tested on GitHub runners with macOS 15 and 26, on Apple Silicon and Intel: first install, update with settings kept, and stopping while the app is running. On the macOS 26 (Intel) runner the window took 8 to 10 minutes to appear, because the macOS icon service there answered slowly.
+- The script was also checked by hand in a macOS 26 (Intel) virtual machine: the app opened, analyzed an MP3 file with the same result as on Windows, and kept its language after a rebuild. It has not been tried on a real Mac.
+
+### Download
+- `GainDB-1.7.2-windows.zip`: Windows build (onedir). Unzip and run `GainDB.exe`; keep the whole folder together. ffmpeg is not included, see [Installing ffmpeg](https://github.com/metapbl/GainDB/blob/main/README.md#installing-ffmpeg).
+- macOS: there is no ready-made app; use the build command above, or run from source.
+- Linux: run from source (`pip install -r requirements.txt`, then `python -m gui` or `python gaindb_cli.py`).
+
+License texts (LGPL-2.1-or-later, NOTICE, third-party and Qt LGPLv3) are in the `licenses/` folder of the zip.

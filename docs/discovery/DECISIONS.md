@@ -165,3 +165,4 @@
 | D147 | 2026-12-24 | 8 | 저장소 점검에서 나온 12건을 1.7.2에 넣는다. Windows 빌드는 그 뒤에 한다 | [U] | - | 1.7.2는 macOS 빌드만 (Album Gain 이중 적용이 남음) | 확정 |
 | D148 | 2026-12-24 | 8 | 첫 프레임은 바로 뒤에 같은 형식(MPEG 버전·샘플레이트)의 헤더가 이어지는 것만 받는다. 없으면 처음 나온 온전한 헤더를 쓴다. mp3gain과 다르다(D002의 예외). 그 뒤 재동기화 규칙은 mp3gain과 같다 | [U] | - | mp3gain대로 첫 헤더를 믿음 (오디오 앞 데이터 속 가짜 헤더를 잡으면 게인이 적용되지 않는데 성공으로 나옴) | 확정 |
 | D149 | 2026-12-24 | 8 | macOS 빌드 스크립트는 `/Applications`에 쓸 수 없는 계정이면 `~/Applications`에 설치한다 | [U] | - | 관리자 암호를 요구 / 멈춤 (표준 계정에서 쓸 수 없음) | 확정 |
+| D150 | 2026-12-25 | 8 | CI의 macOS 작업은 `macos-15-intel` 실행기에서 돌린다. ffmpeg는 `tools/build_macos.sh`에 정해 둔 evermeet.cx 버전을 쓴다(Homebrew에 Intel용 패키지가 없음). Apple Silicon은 수동 실행(`macos-build.yml`·`macos-gui.yml`)에서만 확인한다 | [U] | - | `macos-latest` 유지 (Apple Silicon 실행기를 받지 못해 다섯 번 연속 취소) | 확정 |

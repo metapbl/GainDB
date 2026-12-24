@@ -38,7 +38,8 @@ Option tokens (mp3gain-compatible scheme):
     -c            ignore clipping warning (no stdin prompt)
     -o            database-friendly tab-delimited output (to stdout)
     -t            write via temp file then replace original (default)
-    -T            modify the original file directly
+    -T            accepted for compatibility; same as -t, so that an
+                  interrupted write never destroys the file
     -q            quiet: no status messages (stderr)
     -p            preserve original file timestamp
     -x            only find max amplitude (no loudness analysis)
@@ -90,6 +91,7 @@ localization is the responsibility of the future GUI layer (step 6), not the CLI
 """
 
 import sys
+from contextlib import contextmanager
 from math import pow, log10, floor
 
 from gaindb import __version__, PROGNAME
@@ -102,16 +104,14 @@ from gaindb.tag import (
     _write_mp3gain_tag,
     remove_mp3gain_ape_tag,
 )
-from gaindb.decode import decode_pcm, DecodeError
+from gaindb.decode import DecodeError
 from gaindb.analysis import (
-    track_histogram,
     gain_from_histograms,
-    track_peak,
     db_to_steps,
     NOT_ENOUGH_SAMPLES,
 )
 from gaindb.apply_gain import _fill_track_info, _fill_album_info
-from gaindb.api import analyze_file, DEFAULT_TARGET_DB
+from gaindb.api import analyze_album_file, analyze_file, DEFAULT_TARGET_DB
 
 VERSION = __version__
 
@@ -281,7 +281,7 @@ def _full_usage():
     print("\t-o - print a tab-delimited, database-friendly listing", file=e)
     print("\t-t - write the modified mp3 to a temp file, then replace the", file=e)
     print("\t     original with it (default)", file=e)
-    print("\t-T - modify the mp3 in place instead (opposite of -t)", file=e)
+    print("\t-T - accepted for compatibility; writes the same way as -t", file=e)
     print("\t-q - quiet mode: suppress status messages", file=e)
     print("\t-p - keep the original file's timestamp", file=e)
     print("\t-x - only measure the file's maximum amplitude", file=e)
@@ -472,6 +472,16 @@ def _print_database_header(opt):
     sys.stdout.flush()
 
 
+@contextmanager
+def _file_errors(path, failed):
+    """Report a file error and go on with the next file; failed collects the paths."""
+    try:
+        yield
+    except (OSError, ValueError) as exc:
+        print(f"Failed to process {path}: {exc}", file=sys.stderr)
+        failed.append(path)
+
+
 def _clear_for_recalc(info):
     """Handle the -s r (force recalculate) tag clearing.
 
@@ -498,7 +508,7 @@ def _clear_for_recalc(info):
         info.have_album_min_max_gain = False
 
 
-def _read_all_tags(opt):
+def _read_all_tags(opt, failed):
     """Read every file's tags up front (the 'read all tags first' phase).
 
     Pre-reads each file's (info, file_tags) (needed for the recalc bitmask and
@@ -507,7 +517,8 @@ def _read_all_tags(opt):
       - only read when (not skip_tag and not delete_tag); otherwise empty info.
       - if forceRecalculateTag, _clear_for_recalc after reading.
 
-    Returns: {path: (info, file_tags)}.
+    Returns: {path: (info, file_tags)}. Unreadable files are left out and added
+    to failed.
     """
     from gaindb.tag import MP3GainTagInfo, FileTags
 
@@ -520,11 +531,12 @@ def _read_all_tags(opt):
             tags[path] = (info, FileTags())
             continue
 
-        info, file_tags = read_mp3gain_tags(path, opt.use_id3)
-        info.dirty = info.dirty or opt.force_update_tag
-        if opt.force_recalculate_tag:
-            _clear_for_recalc(info)
-        tags[path] = (info, file_tags)
+        with _file_errors(path, failed):
+            info, file_tags = read_mp3gain_tags(path, opt.use_id3)
+            info.dirty = info.dirty or opt.force_update_tag
+            if opt.force_recalculate_tag:
+                _clear_for_recalc(info)
+            tags[path] = (info, file_tags)
     return tags
 
 
@@ -541,8 +553,8 @@ def _compute_recalc(opt, tags):
 
     Returns: album_recalc (already OR'd into every file's info.recalc).
     """
-    files = opt.files
-    multi = len(files) > 1
+    files = [p for p in opt.files if p in tags]
+    multi = len(opt.files) > 1
     album_check = multi and (not opt.apply_track) and (not opt.analysis_track)
 
     album_recalc = FULL_RECALC if (opt.force_recalculate_tag or opt.skip_tag) else 0
@@ -756,35 +768,27 @@ def _analyze_one(opt, path, info, file_tags):
     """
     recalc = info.recalc if info is not None else FULL_RECALC
     need_decode = bool(recalc & (FULL_RECALC | AMP_RECALC))
-    # min/max global_gain is a frame-side value (no decoding needed). The frame
-    # scan runs on ANY recalc path (FULL/AMP/MIN_MAX), so min/max is always
-    # produced whenever any recalc is requested -- e.g. under -s s (FULL only) or
-    # -x (AMP only). Binding it to MIN_MAX_GAIN_RECALC alone dropped min/max to
-    # 0/0 in those cases; widen to keep min/max consistent with mp3gain.
-    need_scan = bool(recalc & (FULL_RECALC | AMP_RECALC | MIN_MAX_GAIN_RECALC))
+    # min/max global_gain is always produced whenever any recalc is requested --
+    # e.g. under -s s (FULL only) or -x (AMP only) -- to match mp3gain.
 
-    # --- peak: ffmpeg result if decoding, else tag value ---
-    left = right = sample_rate = None
+    # --- decoding streams the file (constant memory) and scans min/max too ---
     if need_decode:
         try:
-            left, right, sample_rate = decode_pcm(path)
+            decoded = analyze_album_file(path)
         except DecodeError as exc:
             print(f"Failed to analyze {path}: {exc}", file=sys.stderr)
             return None
-        peak = track_peak(left, right)
+        peak = decoded["peak"]
+        min_gain, max_gain = decoded["min_gain"], decoded["max_gain"]
     else:
         peak = info.track_peak if (info is not None and info.have_track_peak) else 0.0
-
-    # --- min/max global_gain: scan_gain if scanning, else tag value ---
-    if need_scan:
-        min_gain, max_gain = scan_gain(path)
-        if min_gain is None:
-            min_gain = 0
-        if max_gain is None:
-            max_gain = 0
-    else:
-        min_gain = info.min_gain if (info is not None and info.have_min_max_gain) else 0
-        max_gain = info.max_gain if (info is not None and info.have_min_max_gain) else 0
+        if recalc & MIN_MAX_GAIN_RECALC:
+            min_gain, max_gain = scan_gain(path)
+        else:
+            min_gain = info.min_gain if (info is not None and info.have_min_max_gain) else 0
+            max_gain = info.max_gain if (info is not None and info.have_min_max_gain) else 0
+    if min_gain is None:
+        min_gain = max_gain = 0
 
     # --- maxAmpOnly: no dB analysis ---
     if opt.max_amp_only:
@@ -794,8 +798,7 @@ def _analyze_one(opt, path, info, file_tags):
 
     # --- raw_db: compute loudness if FULL, else tag track_gain ---
     if recalc & FULL_RECALC:
-        hist = track_histogram(left, right, sample_rate)
-        raw = gain_from_histograms([hist])  # single track shares the Album path
+        hist, raw = decoded["histogram"], decoded["track_db"]
         if raw is NOT_ENOUGH_SAMPLES:
             return (hist, peak, min_gain, max_gain, NOT_ENOUGH_SAMPLES,
                     info, file_tags)
@@ -922,7 +925,7 @@ def _apply_album_one(opt, path, steps, peak, info, file_tags):
         _write_tag_only(opt, path, info, file_tags)
 
 
-def _run_analysis(opt, tags, album_recalc):
+def _run_analysis(opt, tags, album_recalc, failed):
     """Implements the analysis path (C-3 + D-2).
 
     tags: {path: (info, file_tags)} (pre-read + recalc bitmask applied).
@@ -932,6 +935,7 @@ def _run_analysis(opt, tags, album_recalc):
     condition holds, collect per-file results and print the Album suggestion at
     the end (or apply if -a). Clipping (-k / -c stdin prompt) is handled by the
     apply helpers. Finally, for a pure analysis path, write dirty file tags.
+    Files that raise an error are added to failed; the rest go on.
     """
     rc = 0
     num_files = len(opt.files)
@@ -943,13 +947,15 @@ def _run_analysis(opt, tags, album_recalc):
     # All files that analyzed OK -- for the update file tags block.
     ok_files = []
 
-    for path in opt.files:
+    for path in (p for p in opt.files if p in tags):
         info, file_tags = tags[path]
 
         if not opt.database_format:
             print(path)
 
-        analyzed = _analyze_one(opt, path, info, file_tags)
+        analyzed = None
+        with _file_errors(path, failed):
+            analyzed = _analyze_one(opt, path, info, file_tags)
         if analyzed is None:
             rc = 1
             continue
@@ -975,7 +981,8 @@ def _run_analysis(opt, tags, album_recalc):
 
         # Track apply branch (C-3 clip included).
         if opt.apply_track:
-            _apply_track(opt, path, steps, max_sample, info, file_tags)
+            with _file_errors(path, failed):
+                _apply_track(opt, path, steps, max_sample, info, file_tags)
 
         if do_album:
             album_results.append(
@@ -989,7 +996,7 @@ def _run_analysis(opt, tags, album_recalc):
         elif album_recalc & FULL_RECALC:
             album_db = gain_from_histograms([r[1] for r in album_results])
         else:
-            first_info = tags[opt.files[0]][0]
+            first_info = next(iter(tags.values()))[0]
             if first_info.have_album_gain:
                 album_db = first_info.album_gain
             else:
@@ -1030,7 +1037,8 @@ def _run_analysis(opt, tags, album_recalc):
                               f"(Original suggested gain was {steps})")
                         steps = new_steps
                 for path, _h, peak, _mn, _mx, info, file_tags in album_results:
-                    _apply_album_one(opt, path, steps, peak, info, file_tags)
+                    with _file_errors(path, failed):
+                        _apply_album_one(opt, path, steps, peak, info, file_tags)
 
     # update file tags: only on a pure analysis path, write dirty tags.
     if (not opt.apply_track) and (not opt.apply_album) and \
@@ -1039,14 +1047,15 @@ def _run_analysis(opt, tags, album_recalc):
         for path in ok_files:
             info, file_tags = tags[path]
             if info is not None and info.dirty:
-                _write_mp3gain_tag(path, info, file_tags,
-                                   save_timestamp=opt.save_time,
-                                   use_id3=opt.use_id3)
+                with _file_errors(path, failed):
+                    _write_mp3gain_tag(path, info, file_tags,
+                                       save_timestamp=opt.save_time,
+                                       use_id3=opt.use_id3)
 
     return rc
 
 
-def _run_check_tag_only(opt):
+def _run_check_tag_only(opt, failed):
     """Implements the -s c (check tag only) branch.
 
     Reads tags only, prints Track/Album suggestions / peak / min/max. No decoding.
@@ -1057,7 +1066,9 @@ def _run_check_tag_only(opt):
     English verbatim; peak is x32768 just before output.
     """
     for path in opt.files:
-        info, _file_tags = read_mp3gain_tags(path, opt.use_id3)
+        info = None
+        with _file_errors(path, failed):
+            info, _file_tags = read_mp3gain_tags(path, opt.use_id3)
         if info is None:
             continue
 
@@ -1336,42 +1347,47 @@ def main(argv):
     if not opt.files:
         _err_usage()
 
+    failed = []
+    rc = _run_files(opt, failed)
+    return 1 if failed else rc
+
+
+def _run_files(opt, failed):
+    """Run the selected branch over the files. failed collects files that raised an error."""
     rc = 0
 
     # checkTagOnly / deleteTag do not pre-read tags.
     if opt.check_tag_only:
-        return _run_check_tag_only(opt)
+        return _run_check_tag_only(opt, failed)
 
     if opt.delete_tag:
         for path in opt.files:
-            rc = _run_delete_tag(opt, path) or rc
+            with _file_errors(path, failed):
+                rc = _run_delete_tag(opt, path) or rc
         return rc
 
     # Other paths (undo / direct gain / analysis): pre-read all tags + recalc (D-2).
-    tags = _read_all_tags(opt)
+    tags = _read_all_tags(opt, failed)
+    if not tags:
+        return rc
     album_recalc = _compute_recalc(opt, tags)
 
     # Execution branch priority.
     if opt.undo_changes:
-        for path in opt.files:
-            info, file_tags = tags[path]
-            rc = _run_undo(opt, path, info, file_tags) or rc
-        return rc
+        run_one = _run_undo
+    elif opt.direct_single_channel_gain:
+        run_one = _run_direct_single
+    elif opt.direct_gain:
+        run_one = _run_direct
+    else:
+        # Analysis path (-r/-a/-e/-x/suggestions/apply/clip) -- C-1/C-2/C-3 + D-2 skip.
+        return _run_analysis(opt, tags, album_recalc, failed)
 
-    if opt.direct_single_channel_gain:
-        for path in opt.files:
-            info, file_tags = tags[path]
-            rc = _run_direct_single(opt, path, info, file_tags) or rc
-        return rc
-
-    if opt.direct_gain:
-        for path in opt.files:
-            info, file_tags = tags[path]
-            rc = _run_direct(opt, path, info, file_tags) or rc
-        return rc
-
-    # Analysis path (-r/-a/-e/-x/suggestions/apply/clip) -- C-1/C-2/C-3 + D-2 skip.
-    return _run_analysis(opt, tags, album_recalc)
+    for path in (p for p in opt.files if p in tags):
+        info, file_tags = tags[path]
+        with _file_errors(path, failed):
+            rc = run_one(opt, path, info, file_tags) or rc
+    return rc
 
 
 if __name__ == "__main__":

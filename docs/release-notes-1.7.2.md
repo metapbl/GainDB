@@ -2,12 +2,20 @@
 
 Analyze and even out MP3 loudness without re-encoding, from the command line or a GUI. Refactored into Python from the mp3gain source (LGPL-2.1-or-later).
 
-macOS users can now build GainDB as an app with one command. Nothing changes on Windows, and analysis numbers, tag formats and CLI output are the same as in 1.7.1.
+macOS users can now build GainDB as an app with one command. This version also fixes a bug that applied Album Gain twice, and several problems with damaged or unreadable files. For intact files, analysis numbers, tag formats and CLI output are the same as in 1.7.1.
 
 ### New
 - macOS: one command installs what is missing (Apple's Command Line Tools, Python, ffmpeg), builds `GainDB.app` on your own Mac, puts it in the Applications folder and opens it. Run it again to update; your settings are kept. It needs macOS 15 or later, on Apple Silicon or Intel. On Apple Silicon, install [Homebrew](https://brew.sh) first. See [Installation](https://github.com/metapbl/GainDB/blob/main/README.md#installation).
 
 ### Fixed
+- Album Gain applied the change again when it was pressed twice after Album Analysis, or pressed after Track Gain. The list still showed the target volume, so the wrong volume was easy to miss. If this happened to your files, select them and use Undo: it restores the original volume.
+- Analyzing a badly damaged MP3 could hang forever and ignore Cancel.
+- Changing gain now writes a temporary file and then replaces the original, so a power failure or an unplugged drive no longer destroys the MP3. A file that another program holds open may now be refused with an error; it stays unchanged. On macOS and Linux the replaced file gets a new creation date, and macOS Finder tags are lost.
+- Data that only looks like MP3 audio, for example in a damaged part of a file, is no longer read or changed as audio. This matches mp3gain.
+- The target volume can no longer be changed while a task is running, which left values for the old target in the list.
+- CLI: a missing, read-only or unsuitable file no longer stops the whole run. The error is printed, the other files are processed, and the exit code is 1.
+- CLI: memory use no longer grows with the length of the file (about 50 MB instead of 1 GB for a 10-minute file).
+- CLI: files whose names start with `-` can be analyzed, and `-s i` no longer overwrites an existing `.TMP` file. `-T` is still accepted but now writes the same way as `-t`.
 - macOS: the system shortcut Shift+Cmd+/ now opens the Help menu. F1 opens the help window, as before.
 
 ### Verification

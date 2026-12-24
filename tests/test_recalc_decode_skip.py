@@ -2,16 +2,16 @@
 # SPDX-FileCopyrightText: 2026 META PUBLIC
 """D-2 recalc 디코딩 스킵 통합 테스트 (in-process).
 
-이 파일은 decode_pcm 호출 "횟수"를 측정해야 하므로, 다른 통합 테스트와 달리
+이 파일은 analyze_album_file 호출 "횟수"를 측정해야 하므로, 다른 통합 테스트와 달리
 CLI 를 subprocess 가 아닌 in-process(gaindb_cli.main 직접 호출)로 돌리고
-gaindb_cli.decode_pcm 을 가로챈다(subprocess 로는 monkeypatch 불가).
+gaindb_cli.analyze_album_file 을 가로챈다(subprocess 로는 monkeypatch 불가).
 
 fixture 불간섭(9항)은 BaseGainTest 의 tempfile 사본 + FixtureGuard 로 지킨다.
 run_cli(subprocess) 대신 _run_inproc 를 쓴다.
 
 검증(mp3gain 과 동일한 동작):
 - recalc 비트마스크(FULL/AMP/MIN_MAX)의 결과인 디코딩 스킵 — 디코더 예외
-  (2.1)의 직접적 귀결. 태그 완비 파일 재분석은 decode_pcm 을 부르지 않는다.
+  (2.1)의 직접적 귀결. 태그 완비 파일 재분석은 analyze_album_file 을 부르지 않는다.
 - -s u(force_update): dirty 만 강제, have_* 유지 → recalc==0 → decode 스킵.
 - -s r(force_recalc): have_* 끄고 재계산(undo 보존) → decode 호출.
 - update file tags: 순수 분석 경로에서 dirty 곡의 태그 기록.
@@ -29,29 +29,29 @@ from tests._support import BaseGainTest
 
 
 class _DecodeCounter:
-    """gaindb_cli.decode_pcm 을 가로채 호출 횟수를 센다."""
+    """gaindb_cli.analyze_album_file 을 가로채 호출 횟수를 센다."""
 
     def __init__(self):
         self.count = 0
         self._orig = None
 
     def __enter__(self):
-        self._orig = gaindb_cli.decode_pcm
+        self._orig = gaindb_cli.analyze_album_file
 
         def counting(path):
             self.count += 1
             return self._orig(path)
 
-        gaindb_cli.decode_pcm = counting
+        gaindb_cli.analyze_album_file = counting
         return self
 
     def __exit__(self, *exc):
-        gaindb_cli.decode_pcm = self._orig
+        gaindb_cli.analyze_album_file = self._orig
         return False
 
 
 class RecalcDecodeSkipTest(BaseGainTest):
-    """in-process CLI 호출 + decode_pcm 카운트. (subprocess 미사용)"""
+    """in-process CLI 호출 + analyze_album_file 카운트. (subprocess 미사용)"""
 
     def _run_inproc(self, args):
         """gaindb_cli.main(["gaindb_cli.py", *args]) 를 in-process 호출.
@@ -85,7 +85,7 @@ class RecalcDecodeSkipTest(BaseGainTest):
                         and info1.have_min_max_gain,
                         "first analysis must fill track tags")
 
-        # 2차 재분석: recalc==0 → decode_pcm 미호출.
+        # 2차 재분석: recalc==0 → analyze_album_file 미호출.
         with _DecodeCounter() as dc2:
             rc, _o, _e = self._run_inproc([f])
         self.assertEqual(rc, 0)

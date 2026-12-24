@@ -598,3 +598,56 @@ class AlbumGainZeroStepTest(WindowTestBase):
             self.win._on_album_gain()
         paths = sorted(p for g in worker.call_args.args[0].values() for p in g)
         self.assertEqual(paths, ["a.mp3", "b.mp3"])
+
+
+class StaleValueTest(WindowTestBase, BaseGainTest):
+    """작업 뒤 옛 분석값을 다시 쓰거나 작업 중 목표가 바뀌지 않는다."""
+
+    def setUp(self) -> None:
+        BaseGainTest.setUp(self)
+        WindowTestBase.setUp(self)
+        self.paths = [self.copy_fixture("test_stereo_44k.mp3"), self.copy_fixture("test_24k.mp3")]
+        self.win.model.clear()
+        self.win._add_from(self.paths)
+        self._wait()
+        self.win.spin_target.setValue(80.0)
+
+    def _wait(self):
+        import time
+        end = time.monotonic() + 60
+        while self.win._worker is not None and time.monotonic() < end:
+            self.app.processEvents()
+            time.sleep(0.005)
+        self.assertIsNone(self.win._worker)
+
+    def _undo(self):
+        from gaindb.tag import read_mp3gain_tags
+        return [read_mp3gain_tags(p)[0].undo_left for p in self.paths]
+
+    def test_album_gain_twice_changes_volume_once(self):
+        self.win._on_album_analyze()
+        self._wait()
+        self.win._on_album_gain()
+        self._wait()
+        once = self._undo()
+        self.assertNotIn(0, once)
+        self.win._on_album_gain()
+        self._wait()
+        self.assertEqual(self._undo(), once)
+
+    def test_album_gain_after_track_gain_uses_new_volume(self):
+        self.win._on_album_analyze()
+        self._wait()
+        self.win._on_gain()
+        self._wait()
+        once = self._undo()
+        self.win._on_album_gain()
+        self._wait()
+        for before, after in zip(once, self._undo()):
+            self.assertLessEqual(abs(after - before), 1)
+
+    def test_target_locked_while_busy(self):
+        self.win._on_analyze()
+        self.assertFalse(self.win.spin_target.isEnabled())
+        self._wait()
+        self.assertTrue(self.win.spin_target.isEnabled())

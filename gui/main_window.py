@@ -1464,6 +1464,7 @@ class MainWindow(QMainWindow):
         self.act_max_noclip_each.setEnabled(has_rows and not busy)
         self.act_max_noclip_album.setEnabled(has_rows and not busy)
         self.act_clear.setEnabled(has_rows and not busy)
+        self.spin_target.setEnabled(not busy)  # 작업은 시작할 때의 목표로 계산한다
         self._update_selection_actions()
 
         if busy:
@@ -2283,6 +2284,8 @@ class MainWindow(QMainWindow):
         self.progress.setValue(0)
         self._current_name = ""
         self._current_fraction = 0.0
+        # 파일의 음량이 바뀌어 앨범 씨앗은 옛 값이다. 다시 쓰면 게인이 두 번 적용된다.
+        self._invalidate_album_seeds()
         self._update_action_states()
         applied = self._applied_count
         analyzed_only = self._analyzed_count
@@ -2406,7 +2409,7 @@ class MainWindow(QMainWindow):
         if w is not None:
             w.request_cancel()
             if self._worker_kind in _FILE_WRITING_KINDS:
-                # 제자리 수정 중 강제 종료하면 파일이 손상되므로 끝까지 기다린다.
+                # 태그 쓰기 중 강제 종료하면 파일이 손상되므로 끝까지 기다린다.
                 w.wait()
             elif not w.wait(10000):
                 w.terminate()

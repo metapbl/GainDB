@@ -31,7 +31,7 @@ Status: approved (2026-12-24) | 수준: 기본 | 갱신: 2026-12-24
 
 ## 4. 외부 입력 규칙
 - MP3 파일은 깨졌거나 악의적일 수 있다고 본다. 파싱 실패는 그 파일만 오류로 끝낸다. [AI]
-- 태그 재기록은 임시 파일에 쓴 뒤 `os.replace`로 교체한다 (`gaindb/id3.py`). 게인 적용은 mp3gain처럼 제자리 수정이고, 취소 후 무결성은 수동 회귀로 확인한다 (PRD §6). [X]
+- 게인 적용과 ID3v2 태그 쓰기는 같은 폴더의 임시 파일에 쓴 뒤 교체한다 (`gaindb/writer.py`의 `replace_contents`, D146). APE 태그는 파일 끝만 제자리에서 고친다. 취소 후 무결성은 수동 회귀로 확인한다 (PRD §6). [X]
 - 외부 프로그램은 인자 배열로 실행하고 `shell=True`나 문자열 이어 붙이기를 쓰지 않는다 (`gaindb/decode.py`, `gui/main_window.py`). [X]
 - macOS 빌드 스크립트: 모두 HTTPS로 받는다. 직접 받는 설치 파일과 프로그램은 서명(python.org)이나 고정한 SHA-256(evermeet.cx)이 맞을 때만 설치한다. 함수로 감싸 끝까지 받은 뒤에만 실행되게 한다. 관리자 권한은 Python 설치와 `/usr/local/bin`에 넣을 때만 쓴다. GainDB 소스는 GitHub, Homebrew와 PyPI 패키지는 각 도구의 확인에 맡긴다. [AI] (D143)
 - ffmpeg·ffprobe의 실패·빈 출력은 DecodeError로 그 파일만 실패시킨다 (`gaindb/decode.py`). [X] (PRD F6)

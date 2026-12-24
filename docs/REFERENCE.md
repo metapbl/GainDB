@@ -88,6 +88,9 @@
 | T32 | macOS에서 도움말 단축키를 Cmd+?로 바꿨더니 눌러도 아무 일이 없음(사용자 확인). offscreen 테스트는 통과 | Shift+Cmd+/는 시스템 단축키 "도움말 메뉴 보기"라 앱보다 먼저 처리되고, Qt는 Help 메뉴를 `NSApp.helpMenu`로 알리지 않음 | 앱 단축키로 받지 말고 메뉴를 시스템에 알린다(`register_macos_help_menu`, D137). 시스템 단축키와 겹치는 키는 실제 macOS에서 눌러 확인한다 | macOS 13, 2026-12-23 |
 | T33 | GitHub macos-26-intel 실행기에서 GainDB 창이 8~10분 뒤에 뜸. 종료 요청에도 답하지 않아 멈춘 것처럼 보임 | 앱의 첫 창에서 Qt가 macOS 아이콘 서비스(IconServices)를 부르는데 답이 늦음. GainDB 설치 전의 작은 프로그램도 45초 걸린 적이 있어 실행기 문제로 봄(다른 실행기는 0초). 사용자의 macOS 26 가상 머신에서는 창이 뜸(걸린 시간은 모름) | 창이 뜰 때까지 기다리고, 늦으면 `sample`로 멈춘 위치를 남긴다(`macos-build.yml`). 실행기 결과만으로 앱 고장이라고 판단하지 않는다 | run 51462316005·51467498230·51469134304, 2026-12-24 |
 | T34 | macOS 빌드 시험의 ffmpeg 다운로드가 HTTP 429로 막힘 | evermeet.cx가 같은 주소의 반복 다운로드를 제한함 | 시험은 받은 zip을 GitHub 캐시에 두고 다시 쓴다. 스크립트는 `--retry`로 기다린다 | run 51392224417·51458308001, 2026-12-24 |
+| T35 | Album Gain을 두 번 누르거나 Track Gain 뒤에 누르면 게인이 두 번 적용됨 | 앨범 씨앗(`_album_raws`)을 목록이 바뀔 때만 비우고 게인 적용 뒤에는 비우지 않음. 테스트는 워커만 봐서 놓침 | 파일의 음량을 바꾸는 모든 완료 슬롯에서 씨앗을 비운다. 창에서 버튼을 두 번 누르는 테스트를 둔다 | `StaleValueTest`, 2026-12-24 |
+| T36 | 손상된 MP3를 분석하면 영원히 멈추고 취소도 안 됨 | ffmpeg stderr를 파이프로 받고 끝난 뒤에만 읽음. Windows 파이프는 몇 KB면 가득 차 서로 기다림 | stderr는 임시 파일로 받는다 | `test_many_decoder_errors_do_not_hang`, 2026-12-24 |
+| T37 | Windows에서 `os.replace`로 파일을 바꾸면 만든 날짜가 새로 바뀜 | 새 파일이 옛 파일의 자리를 차지함 | `ReplaceFileW`를 쓴다(D146) | `test_creation_time_kept_on_windows`, 2026-12-24 |
 
 ## R§5 환경·도구
 - 개발 PC: Windows 11, PowerShell 7, Python 3.15 (`py` launcher; `python`은 스토어 별칭). `.venv`는 재생성 필요(D046).

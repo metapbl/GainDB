@@ -12,8 +12,7 @@ mp3gain 과 동일한 순서로 노출한다:
 
 헤더 문자열은 mp3gain 과 동일한 영문 표기 그대로 둔다. 다국어화는 GUI 계층의
 tr() 책임이며 후속 작업이다(CLAUDE.md 8단계 합의). 정렬·표시 배선은 model 의
-_display_text/_sort_value 가 담당하므로 sort_key 필드는 현재 쓰이지 않으나,
-ColumnDef 시그니처 유지를 위해 채워 둔다.
+_display_text/_sort_value 가 담당한다.
 
 default_width: 컬럼 초기폭(px). 최초 실행(저장된 폭 없음)과 "Reset Column
 Widths"에서 이 값으로 되돌린다. 전 컬럼이 Interactive(사용자 드래그로 개별
@@ -54,18 +53,11 @@ class ColumnDef:
     header        : 헤더 표기(영문, tr 은 후속).
     align         : 셀 정렬 플래그(Qt.AlignmentFlag).
     default_width : 초기폭(px). 숫자 컬럼은 두 줄 머리글 긴 줄+30, 값 폭, 이 값 중 큰 값.
-    sort_key      : FileRow 를 받아 정렬용 값을 돌려주는 함수(현재 미사용, 준비만).
     """
     index: Col
     header: str
     align: Qt.AlignmentFlag
     default_width: int
-    sort_key: Callable[[object], object]
-
-
-# 정렬키 헬퍼(현재 미사용): 미분석/None 은 뒤로 가도록 보수적 기본값.
-def _num_or_min(value):
-    return value if value is not None else float("-inf")
 
 
 _RIGHT = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
@@ -74,24 +66,15 @@ _CENTER = Qt.AlignmentFlag.AlignCenter
 
 
 COLUMNS: tuple[ColumnDef, ...] = (
-    ColumnDef(Col.NAME, QT_TRANSLATE_NOOP("FileTableModel", "Path\\File"), _LEFT, 300,
-              lambda row: str(getattr(row, "path", "")).lower()),
-    ColumnDef(Col.VOLUME, QT_TRANSLATE_NOOP("FileTableModel", "Volume"), _RIGHT, 0,
-              lambda row: _num_or_min(None)),
-    ColumnDef(Col.TRACK_GAIN, QT_TRANSLATE_NOOP("FileTableModel", "Track Gain"), _RIGHT, 0,
-              lambda row: _num_or_min(None)),
-    ColumnDef(Col.CLIP, QT_TRANSLATE_NOOP("FileTableModel", "clipping"), _CENTER, 0,
-              lambda row: ""),
-    ColumnDef(Col.MAX_NOCLIP, QT_TRANSLATE_NOOP("FileTableModel", "Max Noclip Gain"), _RIGHT, 0,
-              lambda row: _num_or_min(None)),
-    ColumnDef(Col.ALBUM_VOLUME, QT_TRANSLATE_NOOP("FileTableModel", "Album Volume"), _RIGHT, 0,
-              lambda row: _num_or_min(None)),
-    ColumnDef(Col.ALBUM_GAIN, QT_TRANSLATE_NOOP("FileTableModel", "Album Gain"), _RIGHT, 0,
-              lambda row: _num_or_min(None)),
-    ColumnDef(Col.ALBUM_CLIP, QT_TRANSLATE_NOOP("FileTableModel", "clip(Album)"), _CENTER, 0,
-              lambda row: ""),
-    ColumnDef(Col.MAX_AMP, QT_TRANSLATE_NOOP("FileTableModel", "Curr Max Amp"), _RIGHT, 0,
-              lambda row: _num_or_min(None)),
+    ColumnDef(Col.NAME, QT_TRANSLATE_NOOP("FileTableModel", "Path\\File"), _LEFT, 300),
+    ColumnDef(Col.VOLUME, QT_TRANSLATE_NOOP("FileTableModel", "Volume"), _RIGHT, 0),
+    ColumnDef(Col.TRACK_GAIN, QT_TRANSLATE_NOOP("FileTableModel", "Track Gain"), _RIGHT, 0),
+    ColumnDef(Col.CLIP, QT_TRANSLATE_NOOP("FileTableModel", "clipping"), _CENTER, 0),
+    ColumnDef(Col.MAX_NOCLIP, QT_TRANSLATE_NOOP("FileTableModel", "Max Noclip Gain"), _RIGHT, 0),
+    ColumnDef(Col.ALBUM_VOLUME, QT_TRANSLATE_NOOP("FileTableModel", "Album Volume"), _RIGHT, 0),
+    ColumnDef(Col.ALBUM_GAIN, QT_TRANSLATE_NOOP("FileTableModel", "Album Gain"), _RIGHT, 0),
+    ColumnDef(Col.ALBUM_CLIP, QT_TRANSLATE_NOOP("FileTableModel", "clip(Album)"), _CENTER, 0),
+    ColumnDef(Col.MAX_AMP, QT_TRANSLATE_NOOP("FileTableModel", "Curr Max Amp"), _RIGHT, 0),
 )
 
 COLUMN_COUNT = len(COLUMNS)

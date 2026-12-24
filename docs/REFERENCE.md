@@ -92,6 +92,7 @@
 | T36 | 손상된 MP3를 분석하면 영원히 멈추고 취소도 안 됨 | ffmpeg stderr를 파이프로 받고 끝난 뒤에만 읽음. Windows 파이프는 몇 KB면 가득 차 서로 기다림 | stderr는 임시 파일로 받는다 | `test_many_decoder_errors_do_not_hang`, 2026-12-24 |
 | T37 | Windows에서 `os.replace`로 파일을 바꾸면 만든 날짜가 새로 바뀜 | 새 파일이 옛 파일의 자리를 차지함 | `ReplaceFileW`를 쓴다(D146) | `test_creation_time_kept_on_windows`, 2026-12-24 |
 | T38 | 목표를 바꿔 Track Gain을 두 번 하면 태그 MP3GAIN_MINMAX가 틀림 | `shift_after_apply`가 옛 min/max를 그대로 넘겨 다음 적용의 씨앗이 됨 (T23·T35와 같은 종류) | 적용 뒤 min/max를 비우고 다음 적용 때 `scan_gain`으로 읽는다 | `test_minmax_tag_right_after_second_track_gain`, 2026-12-24 |
+| T39 | 1.7.2에서 오디오 앞에 쓰레기 데이터(둘째 ID3v2 태그의 그림 등)가 있으면 게인이 거의 적용되지 않는데 성공으로 나옴 | 첫 프레임과 형식이 다른 헤더를 버리는 규칙(T35와 같은 때 넣음)이 가짜 첫 헤더를 기준으로 삼음. 테스트는 쓰레기가 뒤나 가운데 있는 경우만 봄 | 첫 프레임은 다음 헤더까지 확인한다(D148). 프레임 찾기를 바꾸면 쓰레기가 앞·가운데·뒤에 있는 경우를 모두 시험한다 | `test_junk_before_the_first_frame`, 2026-12-24 |
 
 ## R§5 환경·도구
 - 개발 PC: Windows 11, PowerShell 7, Python 3.15 (`py` launcher; `python`은 스토어 별칭). `.venv`는 재생성 필요(D046).

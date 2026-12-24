@@ -117,7 +117,7 @@ main() {
     say "Installing the libraries (a few minutes)"
     "$python" -m venv "$work/venv"
     # Pillow turns the PNG icon into a macOS icon during the build.
-    "$work/venv/bin/pip" install -q -r requirements.txt "pyinstaller==$PYINSTALLER_VERSION" pillow
+    "$work/venv/bin/pip" install --disable-pip-version-check -r requirements.txt "pyinstaller==$PYINSTALLER_VERSION" pillow
 
     say "Building GainDB.app"
     "$work/venv/bin/pyinstaller" --noconfirm --log-level WARN \

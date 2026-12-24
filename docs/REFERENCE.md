@@ -86,6 +86,8 @@
 | T30 | 도움말 창의 단축키 주제에 세로 스크롤이 생김(사용자 지적) | 최대화 옵션을 켜면 단축키가 3줄 늘어나는데 창 높이가 고정이었고, 옵션을 끈 상태로만 확인함 | 화면은 옵션을 모두 켠 상태로 확인한다. 창 높이는 가장 긴 주제에 맞춘다(`HelpWindow._fit_height`, D135) | v1.7.0 (2026-12-22) |
 | T31 | CI의 macOS 작업이 테스트 없이 실패·취소로 끝남(두 번) | GitHub가 macOS 실행기를 배정하지 못함(`The job was not acquired by Runner of type hosted`). 테스트 실패가 아님 | `gh run view <id>`의 ANNOTATIONS를 먼저 보고, 이 문구면 `gh run rerun <id> --failed`로 그 작업만 다시 실행한다 | CI run 51069381778, 51193171293 |
 | T32 | macOS에서 도움말 단축키를 Cmd+?로 바꿨더니 눌러도 아무 일이 없음(사용자 확인). offscreen 테스트는 통과 | Shift+Cmd+/는 시스템 단축키 "도움말 메뉴 보기"라 앱보다 먼저 처리되고, Qt는 Help 메뉴를 `NSApp.helpMenu`로 알리지 않음 | 앱 단축키로 받지 말고 메뉴를 시스템에 알린다(`register_macos_help_menu`, D137). 시스템 단축키와 겹치는 키는 실제 macOS에서 눌러 확인한다 | macOS 13, 2026-12-23 |
+| T33 | GitHub macos-26-intel 실행기에서 GainDB 창이 8~10분 뒤에 뜸. 종료 요청에도 답하지 않아 멈춘 것처럼 보임 | 앱의 첫 창에서 Qt가 macOS 아이콘 서비스(IconServices)를 부르는데 답이 늦음. GainDB 설치 전의 작은 프로그램도 45초 걸린 적이 있어 실행기 문제로 봄(다른 실행기는 0초). 실제 Mac에서도 그런지는 사용자 확인 대기 | 창이 뜰 때까지 기다리고, 늦으면 `sample`로 멈춘 위치를 남긴다(`macos-build.yml`). 실행기 결과만으로 앱 고장이라고 판단하지 않는다 | run 51462316005·51467498230·51469134304, 2026-12-24 |
+| T34 | macOS 빌드 시험의 ffmpeg 다운로드가 HTTP 429로 막힘 | evermeet.cx가 같은 주소의 반복 다운로드를 제한함 | 시험은 받은 zip을 GitHub 캐시에 두고 다시 쓴다. 스크립트는 `--retry`로 기다린다 | run 51392224417·51458308001, 2026-12-24 |
 
 ## R§5 환경·도구
 - 개발 PC: Windows 11, PowerShell 7, Python 3.15 (`py` launcher; `python`은 스토어 별칭). `.venv`는 재생성 필요(D046).

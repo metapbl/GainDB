@@ -24,6 +24,7 @@ Do this only for affected files: removing the tags also removes the information 
 
 ### Verification
 - CI on Windows, macOS and Ubuntu (Python 3.13). On macOS and Ubuntu the results are compared with the original mp3gain 1.6.2 CLI.
+- The macOS build command was tested on GitHub runners with macOS 15 and 26, on Apple Silicon and Intel: first install, update with settings kept, and stopping while the app is running. On the macOS 26 (Intel) runner the window took 6 to 8 minutes to appear, and earlier runs there failed because it did not appear within 10 minutes; the macOS icon service on that runner answered slowly. This version has not been tried on a real Mac.
 
 ### Download
 - `GainDB-1.7.3-windows.zip`: Windows build (onedir). Unzip and run `GainDB.exe`; keep the whole folder together. ffmpeg is not included, see [Installing ffmpeg](https://github.com/metapbl/GainDB/blob/main/README.md#installing-ffmpeg).

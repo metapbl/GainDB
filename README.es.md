@@ -66,7 +66,7 @@ Análisis de álbum de cuatro archivos de ejemplo: el volumen de cada archivo y 
 ## Requisitos
 
 - **ffmpeg y ffprobe** — necesarios para el análisis. No se incluyen; instálalos
-  tú mismo (ver abajo).
+  tú mismo (ver abajo). El comando de compilación para macOS los instala por ti.
 - **Para ejecutar desde el código fuente:** Python 3.13 o posterior. Los paquetes
   (numpy, PySide6) se instalan desde `requirements.txt`.
 
@@ -119,6 +119,28 @@ carpetas en orden y solo usa una carpeta si contiene ambos programas:
 [Releases](https://github.com/metapbl/GainDB/releases), descomprímelo y ejecuta
 `GainDB.exe` en la carpeta `GainDB`. No hace falta Python.
 
+**Aplicación para macOS:** no hay una aplicación ya compilada para descargar. Un solo
+comando compila `GainDB.app` en tu propio Mac. Antes de ejecutarlo:
+
+- Necesita macOS 15 o posterior, en Apple Silicon o Intel.
+- En Apple Silicon, instala antes [Homebrew](https://brew.sh); proporciona ffmpeg.
+- Si una ventana pide instalar las herramientas de línea de comandos de Apple, haz clic en Instalar.
+- Terminal puede pedir la contraseña de tu Mac. No se ve nada mientras la escribes.
+- Tarda varios minutos, más en un Mac lento, y puede pasar un rato sin mostrar nada.
+
+Pega esto en Terminal:
+
+```
+curl -fsSL https://raw.githubusercontent.com/metapbl/GainDB/main/tools/build_macos.sh | bash
+```
+
+Esto instala lo que falte (herramientas de línea de comandos de Apple, Python,
+ffmpeg), compila la última versión publicada, pone `GainDB.app` en la carpeta
+Aplicaciones y la abre. Para actualizar, cierra GainDB y ejecuta de nuevo el mismo
+comando; los ajustes se conservan. La aplicación no está firmada con un certificado
+de desarrollador de Apple y es solo para el Mac que la compiló. Puedes leer
+[el script](tools/build_macos.sh) antes de ejecutarlo.
+
 **Desde el código fuente, Windows (Símbolo del sistema):**
 
 ```
@@ -144,7 +166,7 @@ Los comandos siguientes necesitan que esté activo.
 
 ## Inicio rápido
 
-Ejecuta `GainDB.exe` o, desde el código fuente:
+Ejecuta `GainDB.exe` (Windows) o abre GainDB (macOS) o, desde el código fuente:
 
 ```
 python -m gui
@@ -250,9 +272,12 @@ estándar compartidos por implementaciones independientes. Consulta
   también compara los valores en dB, los pasos de ganancia y las etiquetas con
   mp3gain.
 - La GUI se comprueba en Windows y en un runner de macOS; la 1.7.1 también se
-  comprobó a mano en una máquina virtual con macOS 13 (Intel). Las versiones
-  compiladas son solo para Windows; en macOS y Linux, ejecútalo desde el código
-  fuente. La GUI no se ha probado en Linux.
+  comprobó a mano en una máquina virtual con macOS 13 (Intel). La GUI no
+  se ha probado en Linux.
+- Las versiones compiladas son solo para Windows. El comando de compilación para
+  macOS se prueba en runners de GitHub con macOS 15 y 26, en Apple Silicon e Intel,
+  y se comprobó a mano en una máquina virtual con macOS 26 (Intel). No se ha
+  probado en un Mac real.
 
 ## Ayuda y contribuciones
 

@@ -61,7 +61,7 @@ Gain dB는 설계상 **MP3 파일만** 다룹니다. 무손실 방식이 MP3의 
 ## 요구 사항
 
 - **ffmpeg와 ffprobe** — 분석에 필요합니다. 함께 배포하지 않으므로 직접
-  설치하세요(아래 참고).
+  설치하세요(아래 참고). macOS 빌드 명령을 쓰면 함께 설치됩니다.
 - **소스에서 실행할 때:** Python 3.13 이상. 패키지(numpy, PySide6)는
   `requirements.txt`로 설치합니다.
 
@@ -114,6 +114,27 @@ Gain dB는 먼저 PATH를 찾습니다. 거기 없으면 아래 폴더를 차례
 `GainDB-<버전>-windows.zip`을 받아 압축을 풀고 `GainDB` 폴더의 `GainDB.exe`를
 실행합니다. Python은 필요 없습니다.
 
+**macOS 앱:** 내려받을 수 있는 완성된 앱은 없습니다. 명령 하나로 자기 Mac에서
+`GainDB.app`을 만듭니다. 실행하기 전에 확인하세요.
+
+- macOS 15 이상이 필요합니다. Apple Silicon과 Intel 모두 됩니다.
+- Apple Silicon에서는 [Homebrew](https://brew.sh)를 먼저 설치하세요. ffmpeg를 받는 데 씁니다.
+- Apple 명령줄 도구를 설치하겠냐는 창이 뜨면 설치를 누르세요.
+- 터미널이 Mac 암호를 물을 수 있습니다. 입력하는 동안 화면에는 아무것도 보이지 않습니다.
+- 몇 분 걸리고 느린 Mac에서는 더 걸립니다. 한동안 아무 글도 나오지 않을 수 있습니다.
+
+터미널에 붙여넣으세요.
+
+```
+curl -fsSL https://raw.githubusercontent.com/metapbl/GainDB/main/tools/build_macos.sh | bash
+```
+
+없는 도구(Apple 명령줄 도구, Python, ffmpeg)를 설치하고, 최신 릴리스를 빌드해
+`GainDB.app`을 응용 프로그램 폴더에 넣고 엽니다. 갱신하려면 GainDB를 끄고 같은
+명령을 다시 실행하세요. 설정은 그대로 남습니다. 이 앱은 Apple 개발자 인증서로
+서명되지 않았고, 빌드한 그 Mac에서만 쓰기 위한 것입니다. 실행하기 전에
+[스크립트](tools/build_macos.sh)를 읽어 볼 수 있습니다.
+
 **소스에서, Windows (명령 프롬프트):**
 
 ```
@@ -139,7 +160,7 @@ pip install -r requirements.txt
 
 ## 빠른 시작
 
-`GainDB.exe`를 실행합니다. 소스에서는 다음 명령을 씁니다.
+Windows에서는 `GainDB.exe`를, macOS에서는 GainDB 앱을 실행합니다. 소스에서는 다음 명령을 씁니다.
 
 ```
 python -m gui
@@ -236,8 +257,10 @@ ReplayGain 사양을 따르며, 필터 계수는 여러 독립 구현이 공유�
 - push마다 Windows·macOS·Ubuntu에서 테스트를 돌립니다. macOS와 Ubuntu에서는
   dB 값·게인 단계·태그를 mp3gain과 대조합니다.
 - GUI는 Windows와 macOS 러너에서 확인하고, 1.7.1은 macOS 13(Intel) 가상
-  머신에서도 직접 확인했습니다. 릴리스 빌드는 Windows용뿐이고, macOS·Linux에서는
-  소스로 실행합니다. Linux GUI는 시험하지 않았습니다.
+  머신에서도 직접 확인했습니다. Linux GUI는 시험하지 않았습니다.
+- 릴리스 빌드는 Windows용뿐입니다. macOS 빌드 명령은 GitHub 러너의 macOS 15·26,
+  Apple Silicon·Intel에서 시험하고, macOS 26(Intel) 가상 머신에서 직접
+  확인했습니다. 실제 Mac에서는 시험하지 않았습니다.
 
 ## 도움말과 기여
 

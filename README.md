@@ -63,7 +63,7 @@ Album Analysis of four sample files, showing each file's volume and its Track an
 ## Requirements
 
 - **ffmpeg and ffprobe** — needed for analysis. They are not bundled; install
-  them yourself (see below).
+  them yourself (see below). The macOS build command installs them for you.
 - **To run from source:** Python 3.13 or newer. The packages (numpy,
   PySide6) are installed from `requirements.txt`.
 
@@ -116,6 +116,28 @@ these folders in order, using a folder only if it holds both programs:
 [Releases](https://github.com/metapbl/GainDB/releases), unzip it and run
 `GainDB.exe` in the `GainDB` folder. No Python is needed.
 
+**macOS app:** there is no ready-made app to download. One command builds
+`GainDB.app` on your own Mac. Before you run it:
+
+- It needs macOS 15 or later, on Apple Silicon or Intel.
+- On Apple Silicon, install [Homebrew](https://brew.sh) first; it provides ffmpeg.
+- If a window asks to install Apple's Command Line Tools, click Install.
+- Terminal may ask for your Mac password. Nothing shows while you type it.
+- It takes several minutes, longer on a slow Mac, and may print nothing for a while.
+
+Paste this into Terminal:
+
+```
+curl -fsSL https://raw.githubusercontent.com/metapbl/GainDB/main/tools/build_macos.sh | bash
+```
+
+This installs what is missing (Apple's Command Line Tools, Python, ffmpeg),
+builds the latest release, puts `GainDB.app` in the Applications folder and opens
+it. To update, quit GainDB and run the same command again; your settings are kept.
+The app is not signed with an Apple developer certificate and is meant only for
+the Mac that built it. You can read
+[the script](tools/build_macos.sh) before you run it.
+
 **From source, Windows (Command Prompt):**
 
 ```
@@ -141,7 +163,7 @@ packages into it. The commands below expect it to be active.
 
 ## Quick start
 
-Run `GainDB.exe`, or from source:
+Run `GainDB.exe` (Windows) or open GainDB (macOS), or from source:
 
 ```
 python -m gui
@@ -242,8 +264,10 @@ See [NOTICE](NOTICE) for details.
 - Every push runs the test suite on Windows, macOS and Ubuntu. On macOS and
   Ubuntu it also compares dB values, gain steps and tags with mp3gain.
 - The GUI is checked on Windows and on a macOS runner; 1.7.1 was also checked
-  by hand in a macOS 13 (Intel) virtual machine. Release builds are for Windows
-  only; on macOS and Linux, run from source. The GUI has not been tried on Linux.
+  by hand in a macOS 13 (Intel) virtual machine. The GUI has not been tried on Linux.
+- Release builds are for Windows only. The macOS build command is tested on GitHub
+  runners with macOS 15 and 26, on Apple Silicon and Intel, and was checked by hand
+  in a macOS 26 (Intel) virtual machine. It has not been tried on a real Mac.
 
 ## Help and contributing
 

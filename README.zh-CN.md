@@ -60,6 +60,7 @@ Gain dB 按设计**只处理 MP3 文件**：无损方法依赖 MP3 的 `global_g
 ## 系统要求
 
 - **ffmpeg 和 ffprobe** — 分析时需要。软件不附带它们，请自行安装（见下文）。
+  macOS 构建命令会自动安装它们。
 - **从源代码运行时：** Python 3.13 或更高版本。依赖包（numpy、PySide6）
   通过 `requirements.txt` 安装。
 
@@ -112,6 +113,26 @@ Gain dB 先在 PATH 中查找。如果找不到，再按顺序检查下列文件
 下载 `GainDB-<版本>-windows.zip`，解压后运行 `GainDB` 文件夹中的 `GainDB.exe`。
 不需要 Python。
 
+**macOS 应用：** 没有可直接下载的成品应用。用一条命令即可在自己的 Mac 上构建
+`GainDB.app`。运行之前请注意：
+
+- 需要 macOS 15 或更高版本，支持 Apple Silicon 和 Intel。
+- 在 Apple Silicon 上，请先安装 [Homebrew](https://brew.sh)，它用来提供 ffmpeg。
+- 如果弹出窗口询问是否安装 Apple 命令行工具，请点击“安装”。
+- 终端可能会要求输入 Mac 密码。输入时屏幕上不会显示任何内容。
+- 需要几分钟，较慢的 Mac 需要更久，期间可能有一段时间没有任何输出。
+
+将以下命令粘贴到终端：
+
+```
+curl -fsSL https://raw.githubusercontent.com/metapbl/GainDB/main/tools/build_macos.sh | bash
+```
+
+该命令会安装缺少的工具（Apple 命令行工具、Python、ffmpeg），构建最新发布版本，
+把 `GainDB.app` 放入“应用程序”文件夹并打开。要更新时，请退出 GainDB 并再次运行
+同一条命令，设置会保留。该应用没有使用 Apple 开发者证书签名，只供构建它的那台 Mac
+使用。运行之前可以先阅读[脚本](tools/build_macos.sh)。
+
 **从源代码，Windows（命令提示符）：**
 
 ```
@@ -137,7 +158,7 @@ pip install -r requirements.txt
 
 ## 快速上手
 
-运行 `GainDB.exe`，或从源代码运行：
+运行 `GainDB.exe`（Windows）或打开 GainDB（macOS），或从源代码运行：
 
 ```
 python -m gui
@@ -227,8 +248,10 @@ C 源代码，后者以 GNU LGPL v2.1 或更高版本授权，Gain dB 整体也�
 - 每次 push 都会在 Windows、macOS 和 Ubuntu 上运行测试。在 macOS 和 Ubuntu 上
   还会将 dB 值、增益步数和标签与 mp3gain 对比。
 - GUI 在 Windows 和 macOS 运行器上检查；1.7.1 还在 macOS 13（Intel）
-  虚拟机中手动检查过。发布版本只提供 Windows 版；在 macOS 和 Linux 上请从源代码
-  运行。GUI 尚未在 Linux 上试过。
+  虚拟机中手动检查过。GUI 尚未在 Linux 上试过。
+- 发布版本只提供 Windows 版。macOS 构建命令在 GitHub 运行器的 macOS 15 和 26
+  （Apple Silicon 和 Intel）上测试，并在 macOS 26（Intel）虚拟机中手动检查过。
+  尚未在真实的 Mac 上试过。
 
 ## 帮助与贡献
 

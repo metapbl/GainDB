@@ -69,6 +69,7 @@ main() {
 
     if ! xcode-select -p >/dev/null 2>&1; then
         say "Installing Apple's Command Line Tools: click Install in the window that opens"
+        echo "If you closed that window, press Ctrl+C and run this again."
         xcode-select --install || true
         until xcode-select -p >/dev/null 2>&1; do sleep 10; done
     fi

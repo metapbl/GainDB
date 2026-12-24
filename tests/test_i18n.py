@@ -4,10 +4,11 @@
 
 from __future__ import annotations
 
-import os
 import re
 import unittest
 from unittest import mock
+
+from tests._support import gui_app
 
 ALL = ("en", "ko", "zh_CN", "ja", "es", "ru")
 
@@ -51,13 +52,11 @@ class ResolveLanguageTest(unittest.TestCase):
 
 class LanguageMenuTest(unittest.TestCase):
     def test_menu_lists_native_names_in_every_language(self):
-        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
         from PySide6.QtCore import QSettings
-        from PySide6.QtWidgets import QApplication
         import gui.i18n as i18n
         import gui.main_window as mw
         from gui.i18n import LANGUAGES, install_translator, save_language
-        app = QApplication.instance() or QApplication([])
+        app = gui_app()
         self.addCleanup(install_translator, app, "en")
         self.addCleanup(lambda: QSettings("GaindBTest", "GaindBTest").clear())
         for lang in LANGUAGES:
@@ -80,12 +79,10 @@ class LanguageMenuTest(unittest.TestCase):
 class LayoutPerLanguageTest(unittest.TestCase):
     def test_default_size_has_no_horizontal_scroll_in_every_language(self):
         """D086: 번역된 머리글로 폭을 잡아도 첫 창에 가로 스크롤이 없다(D069)."""
-        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
         from PySide6.QtCore import QSettings
-        from PySide6.QtWidgets import QApplication
         import gui.main_window as mw
         from gui.i18n import LANGUAGES, install_translator
-        app = QApplication.instance() or QApplication([])
+        app = gui_app()
         self.addCleanup(install_translator, app, "en")
         self.addCleanup(lambda: QSettings("GaindBTest", "GaindBTest").clear())
         for lang in LANGUAGES:
@@ -112,13 +109,11 @@ class LanguageBehaviourTest(unittest.TestCase):
     """F9 인수 기준 1·3·7. 사용자 QSettings 대신 GaindBTest 를 쓴다."""
 
     def setUp(self) -> None:
-        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
         from PySide6.QtCore import QSettings
-        from PySide6.QtWidgets import QApplication
         import gui.i18n as i18n
         import gui.main_window as mw
         self.mw, self.i18n = mw, i18n
-        self.app = QApplication.instance() or QApplication([])
+        self.app = gui_app()
         for p in (mock.patch.object(mw, "_SETTINGS_ORG", "GaindBTest"),
                   mock.patch.object(mw, "_SETTINGS_APP", "GaindBTest"),
                   mock.patch.object(i18n, "_SETTINGS_ORG", "GaindBTest"),

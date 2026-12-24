@@ -133,6 +133,8 @@ def _render(out_dir: Path, album: Path) -> dict:
 def main() -> int:
     report = render(Path(sys.argv[1]))
     print(json.dumps(report, ensure_ascii=False), flush=True)
+    from gui import theme
+    theme._icon_dir.remove()  # os._exit 는 atexit 정리를 건너뛴다
     os._exit(0)  # Qt 워커 스레드 정리를 기다리지 않는다 (임시 폴더·드라이브는 render 가 정리)
 
 

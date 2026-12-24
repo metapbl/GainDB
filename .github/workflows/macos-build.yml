@@ -20,7 +20,7 @@ jobs:
       matrix:
         os: [macos-15, macos-15-intel, macos-26, macos-26-intel]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
@@ -90,6 +90,34 @@ jobs:
             screencapture -x "$GITHUB_WORKSPACE/capture/$1.png"
           }
           EOS
+
+      # evermeet.cx 는 반복 다운로드를 429 로 막는다. 한 번 받은 zip 을 보관해 두고, 스크립트의
+      # curl 이 그 파일을 쓰게 한다. SHA-256 확인은 스크립트가 그대로 한다.
+      - uses: actions/cache/restore@v4
+        if: ${{ endsWith(matrix.os, '-intel') }}
+        with:
+          path: ffmpeg-zips
+          key: evermeet-ffmpeg-9.1
+
+      - name: Reuse downloaded ffmpeg files (Intel)
+        if: ${{ endsWith(matrix.os, '-intel') }}
+        run: |
+          ls -l ffmpeg-zips 2>/dev/null || mkdir ffmpeg-zips
+          mkdir "$RUNNER_TEMP/curl"
+          cat > "$RUNNER_TEMP/curl/curl" <<'EOS'
+          #!/bin/bash
+          url=${!#}
+          case $url in https://evermeet.cx/*) ;; *) exec /usr/bin/curl "$@" ;; esac
+          kept=$GITHUB_WORKSPACE/ffmpeg-zips/${url##*/}
+          if [ ! -e "$kept" ]; then
+            /usr/bin/curl -fL --retry 10 --retry-max-time 1200 -o "$kept.part" "$url" || exit
+            mv "$kept.part" "$kept"
+          fi
+          while [ "$1" != -o ]; do shift; done
+          cp "$kept" "$2"
+          EOS
+          chmod +x "$RUNNER_TEMP/curl/curl"
+          echo "PATH=$RUNNER_TEMP/curl:$PATH" >> "$GITHUB_ENV"
 
       - name: Stops on macOS 14
         run: |
@@ -165,6 +193,12 @@ jobs:
           . "$RUNNER_TEMP/ready.sh"
           wait_ready second-ja
           test "$(defaults read com.gaindb.GaindB i18n.language)" = ja
+
+      - uses: actions/cache/save@v4
+        if: ${{ always() && endsWith(matrix.os, '-intel') && hashFiles('ffmpeg-zips/ffprobe-9.1.zip') != '' }}
+        with:
+          path: ffmpeg-zips
+          key: evermeet-ffmpeg-9.1
 
       - name: Upload captures
         if: always()

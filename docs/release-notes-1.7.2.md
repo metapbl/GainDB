@@ -1,5 +1,7 @@
 ## Gain dB 1.7.2
 
+> **Please use [1.7.3](https://github.com/metapbl/GainDB/releases/tag/v1.7.3) instead.** In some MP3 files, 1.7.2 does not apply the gain although it reports success. Do not use Undo on such files; the 1.7.3 notes explain how to find and repair them.
+
 Analyze and even out MP3 loudness without re-encoding, from the command line or a GUI. Refactored into Python from the mp3gain source (LGPL-2.1-or-later).
 
 macOS users can now build GainDB as an app with one command. This version also fixes a bug that applied Album Gain twice, and several problems with damaged or unreadable files. For intact files, analysis numbers, tag formats and CLI output are the same as in 1.7.1.

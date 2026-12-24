@@ -35,6 +35,8 @@ jobs:
       # evermeet.cx 는 반복 다운로드를 막는다 (T34). macos-build.yml 과 같은 캐시를 쓴다.
       - uses: actions/cache@v4
         if: runner.os == 'macOS'
+        env:
+          PATH: /usr/bin:/bin:/usr/sbin:/sbin  # zstd 가 보이면 압축 방식이 달라져 그 캐시를 찾지 못한다
         with:
           path: ffmpeg-zips
           key: evermeet-ffmpeg-9.1
@@ -48,7 +50,7 @@ jobs:
           cd ffmpeg-zips
           for tool in ffmpeg ffprobe; do
             zip="$tool-$FFMPEG_VERSION.zip"
-            [ -e "$zip" ] || curl -fL --retry 6 --retry-max-time 300 -o "$zip" "https://evermeet.cx/ffmpeg/$zip"
+            [ -e "$zip" ] || curl -fL --retry 10 --retry-max-time 1200 -o "$zip" "https://evermeet.cx/ffmpeg/$zip"
           done
           echo "$FFMPEG_SHA256  ffmpeg-$FFMPEG_VERSION.zip" | shasum -a 256 -c -
           echo "$FFPROBE_SHA256  ffprobe-$FFMPEG_VERSION.zip" | shasum -a 256 -c -

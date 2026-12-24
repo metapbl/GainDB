@@ -208,6 +208,7 @@ def shift_after_apply(result: dict, applied_steps: int) -> dict:
     진폭(peak·curr_max_amp)은 아는 행이면 상태와 관계없이 옮긴다(원본 AlterDb, D109).
     """
     updated = dict(result)
+    updated["min_gain"] = updated["max_gain"] = None  # 옛 값. 다음 적용 때 파일에서 다시 읽는다
 
     factor = 2.0 ** (applied_steps / 4.0)
     peak = result.get("peak")

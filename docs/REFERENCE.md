@@ -91,6 +91,7 @@
 | T35 | Album Gain을 두 번 누르거나 Track Gain 뒤에 누르면 게인이 두 번 적용됨 | 앨범 씨앗(`_album_raws`)을 목록이 바뀔 때만 비우고 게인 적용 뒤에는 비우지 않음. 테스트는 워커만 봐서 놓침 | 파일의 음량을 바꾸는 모든 완료 슬롯에서 씨앗을 비운다. 창에서 버튼을 두 번 누르는 테스트를 둔다 | `StaleValueTest`, 2026-12-24 |
 | T36 | 손상된 MP3를 분석하면 영원히 멈추고 취소도 안 됨 | ffmpeg stderr를 파이프로 받고 끝난 뒤에만 읽음. Windows 파이프는 몇 KB면 가득 차 서로 기다림 | stderr는 임시 파일로 받는다 | `test_many_decoder_errors_do_not_hang`, 2026-12-24 |
 | T37 | Windows에서 `os.replace`로 파일을 바꾸면 만든 날짜가 새로 바뀜 | 새 파일이 옛 파일의 자리를 차지함 | `ReplaceFileW`를 쓴다(D146) | `test_creation_time_kept_on_windows`, 2026-12-24 |
+| T38 | 목표를 바꿔 Track Gain을 두 번 하면 태그 MP3GAIN_MINMAX가 틀림 | `shift_after_apply`가 옛 min/max를 그대로 넘겨 다음 적용의 씨앗이 됨 (T23·T35와 같은 종류) | 적용 뒤 min/max를 비우고 다음 적용 때 `scan_gain`으로 읽는다 | `test_minmax_tag_right_after_second_track_gain`, 2026-12-24 |
 
 ## R§5 환경·도구
 - 개발 PC: Windows 11, PowerShell 7, Python 3.15 (`py` launcher; `python`은 스토어 별칭). `.venv`는 재생성 필요(D046).

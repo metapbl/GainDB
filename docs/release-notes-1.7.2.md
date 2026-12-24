@@ -12,6 +12,7 @@ macOS users can now build GainDB as an app with one command. This version also f
 - Analyzing a badly damaged MP3 could hang forever and ignore Cancel.
 - Changing gain now writes a temporary file and then replaces the original, so a power failure or an unplugged drive no longer destroys the MP3. A file that another program holds open may now be refused with an error; it stays unchanged. On macOS and Linux the replaced file gets a new creation date, and macOS Finder tags are lost.
 - Data that only looks like MP3 audio, for example in a damaged part of a file, is no longer read or changed as audio. This matches mp3gain.
+- Applying Track Gain twice with different targets stored wrong minimum and maximum gain values in the tag (`MP3GAIN_MINMAX`). The audio was not affected.
 - The target volume can no longer be changed while a task is running, which left values for the old target in the list.
 - CLI: a missing, read-only or unsuitable file no longer stops the whole run. The error is printed, the other files are processed, and the exit code is 1.
 - CLI: memory use no longer grows with the length of the file (about 50 MB instead of 1 GB for a 10-minute file).

@@ -651,3 +651,14 @@ class StaleValueTest(WindowTestBase, BaseGainTest):
         self.assertFalse(self.win.spin_target.isEnabled())
         self._wait()
         self.assertTrue(self.win.spin_target.isEnabled())
+
+    def test_minmax_tag_right_after_second_track_gain(self):
+        from gaindb.tag import read_mp3gain_tags
+        from gaindb.writer import scan_gain
+        for target in (85.0, 80.0):
+            self.win.spin_target.setValue(target)
+            self.win._on_gain()
+            self._wait()
+        for path in self.paths:
+            info = read_mp3gain_tags(path)[0]
+            self.assertEqual((info.min_gain, info.max_gain), scan_gain(path))

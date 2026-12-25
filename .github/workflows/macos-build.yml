@@ -28,7 +28,7 @@ jobs:
       APP: /Applications/GainDB.app
       SCRIPT: ${{ github.workspace }}/tools/build_macos.sh
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -93,7 +93,7 @@ jobs:
 
       # evermeet.cx 는 반복 다운로드를 429 로 막는다. 한 번 받은 zip 을 보관해 두고, 스크립트의
       # curl 이 그 파일을 쓰게 한다. SHA-256 확인은 스크립트가 그대로 한다.
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         if: ${{ endsWith(matrix.os, '-intel') }}
         with:
           path: ffmpeg-zips
@@ -194,7 +194,7 @@ jobs:
           wait_ready second-ja
           test "$(defaults read com.gaindb.GaindB i18n.language)" = ja
 
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         if: ${{ always() && endsWith(matrix.os, '-intel') && hashFiles('ffmpeg-zips/ffprobe-9.1.zip') != '' }}
         with:
           path: ffmpeg-zips
@@ -202,7 +202,7 @@ jobs:
 
       - name: Upload captures
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.os }}-app
           path: capture

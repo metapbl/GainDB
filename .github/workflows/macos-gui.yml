@@ -32,7 +32,7 @@ jobs:
       # 임시 코드는 이 러너 안에서만 넣는다(커밋하지 않음).
       - name: Build with PyInstaller and capture the built app
         run: |
-          python -m pip install pyinstaller
+          python -m pip install pyinstaller pillow
           python tests/_theme_shot_patch.py
           pyinstaller --noconfirm GainDB.spec
           mkdir -p gui-capture/built

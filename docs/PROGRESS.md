@@ -24,9 +24,8 @@
 
 ## 미해결
 - 게시본 1.7.3의 macOS 빌드 시험(run 51598583083): 15-intel 통과, 26-intel은 연결 끊김, Apple Silicon 2종은 실행기를 못 받음. 같은 코드는 run 51589545112에서 4종 통과, Intel 26은 사용자가 게시본으로 확인
-- `actions/*`를 올린 뒤의 macOS 빌드 시험(run 51692037351 at ed1aa60): 15·15-intel 통과, 26은 실행기를 못 받음, 26-intel은 600초 안에 창이 안 뜸(T33). 새 버전에서 캐시를 새로 저장하는 경우와 `macos-gui.yml`은 확인 안 함
+- `actions/*`를 올린 뒤의 macOS 빌드 시험(run 51699318792 at 59f4e4e): 15·15-intel·26 통과. 26-intel은 600초 안에 창이 안 뜸. GainDB 설치 전에도 러너의 아이콘 서비스가 60초 동안 답하지 않아 러너 문제로 본다(T33). 새 버전에서 캐시를 새로 저장하는 경우와 `macos-gui.yml`은 확인 안 함
 - CI의 Intel 실행기는 임시 방법이다(D150). Homebrew는 Intel 지원을 끝냈고 GitHub는 2027년에 Intel 실행기를 없앤다고 한다(Homebrew 안내). 그 전에 Apple Silicon으로 되돌린다
-- 급하지 않은 정리: `tests/_gui_capture.py`가 `os._exit`로 끝나 임시 폴더를 남길 수 있음(확인 안 함)
 
 ## 확인 대기 (사람만 확인 가능)
 - Linux 실제 화면: 도움말 창과 단축키를 눌러 본 기록 없음(미확인). CI의 offscreen 테스트만 통과. 기기가 생기면 확인

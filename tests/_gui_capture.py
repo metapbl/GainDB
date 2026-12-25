@@ -5,7 +5,7 @@
 사용: python tests/_gui_capture.py <저장 폴더>
 임시 사본에 파일 추가 → Album 분석 → Album 적용 → undo 를 돌리고 단계마다 주 창을
 PNG 로 저장한다. undo 뒤 오디오 해시가 다르면 종료 코드 1, 시간 초과는 2.
-QSettings 도 임시 INI 라 사용자 설정과 fixture 원본을 건드리지 않는다.
+설정은 전용 이름을 쓰고 끝나면 지워 사용자 설정과 fixture 원본을 건드리지 않는다.
 """
 
 from __future__ import annotations
@@ -28,6 +28,7 @@ from PySide6.QtWidgets import QApplication
 
 from tests._support import MP3_DIR, BaseGainTest
 
+_CAPTURE_SETTINGS = "GaindBCapture"
 FIXTURES = ("test_gain_44k.mp3", "test_gain_48k.mp3", "test_mono_44k.mp3")
 
 
@@ -36,8 +37,6 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
 
     tmp = tempfile.mkdtemp(prefix="gaindb_capture_")
-    QSettings.setDefaultFormat(QSettings.Format.IniFormat)
-    QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope, tmp)
     album = Path(tmp) / "Album"
     album.mkdir()
     for name in FIXTURES:
@@ -54,9 +53,14 @@ def main() -> int:
     print("platform:", app.platformName(), flush=True)
 
     from gui import theme
+    import gui.i18n as i18n
+    import gui.main_window as mw
     from gui.i18n import LANGUAGES, install_translator
-    from gui.main_window import MainWindow
-    win = MainWindow()
+    # QSettings(org, app) 는 기본 형식 설정과 상관없이 실제 저장소를 쓰므로 이름을 바꾼다.
+    for module in (i18n, mw):
+        module._SETTINGS_ORG = module._SETTINGS_APP = _CAPTURE_SETTINGS
+    QSettings(_CAPTURE_SETTINGS, _CAPTURE_SETTINGS).clear()
+    win = mw.MainWindow()
     win.resize(1040, 480)
     win.show()
 
@@ -71,6 +75,12 @@ def main() -> int:
 
     def finish(code: int) -> None:
         print("add files tooltip:", win.act_add_files.toolTip(), flush=True)
+        # os._exit 는 atexit 정리를 건너뛴다
+        theme._icon_dir.remove()
+        shutil.rmtree(tmp, ignore_errors=True)
+        settings = QSettings(_CAPTURE_SETTINGS, _CAPTURE_SETTINGS)
+        settings.clear()
+        settings.sync()
         os._exit(code)
 
     def key_test() -> None:
